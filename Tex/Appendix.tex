@@ -1,0 +1,136 @@
+\thispagestyle{appendixheader}
+\stepcounter{app}
+\setcounter{app_fig}{1}
+\setcounter{app_tab}{1}
+\setcounter{equation}{0}
+\renewcommand\theequation{附\arabic{app}-\arabic{equation}}
+\renewcommand\chaptername{附录}
+\renewcommand\chaptername{Appendix}
+\renewcommand\thechapter{附录\zhnum{app}}
+
+\setcounter{chapter}{0}
+\setcounter{section}{0}
+
+\chapter{TranSeis 模型超参数与训练日志}\label{chap:app-transeis}
+
+本附录给出 TranSeis 模型 (第~\ref{chap:transeis} 章) 的具体超参数与训练日志，供复现与对比之用。完整源代码与示例数据可通过项目仓库 \href{https://github.com/Chouyuhin/TranSeis}{\texttt{github.com/Chouyuhin/TranSeis}} 获取。
+
+\section{编码器卷积层参数}\label{sec:app-transeis-encoder}
+
+编码器自底向上的卷积核数与核长依次为：$(8, 11)$、$(16, 9)$、$(16, 7)$、$(32, 5)$、$(32, 5)$、$(64, 5)$、$(64, 3)$。每层之后接 $2 \times 2$ 的最大池化。
+
+\section{训练超参数}\label{sec:app-transeis-hyper}
+
+\begin{itemize}[leftmargin=2em,nosep]
+    \item 优化器：Adam~\citep{kingma2014adam}，初始学习率 $1\times 10^{-3}$；
+    \item Batch size：$60\,000$ 条 (来自 28 份分片的均匀采样)；
+    \item 训练 epoch 数：9；
+    \item Dropout 概率：0.2；
+    \item 损失函数：检测、P 拾取、S 拾取的二元交叉熵之加权和。
+\end{itemize}
+
+\chapter{巧家--东川目录处理细节}\label{chap:app-catalog}
+
+本附录给出第~\ref{chap:catalog} 章使用的处理参数。
+
+\section{HypoInverse 配置}\label{sec:app-hypoinverse}
+
+走时表：使用川滇区域 1D 速度模型，$V_P / V_S = 1.73$；台站权重：依震中距分段衰减；定位深度初值 8\,km；最大迭代次数 20。
+
+\section{HypoDD 双差重定位}\label{sec:app-hypodd}
+
+事件配对最大距离 5\,km；最小公共台站数 6；震相到时差权重与互相关到时差权重比 1:2；最大重定位迭代次数 10。
+
+\section{震级估算公式}\label{sec:app-magnitude}
+
+采用 \citet{yang2021local} 的川滇近震 $M_L$ 公式，台站校正项参考宁南--昭通页岩气区密集观测拟合结果。
+
+\chapter{$b$ 值分析补充图}\label{chap:app-bvalue}
+
+本附录列出第~\ref{chap:bvalue} 章中国大陆 $b$ 值时空演化分析所对应论文的补充图 (Supporting Figures S1--S16)，覆盖六个子区域的长时间窗 (1970--2023) $b$ 值演化、震源区基础地图，以及龙门山 2006--2010 时间窗作为基准案例的多参数敏感性测试结果。补充图与正文图采用相同的子图布局：(a) 频度--震级分布 (FMD)；(b) 震级--时间分布；(c) $b$ 值随 $M_c$ 的变化；(d) $b$ 值时间序列；(e) $b$-classical 二维空间分布；(f) 二维 $b$ 值分布的标准差。
+
+\section{龙门山区补充图}\label{sec:app-bv-lms}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS1.jpg}
+    \bicaption{\enspace 龙门山区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Longmenshan region, 1970--2023}
+    \label{fig:app-bvS1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS2.jpg}
+    \bicaption{\enspace 龙门山区 2016--2023 年 $b$ 值时空演化，覆盖九寨沟地震}{\enspace Spatio-temporal evolution of $b$-values in the Longmenshan region, 2016--2023}
+    \label{fig:app-bvS2}
+\end{figure}
+
+\section{鲜水河区补充图}\label{sec:app-bv-xsh}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS3.jpg}
+    \bicaption{\enspace 鲜水河区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Xianshuihe region}
+    \label{fig:app-bvS3}
+\end{figure}
+
+\section{西云南区补充图}\label{sec:app-bv-wy}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS5.jpg}
+    \bicaption{\enspace 西云南区震源分布与频度--震级图}{\enspace Earthquake distribution and FMD in the Western Yunnan region}
+    \label{fig:app-bvS5}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS6.jpg}
+    \bicaption{\enspace 西云南区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Western Yunnan region}
+    \label{fig:app-bvS6}
+\end{figure}
+
+\section{小江区补充图}\label{sec:app-bv-xj}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS8.jpg}
+    \bicaption{\enspace 小江区震源分布与长时间窗背景}{\enspace Earthquake distribution and long-window background of the Xiaojiang region}
+    \label{fig:app-bvS8}
+\end{figure}
+
+\section{华北平原补充图}\label{sec:app-bv-ncp}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS10.jpg}
+    \bicaption{\enspace 华北平原震源分布与频度--震级图}{\enspace Earthquake distribution and FMD in the North China Plain}
+    \label{fig:app-bvS10}
+\end{figure}
+
+\section{西北区补充图}\label{sec:app-bv-nw}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS13.jpg}
+    \bicaption{\enspace 西北区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Northwest region}
+    \label{fig:app-bvS13}
+\end{figure}
+
+\section{多参数敏感性测试 (龙门山 2006--2010 基准案例)}\label{sec:app-bv-sens}
+
+为证明正文报告的 $b$ 值模式不依赖于任何单一参数取值，以龙门山 2006--2010 时间窗为基准案例，分别针对时间序列 (滑动窗口 $N$ 与 $M_c$) 与二维空间分布 (网格间距、搜索半径、节点最小事件数、$M_c$) 进行了多组合扫描。结果在图~\ref{fig:app-bvS15}--\ref{fig:app-bvS16} 中给出。在所有参数组合下，汶川震前 b-positive 下降与汶川破裂区的低 $b$ 值斑块均被稳定再现。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS15.jpg}
+    \bicaption{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对 $N$ 与 $M_c$ 的敏感性。(a) $N = 1000$；(b) $N = 300$；(c) $M_c = 1.7$；(d) $M_c = 2.1$。所有变体下均保留了震前 b-positive 的下降}{\enspace Sensitivity of the temporal $b$-value series to $N$ and $M_c$ (Longmenshan, 2006--2010)}
+    \label{fig:app-bvS15}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/bv_figS16.jpg}
+    \bicaption{\enspace 龙门山 2006--2010 时间窗二维 $b$ 值分布对四个空间参数的敏感性。每对面板包含 $b$ 值图 (左) 与逐网格自助标准差 (右)。变体测试：(a) 0.005° 细网格；(b) 0.7° 大搜索半径；(c) $N = 300$ 严格阈值；(d) $M_c = 2.0$；(e) $M_c = 1.8$；(f) $N = 100$ 宽松阈值}{\enspace Sensitivity of the 2D $b$-value map to four spatial parameters (Longmenshan, 2006--2010)}
+    \label{fig:app-bvS16}
+\end{figure}

@@ -1,0 +1,156 @@
+\chapter{巧家--东川地震空区高精度地震目录构建}\label{chap:catalog}
+
+第~\ref{chap:transeis} 章构建的 TranSeis 模型为 “从连续波形直接提取高精度震相到时” 提供了核心工具。然而单一预训练模型在复杂构造区往往存在召回与精度的权衡，难以同时兼顾完备性与可靠性。本章在 TranSeis 之外，进一步引入 PhaseNet 与 EQTransformer 作为互补模型，构建集成检测工作流；并耦合 DeepDenoiser 降噪、GAMMA 震相关联、HypoInverse 与 HypoDD 双重定位以及区域震级估算等环节，针对中国西南地区巧家–东川地震空区构建一份高分辨率的近震目录。本章构建的目录是后续第~\ref{chap:hazard} 章危险性分析的数据基础，相关结果构成一篇在审国际期刊论文 (修改稿) 的主体内容。
+
+\section{研究区域概况}\label{sec:cat-region}
+
+巧家–东川带位于川滇菱形块体的东南缘，是若干主要活动断层的交汇区，包括北北西到北西走向的大凉山—蛟脚河 (DLSF-JJH)、安宁河—则木河 (ANH-ZMHF)、普渡河 (PDHF) 与小江断裂带 (XJF)~\citep{jun2003xiaojiang,wen2008historical,zheng2024gaps}，断裂几何采用 \citet{lu2024fault} 最新发布的三维断层模型 (图~\ref{fig:cat-region}a)。从历史地震记录来看，则木河–小江断裂系统在 1733--1850 年间共发生过 4 次 $M \ge 7.0$ 强震：1733 年东川 M7.8 地震~\citep{zhou1733dongchuan}、1789 年华宁 M7.0、1833 年嵩明 M8.0~\citep{zhu2012static}、1850 年西昌 M7.5~\citep{li2021xichang}。1850 年之后该带进入了显著的应力积累期，至今仅发生过 1909 年华宁 M6.7 和 1966 年东川 M6.5 两次中强震~\citep{zhu2012static}。基于这一“积累--释放”循环，已有研究普遍认为巧家--东川带是中国大陆典型的成熟地震空区~\citep{mogi1979gaps,kagan1991gaps,zheng2024gaps}。在更大的区域尺度上，川滇块体 1970--2000 年间发生了 36 次成丛的 $M \ge 7$ 地震，而 2000--2023 年间仅有 5 次~\citep{wang2015earthquake}；2022 年泸定 $M_w$ 6.6 地震结束了鲜水河断裂南段 236 年的平静~\citep{zhao2023luding}，但小江断裂至今尚未破裂。1970--2023 年标准目录沿走向的深度剖面 (图~\ref{fig:cat-region}c) 清楚地显示出巧家--东川段的事件空缺。
+
+值得强调的是，该带承担着川滇菱形块体相对扬子块体的左旋走滑运动，GNSS 反演给出的耦合系数高达 0.8--1.0，深至 15--25\,km 仍未解锁~\citep{wang2020crustal,zhang2024gnss,li2020heterogeneous}。地质学与地球物理研究表明该段累积有显著的滑动亏损，具备孕育 $M_w \ge 7.2$ 大震的能量~\citep{xu2017coulomb,zhao2015fault}。
+
+更为特殊的是，该带在西侧紧邻金沙江下游的白鹤滩水库——全球第二大水电站。白鹤滩水电站于 2010 年开工、2017 年进入主体施工阶段，首批机组于 2021 年 6 月 28 日投产，全部机组于 2022 年 12 月 20 日正式投运，蓄水量超过 200 亿立方米~\citep{zhang2024baihetan}。水库触发地震 (Reservoir-Triggered Seismicity, RTS) 自 20 世纪 60 年代希腊 Kremasta~\citep{stein1982kremasta} 与印度 Koyna~\citep{gupta2002reservoir,gomila2025koyna,sutar2025koyna} 相继发生超过 6.0 级的破坏性地震以来一直备受关注，其中 Koyna 地震造成约 200 人死亡。构造应变已积累至接近临界状态的地震空区，对大型水库带来的人为应力扰动尤为敏感：水库蓄水既施加额外的水体荷载，又驱动孔隙压力扩散，二者都可能侵蚀锁定断层的残余摩擦强度，使破裂显著早于自然构造过程所允许的时间发生~\citep{simpson1988reservoir}。这一“成熟空区 + 大型水库”的叠加组合在世界范围内罕见，是研究 \textbf{深部构造锁定与浅部水库诱发地震 (Reservoir-Induced Seismicity, RIS) 共存机制} 的天然实验室~\citep{simpson1988reservoir,gupta2002reservoir,talwani1997nature,huang2018threegorges}。同时，2025 年 3 月发生在缅甸北部、长期被识别为"地震空区"的 $M_w$ 7.7 地震~\citep{witze2025myanmar,li2025myanmar} 再次警示，对成熟空区的近实时观测与定量危险性评估具有迫切的现实意义。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{Img/gap_fig1.jpg}
+    \bicaption{\enspace 研究区地震事件分布与构造加载图。(a) 川滇区活动断裂系统 (断层数据据 Lu 等 2024 年三维断层模型) 与 1970--2023 年标准目录地震分布；绿色与黄色圆分别为 1970--2000 年与 2000--2023 年的 $M \ge 6$ 地震，红星为近年主要强震，红框为地震空区。XSHF: 鲜水河断裂; LMSF: 龙门山断裂; LJ-XJHF: 丽江--小金河断裂; ANH-ZMHF: 安宁河--则木河断裂; YXHF: 越西河--黑河断裂; DLSF-JJH: 大凉山--蛟脚河段; NJF: 怒江断裂; ZQF: 昭桥断裂; ZLF: 昭通--鲁甸断裂; PDHF: 普渡河断裂; XJF: 小江断裂; RRF: 红河断裂。右下角插图为研究区在东南亚构造框架中的位置。(b) 巧家--东川空区及邻区的构造加载图：蓝色箭头为 GNSS 水平速度矢量，底色为 GNSS 反演的膨胀率 ($10^{-9}\,\mathrm{yr}^{-1}$)，白色三角与蓝色倒三角分别为本研究布设的短周期台与宽频带台。(c) 1970--2023 年标准目录沿 A--B 剖面的深度分布，红色椭圆标注巧家--东川段的事件空缺}{\enspace Distribution of seismic events and tectonic loading map of the study area: (a) active fault system and standard-catalog seismicity; (b) GNSS velocity, dilatation rate and the temporary array; (c) depth section of the standard catalog along profile A--B}
+    \label{fig:cat-region}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/cee_fig2.jpg}
+    \bicaption{\enspace 研究区构造特征与密集台阵布设。(A) 地形图，黑方块为主要城镇，白实线为次级断裂，黑实线为主断裂；红线段为巧家--东川地震空区。(B) 台站分布，白色三角为短周期台 (201 个)，蓝色倒三角为宽频带台 (10 个)。(C) 沿 A--B 剖面 1970--2023 年标准目录的深度分布。黄色椭圆标注巧家--东川段的事件空区}{\enspace Tectonic features and the deployed broadband + short-period dense array}
+    \label{fig:cat-array}
+\end{figure}
+
+\section{观测数据}\label{sec:cat-data}
+
+\subsection{台阵布设}\label{sec:cat-array}
+
+为捕捉水库高蓄水期对深部锁定段的应力响应，本研究于 2022 年 2--8 月间在白鹤滩水库周边布设了密集流动台阵，覆盖范围 $102.6^\circ$--$103.3^\circ\!\,$E、$26.5^\circ$--$27.5^\circ\!\,$N。台阵共包括 10 个宽频带 (Broadband) 台、201 个短周期 (Short-period) 台，共 211 个台站，最小台间距约 5\,km (图~\ref{fig:cat-region}b、图~\ref{fig:cat-array}B)。宽频带台具有较宽的频率响应，适于捕捉长周期信号；短周期台对中浅部直达体波更敏感，二者组合保证了对从微震到中震的全频带覆盖。
+
+\subsection{波形采集与预处理}\label{sec:cat-preproc}
+
+所有台站均以 100\,Hz 三分量 (N、E、Z) 采样率连续记录波形，数据时段为 2022 年 8 月 25 日至 2023 年 3 月 13 日，跨越白鹤滩水库 2022 年蓄水关键期的全部 200 天。原始波形先经过去仪器响应、$0.5$--$25$\,Hz 带通滤波，再调用 DeepDenoiser~\citep{zhu2019deepdenoiser} 在时频域上对信号与噪声进行分离，提升弱信号的可见性。降噪后的波形以 200\,s 为一个窗口输入后续模型检测。
+
+\section{集成深度学习检测流程}\label{sec:cat-pipeline}
+
+\subsection{集成策略的动机}\label{sec:cat-ensemble-rationale}
+
+在区域台网密集观测条件下，PhaseNet~\citep{zhu2018phasenet} 与 EQTransformer (EQT)~\citep{mousavi2020eqtransformer} 这两个主流境外训练模型表现出明显的互补性：(1) PhaseNet 的召回率高、漏检少，但在背景噪声较高的条件下假正例较多；(2) EQT 精度较高、特别是在 S 波拾取上表现良好，但召回率受制于其门限设置~\citep{jiang2021comparison,lin2022deep}。PhaseNet 以北加州地震数据中心的数据训练，EQT 以全球 STEAD 数据集~\citep{mousavi2019stead} 训练，而已有研究表明在青藏高原东缘这类散射强烈的复杂地壳中，迁移学习或区域化训练对保持高精度与高召回至关重要~\citep{jiang2021comparison,lin2022deep}。本研究自主开发的、以中国大陆谛听数据集~\citep{zhao2023diting} 训练的 TranSeis (第~\ref{chap:transeis} 章)~\citep{zhou2025transeis} 正是在这一点上补足了境外模型的短板，在 P/S 联合精度与中国大陆数据上的泛化性方面表现最佳。集成学习方法已被证明可以在不增加新标注数据、不进行迁移学习的前提下显著提升跨域泛化能力，其效果可与迁移学习相当~\citep{yuan2023ensemble}。
+
+基于上述互补性，本研究采用 \textbf{三模型集成} 方案：将同一段连续波形分别输入 PhaseNet、EQT 与 TranSeis 进行独立检测；之后按时间与台站对三套结果做交并集合并，去重后得到一份综合候选事件集。该集成方案在保持高召回的同时压低了误检率，使总体拾取误差较单模型降低了约 50\%~\citep{yuan2023ensemble}，并获得了比任何单一模型更低的完备震级。
+
+\subsection{震相关联与定位}\label{sec:cat-assoc}
+
+集成检测得到的台站独立震相需要被关联到具体的物理事件。本研究采用基于贝叶斯高斯混合模型的 GAMMA 算法~\citep{zhu2022gamma}，输入每个震相的台站坐标、到时与概率值，输出按事件 ID 分组的震相集合及该事件的初始位置和初始时刻估计。该算法在多台站密集事件场景下尤其稳健。
+
+关联后的事件依次经过两步定位：(1) HypoInverse~\citep{klein2002hypoinverse} 给出初始绝对位置 (经度、纬度、深度、原点时刻)；(2) HypoDD~\citep{waldhauser2000hypodd} 以双差形式利用震相到时差和互相关到时差对事件位置进行联合优化，得到空间分辨率显著提升的相对位置。本研究使用 \citet{liu2023velocity} 最新发布的西南区域社区三维 P/S 波速度模型 V2.0 作为正演速度模型，相对于一维速度模型可显著降低因介质横向非均匀性带来的系统性偏差。
+
+\subsection{震级估算}\label{sec:cat-mag}
+
+对每个事件，采用 \citet{yang2021local} 针对四川盆地宁南--昭通页岩气区密集台阵反演得到的近震 $M_L$ 公式：
+\begin{equation}\label{eq:ml}
+    M_L = \log_{10} A + 1.26\log_{10} D - 0.0026\,D - 2.2,
+\end{equation}
+其中 $A$ 为台站波形峰值振幅 ($\mathrm{m}$ 量纲)，$D$ 为震源距 (km 量纲)。该公式由密集台阵反演而来，相对于传统赖斯利--古登堡公式更适合于川滇区域的密集小震观测。单事件取多台均值作为最终震级估计。
+
+\subsection{严格阈值筛选}\label{sec:cat-filter}
+
+为保证最终目录的可靠性，对集成检测结果进一步施加严格筛选：(1) 至少 6 个台站独立确认；(2) GAMMA 关联后的最小残差不超过 0.5\,s；(3) HypoDD 重定位后的水平、深度不确定度分别低于 1\,km 与 2\,km。最终保留的事件数为 5219 个，覆盖 2022 年 8 月 25 日至 2023 年 3 月 13 日 200 天的连续波形 (图~\ref{fig:cat-overview}a)。
+
+% TODO 图 4-3：地震目录构建流程框图，集成检测 → GAMMA → HypoInverse → HypoDD → 震级估算。
+
+\section{目录基本特征}\label{sec:cat-results}
+
+\subsection{目录规模与完备震级}\label{sec:cat-size}
+
+在 2022 年 8 月 25 日至 2023 年 3 月 13 日同时间窗口内，本研究构建的高精度目录共包含 \textbf{5219 个地震事件}；同期国家地震科学数据中心 (China Earthquake Networks Center, CENC) 标准目录中仅有 \textbf{532 个事件}。本研究目录是同窗 CENC 目录的约 9.8 倍，提升接近一个数量级 (图~\ref{fig:cat-overview}b、c)。
+
+完备震级 $M_c$ 由最大曲率法 (MAXC)~\citep{wiemer2000minimum} 计算得到，全目录的 $M_c$ 为 $M_L\,1.29$。对 $M \ge M_c$ 的事件，b-classical 法~\citep{gutenberg1944frequency} 给出全目录的 $b$ 值为 $0.86 \pm 0.01$。该 $b$ 值估计的不确定度由 100 次自助迭代给出~\citep{woessner2005assessing}。$M_c$ 的空间变化在不同子区域略有差异。需要特别指出的是，目录完备性随深度变化：$M_c$ 由 10\,km 以上的 $M_L \approx 1.3$ 上升到 20\,km 以下的 $\approx 1.7$，因此后文所有按深度分辨的 $b$ 值均采用随深度变化的 $M_c$ (最大曲率估计值加 0.2 的修正) 计算 (见第~\ref{sec:cat-depth-bvalue} 节)。
+
+\begin{table}[htbp]
+    \bicaption{\enspace 本研究目录与 CENC 同窗目录的基本统计参数}{\enspace Basic statistics of the AI-powered catalog versus the CENC standard catalog over the same time window}
+    \footnotesize
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.4}
+    \centering
+    \begin{tabular}{lcccc}
+        \hline
+        目录 & 事件数 & $M_c$ ($M_L$) & 全段 $b$-classical & 备注 \\
+        \hline
+        本研究 AI 集成目录   & 5219 & 1.29 & $0.86 \pm 0.01$ & 时间窗 2022.08.25--2023.03.13 \\
+        CENC 标准目录        & 532  & 1.8  & 与本研究 $b$ 值接近 & 同时间窗同区域 \\
+        \hline
+    \end{tabular}
+    \label{tab:cat-mc}
+\end{table}
+
+\subsection{震级--时间与频度--震级分布}\label{sec:cat-mt-fmd}
+
+本研究目录的事件以小震 ($M_L < 3.0$) 为主，仅个别事件超过 $M_L\,4.0$。其震级--时间 (M--T) 序列 (图~\ref{fig:cat-overview}c) 显示两段集中爆发：
+\begin{itemize}[leftmargin=2em,nosep]
+    \item \textbf{2022 年 12 月异常峰}：地震频次跃升至 300 events/月以上，恰逢白鹤滩电站全部机组投运 (2022.12.20) 前后的峰值蓄水期，震级并未显著增大 ($M_L < 3.5$)，$M_L < 2.0$ 的小震比例显著偏高，呈典型的“高频次、低震级”模式，并在 $b$ 值时间序列上表现为 1.2 的峰值；
+    \item \textbf{2023 年 3 月次峰}：在主峰约 3--4 个月后出现，在图~\ref{fig:cat-overview}e 上可识别出 2022 年 12 月的两次与 2023 年 3 月的一次震群式活动。
+\end{itemize}
+
+频度--震级分布 (Frequency--Magnitude Distribution, FMD) 用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap} 计算，公式形式为
+\begin{equation}\label{eq:fmd-cat}
+    \log_{10} N(M) = a - b\,M.
+\end{equation}
+本研究目录给出 $a \approx 4.7$、$b = 0.86 \pm 0.01$，与川滇区域其他研究给出的背景 $b$ 值范围一致。值得注意的是，在 $M \approx 4.0$ 附近，观测频度低于按 Gutenberg--Richter 关系外推的预期 (图~\ref{fig:cat-overview}b)，提示 $M \ge 4.0$ 区间存在事件亏损 (event deficit)：按拟合关系 ($b = 1.08 \pm 0.02$、$M_c = 1.5$) 外推，观测窗口内 $M \ge 4.0$ 事件的期望数为 4.5 个 (自助 95\% 置信区间 3.6--5.7)，而实际仅观测到 2 个。未被释放的矩张量原则上将在未来事件中得到补偿~\citep{tormann2012recurrence}；但由于目录时长较短，该差异在统计上并不显著 (Poisson 检验 $p = 0.18$)，因此它只能作为与“矩张量收支尚未平衡”相容的证据，而不能作为独立的判据。该现象在第~\ref{chap:hazard} 章危险性评估中将被进一步讨论。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Img/gap_fig2.jpg}
+    \bicaption{\enspace AI 集成检测构建的高精度地震目录与分布。(a) 经严格绝对/相对重定位后的事件位置，按发震时间着色，符号大小按震级缩放，黑线为断裂 (ZMHF: 则木河断裂; YXHF: 越西河--黑河断裂; DLS-F-JJH: 大凉山--蛟脚河段; ZQF: 昭桥断裂; ZLF: 昭通--鲁甸断裂; PDHF: 普渡河断裂; XJF: 小江断裂)，亮蓝色五角星为历史 $M \ge 6$ 强震，红星为 2014 年鲁甸 $M_w$ 6.5 地震。(b) 本研究 (AI-powered) 与标准目录 (Standard) 的震级分布及本研究目录的频度--震级分布。(c) 两目录的 M--T 序列与累计曲线。(d) 标准目录 (灰方块) 与本研究目录 (绿圆) 的深度剖面。(e) 日地震频次与水库水位：彩色曲线为白鹤滩库区三个官方水位站 (坝前、尾水、以及位于上游 177\,km 处、反映独立调度的乌东德水库的乌东德站) 的每日两次记录，库区另外四个水位站 (30--137\,km) 与坝前水位差在 2\,m 以内、为清晰起见未绘出；金色阴影为水位维持在峰值 2\,m 以内的时段 (2022 年 10 月 24 日至 12 月 15 日)}{\enspace AI-detected earthquake catalog and distribution: (a) relocated events; (b) magnitude distribution and FMD; (c) magnitude--time plot; (d) depth profiles; (e) earthquake frequency versus reservoir water level from official gauges}
+    \label{fig:cat-overview}
+\end{figure}
+
+\section{空间分布特征}\label{sec:cat-spatial}
+
+\subsection{走向上的丛集与水库相关性}\label{sec:cat-corridor}
+
+平面分布显示，地震事件沿 NNW--SSE 走向密集分布，与小江断裂带 (Xiaojiang Fault Zone, XJF) 走向高度一致；事件主走廊沿走向延伸约 20\,km。小江断裂带构成川滇菱形块体的东边界，吸纳块体向东南的逃逸及其围绕东喜马拉雅构造结的顺时针旋转。白鹤滩水库轮廓与该主走廊在空间上几乎重合，提示水库与小江断裂的几何控制存在直接的物理耦合。
+
+特别是在纬度 $26.9^\circ\!\,$N (即水库主坝区附近)，事件呈现显著的丛集且垂直方向上对齐，事件主要位于水库边缘附近的浅部与中浅部，表明在水库主坝附近存在一个稳定的近垂直破裂结构。
+
+\subsection{深度分布与深度分辨的 $b$ 值}\label{sec:cat-depth-bvalue}
+
+事件的深度分布在 5--20\,km 之间有较好的连续性，主集中带为 5--15\,km。约 70\% 的事件深度小于 15\,km，呈明显的"浅源型"特征；中深层 (20--30\,km) 事件稀少 (图~\ref{fig:cat-overview}d)。与之相对，CENC 目录由于人工拾取与定位精度受限，事件深度集中在 5、10、15\,km 等离散面上，呈典型的"层位假象"。
+
+由于 $M_c$ 随深度增加 (第~\ref{sec:cat-size} 节)，按深度分辨的 $b$ 值必须在每个 500 事件的深度排序窗口内重新估算 $M_c$。若以单一的全目录 $M_c$ 去拟合所有深度，则会在 20\,km 以下采样到局部完备震级之下的事件，从而 \emph{虚假地压低} 深部 $b$ 值。因此本研究不对以统一 $M_c$ 计算的 $b$ 值深度变化作任何物理解释。采用随深度变化的 $M_c$ 之后，本目录 \textbf{并未分辨出统计显著的 $b$ 值深度依赖}：各深度带合并后的 $b$ 值介于 0.86 与 1.02 之间，所有两两差异均不显著。与之形成鲜明对照的是，2022 年 12 月的震群簇表现出显著偏高的 $b$ 值 ($1.32$，95\% 置信区间 1.05--1.81；相对目录其余部分 $\Delta b = +0.40$，95\% 置信区间 $+0.10$ 到 $+0.85$)。换言之，本目录中的 $b$ 值差异是 \emph{按机制 (震群 vs 背景)} 而非 \emph{按深度} 组织的，这为第~\ref{chap:hazard} 章基于机制的水库触发/构造加载地震分类提供了统计学依据。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/gap_fig3.jpg}
+    \bicaption{\enspace 本研究目录的事件分布、深度剖面与三维断层几何。(a) 事件平面分布与剖面位置，按发震时间着色；左下角插图为研究区卫星影像，蓝线为白鹤滩水库轮廓，红星为 2014 年鲁甸 $M_w$ 6.5 震中，蓝色带状区域为巧家--东川地震空区。(b)、(c) 横跨主走廊的东西向剖面 E--E' 与 F--F'，虚线椭圆标注 12--18\,km 深处的 asperity 候选区及倾斜结构。(d) 沿水库轮廓 A--B 由北向南的剖面，虚线勾勒深部震带的下界。(e--g) 分别自东北、正北与西北方向观察的地形与地震构造三维透视图：上表面为地形阴影，白线为白鹤滩水库轮廓，蓝色带状区域为巧家--东川空区；震源以球体表示，按震级缩放与着色；绿色椭圆高亮解释为应力集中或 asperity 的震群}{\enspace Distribution of events, depth profiles and three-dimensional fault geometry of the AI catalog: (a) map view and profile locations; (b, c) cross sections E--E' and F--F'; (d) along-reservoir section A--B; (e--g) 3-D perspective views from the northeast, north and northwest}
+    \label{fig:cat-profiles}
+\end{figure}
+
+\subsection{潜在 asperity 与倾斜断裂结构}\label{sec:cat-asperity-dip}
+
+沿水库轴线 (A--B) 与多个垂直走向的横断面上 (图~\ref{fig:cat-profiles}b--d)，地震事件在 12--18\,km 深度范围内呈"边缘活跃、内部安静"的 \emph{弧形} 结构，与经典 asperity 模型~\citep{lay1981asperity} 一致：力学上较强的高速块体 ("knockers") 在间震期被锁定，周围较弱的介质则以微震方式释放应力。该深部震带被认为勾勒出小江断裂带沿深度的轮廓：\citet{zhou2022microseismicity} 曾根据大地测量锁定区内微震的深度分布，把小江断裂带的深度延展范围划定为 10--25\,km，与本研究第~\ref{chap:hazard} 章由 GNSS 剖面反演得到的锁定深度 ($\approx 24$\,km) 相符。asperity 是否真正对应于速度异常体，还需专门的高分辨率局部层析成像加以确认~\citep{liu2023velocity}。
+
+更引人注目的是，E--E'、F--F' 等剖面在 10--16\,km 深度处揭示了一个 \emph{倾角约 50°--60°} 的次级断裂面，与垂直的小江主断面相交于深处。该倾斜结构在以往的地质填图中并未被识别。结合区域主压应力 $\sigma_1$ 方向 (NW--SE) 与 SSE 向 GNSS 速度矢量~\citep{zhang2024gnss,wang2020crustal}，可以推断小江主断作为左旋走滑面是处于最优应力取向，而倾斜次级断面在沿走向的几何不连续处吸纳了局部的逆冲/斜冲分量。这一组合与 \emph{positive flower structure}~\citep{kim2023transpressional} 或巧家拉分盆地相关的深部侧壁斜坡 (sidewall ramp) 在运动学上一致，邻区断裂系统的文献中也记录了类似的"花状"几何：斜向缩短由根植于垂直主断的倾斜分支吸纳。倾斜结构的存在为 12--18\,km 深处的 asperity 提供了垂向应力转移通道。需要注意的是，这类几何复杂性具有两面性：倾斜坡道或断层弯曲常作为"几何障碍"阻止破裂传播、从而限制震级；但若垂直主断与倾斜结构力学上耦合，破裂也可能级联穿过两个断面，扩大总滑动面积与地震矩释放——2022 年泸定地震中类似的几何 asperity 即被证明强烈影响了破裂传播~\citep{zhao2023luding,li2022luding}。
+
+\subsection{潜在盲断层与水库触发地震}\label{sec:cat-blind-rts}
+
+D--D'、G--G'、H--H' 等剖面上的事件呈线状或带状分布，没有对应于已填图的地表断层走向。这种 \emph{线性丛集} 通常是 \emph{盲断层} (blind faults) 存在的指示~\citep{yin2024hidden,zhao2023luding}。其中 D--D' 剖面在 5--10\,km 深度上呈水平亚平面状，可能对应于一个低角度滑脱面或薄层力学不连续。
+
+地震频次随时间的变化与白鹤滩水库官方坝前水位记录高度耦合 (图~\ref{fig:cat-overview}e)。2022 年蓄水的持续上升始于 9 月 16 日 (首次出现超过 0.5\,m/d 的持续抬升)，水位由 775\,m 升至 824.9\,m (升幅 $+49.9$\,m)，于 10 月 24 日首次超过此前所有历史最高水位，并在 10 月 24 日至 12 月 15 日约 7 周内维持在峰值 2\,m 以内；地震频次自蓄水上升起同步增加，并在 \textbf{2022 年 12 月 1--11 日} ($N = 136$) 与 \textbf{2023 年 3 月 6--10 日} ($N = 388$) 形成两次震群式爆发。两个震群簇在空间上共位，均位于水库水体正下方约 14\,km 深处 (12 月簇中位深度 14.4\,km、3 月簇 14.3\,km)。综合特征上看，浅部与中浅部的这些事件具备典型的水库诱发地震 (RIS) 特征~\citep{simpson1988reservoir,talwani1997nature,huang2018threegorges,ge2009zipingpu}：
+
+\begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
+    \item \textbf{弹性加载响应}：2022 年 12 月主峰落在水位首次超过历史最高值之后约 7 周的高位平台期内，符合"首次应力超越即触发"的经典条件，对应快速的孔弹性 (不排水) 加载响应~\citep{roeloffs1988fault}；
+    \item \textbf{孔隙压力扩散延迟响应}：2023 年 3 月次峰滞后主峰约 3--4 个月，与世界其他水库 (如巴西 Açu 水库延迟约 4.5 个月~\citep{donascimento2005acu}、塔吉克斯坦 Nurek 水库延迟约 75 天~\citep{simpson1981nurek}) 表现类似；\citet{lui2021fluid} 的数值模拟亦表明地震平静期的孔隙压力扰动可同时导致早期与延迟的后续事件；
+    \item \textbf{高 $b$ 值与震群特征}：12 月震群簇 $b$ 值显著偏高 (1.32)、时间序列峰值 1.2，配合震群式行为，是活动构造区内流体驱动的浅层裂隙活化或局部应力场调整的典型特征~\citep{talwani1984pore,talwani1997nature}。
+\end{enumerate}
+
+两次震群究竟分别对应于哪一种物理过程、以及水库荷载在力学上是否足以触发它们，需要定量的扩散与荷载建模来回答，这将在第~\ref{sec:hz-reservoir} 节中给出。
+
+\section{本章小结}\label{sec:cat-summary}
+
+本章基于 TranSeis (第~\ref{chap:transeis} 章) 与 PhaseNet、EQTransformer 的三模型集成检测，结合 DeepDenoiser 降噪、GAMMA 关联、HypoInverse + HypoDD 双重定位以及 \citet{yang2021local} 的区域震级公式，构建了巧家--东川地震空区 2022 年 8 月 25 日至 2023 年 3 月 13 日 200 天连续波形的高精度地震目录。新目录包含 5219 个事件，是同窗 CENC 目录的约 9.8 倍，完备震级 $M_c$ 由 1.8 降至 1.29，全段 $b$ 值为 $0.86 \pm 0.01$。
+
+目录的核心发现包括：(1) 沿小江断裂带主走廊的密集丛集分布与白鹤滩水库轮廓重合，约 70\% 的事件深度小于 15\,km；(2) 在 12--18\,km 深度处揭示出 asperity 候选区与倾角 50°--60° 的倾斜次级断面，构成正花状结构 (positive flower structure)，深部震带与已知的小江断裂 10--25\,km 深度延展范围一致；(3) 采用随深度变化的 $M_c$ 之后，$b$ 值不存在统计显著的深度依赖 (0.86--1.02)，但 2022 年 12 月震群簇的 $b$ 值显著偏高 (1.32)，提示 $b$ 值差异按机制而非按深度组织；(4) 地震频次与官方坝前水位紧密耦合，形成 2022 年 12 月 1--11 日与 2023 年 3 月 6--10 日两次共位于约 14\,km 深处的震群；(5) FMD 在 $M \approx 4.0$ 区间存在事件亏损 (期望 4.5 个、观测 2 个)，但在统计上尚不显著 ($p = 0.18$)。下一章将基于该目录、结合 GNSS 剖面反演的锁定深度与震间加载速率、黏弹性库仑应力场、水库荷载与孔隙压力扩散建模、速率--状态触发概率与 $b$ 值时间序列演化，对该空区进行综合的强震危险性评估。此外，该目录还将作为第~\ref{chap:graphrag}~章知识图谱自动构建与自然语言查询的核心案例之一。
