@@ -1,6 +1,6 @@
 \chapter{基础理论与方法}\label{chap:background}
 
-本章介绍后续工作所依赖的基础理论与算法。第~\ref{sec:bg-seismology} 节回顾近震波形与震相拾取的基本概念；第~\ref{sec:bg-dl} 节介绍卷积神经网络、循环网络与 Transformer 的基本结构，是第~\ref{chap:transeis} 章模型设计的理论基础；第~\ref{sec:bg-cfs}、~\ref{sec:bg-rs}、~\ref{sec:bg-bvalue} 节分别给出库仑破裂应力、速率–状态摩擦触发概率以及 $b$ 值估算的物理与统计基础，构成第~\ref{chap:hazard} 章危险性分析的方法学基础；第~\ref{sec:bg-datasets} 节介绍本论文中用到的主要数据集。
+本章介绍后续工作所依赖的基础理论与算法。第~\ref{sec:bg-seismology} 节回顾近震波形与震相拾取的基本概念；第~\ref{sec:bg-dl} 节介绍卷积神经网络、循环网络与 Transformer 的基本结构，是第~\ref{chap:transeis} 章模型设计的理论基础；第~\ref{sec:bg-cfs}、~\ref{sec:bg-rs}、~\ref{sec:bg-bvalue} 节分别给出库仑破裂应力、速率--状态摩擦触发概率以及 $b$ 值估算的物理与统计基础，构成第~\ref{chap:hazard} 章危险性分析的方法学基础；第~\ref{sec:bg-datasets} 节介绍本论文中用到的主要数据集。
 
 \section{近震信号与震相拾取}\label{sec:bg-seismology}
 
@@ -48,13 +48,13 @@
 \end{equation}
 其中 $\Delta\tau$ 为断层面剪应力分量的变化，$\Delta\sigma_n$ 为正应力分量的变化 (拉为正)，$\Delta P_p$ 为孔隙流体压力的变化，$\mu'$ 为表观摩擦系数。$\mu'$ 在中国西南川滇地区典型取值 $0.4$~\citep{king1994static,stein1999role,xu2017coulomb}。$\Delta\mathrm{CFS} > 0$ 的区域被认为是 “被推向破裂的区域”，地震活动性常在这些区域上升；反之 $\Delta\mathrm{CFS} < 0$ 的区域被认为是 “被推离破裂的区域”，其上的地震活动通常会受到抑制。
 
-\eqref{eq:cfs} 中前两项 $\Delta\tau + \mu'\,\Delta\sigma_n$ 代表构造加载（断层错动、远场板块作用、黏弹性松弛）所产生的应力扰动；最后一项 $\Delta P_p$ 代表流体相关过程（水库蓄水、地下水位变化、流体注入等）所产生的孔隙压力扰动。当研究区域同时受到构造背景加载与人为孔隙压力扰动（例如水库蓄水）时，两项必须分别建模再叠加~\citep{simpson1988reservoir,talwani1997nature}。
+\eqref{eq:cfs} 中前两项 $\Delta\tau + \mu'\,\Delta\sigma_n$ 代表构造加载 (断层错动、远场板块作用、黏弹性松弛) 所产生的应力扰动；最后一项 $\Delta P_p$ 代表流体相关过程 (水库蓄水、地下水位变化、流体注入等) 所产生的孔隙压力扰动。当研究区域同时受到构造背景加载与人为孔隙压力扰动 (例如水库蓄水) 时，两项必须分别建模再叠加~\citep{simpson1988reservoir,talwani1997nature}。
 
 在本论文中，CFS 的构造加载部分使用 GNSS 应变率与黏弹性介质模型反演获得 (见第~\ref{chap:hazard} 章)。介质参数取剪切模量 $\mu = 30 \times 10^{9}$\,Pa、泊松比 $\nu = 0.25$。黏度按 \citet{shi2008viscosity} 的分层结果给定：上地壳 (0--15\,km) $\eta = 10^{21}$\,Pa$\cdot$s，下地壳与上地幔 ($\ge$15\,km) $\eta = 10^{19}$\,Pa$\cdot$s。孔隙压力部分采用以白鹤滩官方坝前水位记录为参考、随距水库距离指数衰减的简化模型，特征衰减半径取 5\,km；水库荷载本身的弹性库仑应力变化则另以 Boussinesq 点荷载叠加计算 (见第~\ref{sec:hz-boussinesq} 节)。
 
-\section{速率–状态摩擦定律与触发概率}\label{sec:bg-rs}
+\section{速率--状态摩擦定律与触发概率}\label{sec:bg-rs}
 
-速率–状态摩擦定律由 \citet{dieterich1994constitutive}、\citet{ruina1983slip} 等学者提出，是当前国际上描述地震成核与触发过程最常用的本构关系之一。其核心思想是：摩擦系数 $\mu_f$ 不是常量，而是滑动速率 $v$ 和状态变量 $\theta$ 的函数，
+速率--状态摩擦定律由 \citet{dieterich1994constitutive}、\citet{ruina1983slip} 等学者提出，是当前国际上描述地震成核与触发过程最常用的本构关系之一。其核心思想是：摩擦系数 $\mu_f$ 不是常量，而是滑动速率 $v$ 和状态变量 $\theta$ 的函数，
 \begin{equation}\label{eq:rs}
     \mu_f = \mu_0 + a \ln\!\left(\frac{v}{v_0}\right) + b \ln\!\left(\frac{v_0 \theta}{D_c}\right),
 \end{equation}
@@ -115,15 +115,16 @@ Microsoft 提出的 GraphRAG~\citep{edge2024graphrag} 在 RAG 基础上引入了
         STEAD~\citep{mousavi2019stead} & Stanford 大学 & 全球范围，单事件波形 & $\sim$1.1\,M \\
         INSTANCE~\citep{michelini2021instance} & INGV (意大利) & 意大利及周边 & $\sim$1.2\,M \\
         TXED~\citep{chen2024txed} & 得州大学奥斯汀分校 & 得州震网 (TexNet)，人工拾取标签 & $\sim$2\,$\times$\,$10^4$ \\
-        巧家–东川连续波形 & 本研究 & 2022.08--2023.03 宽频带 + 短周期 & 连续 \\
+        巧家--东川连续波形 & 本研究 & 2022.08--2023.03 宽频带 + 短周期 & 连续 \\
         Ridgecrest 2019 目录~\citep{shelly2020ridgecrest} & USGS & 2019 年 7 月 Ridgecrest 序列，$M \ge 2.0$ & 4188 \\
-        玛多 2021 目录~\citep{guan2024maduo} & 中国地震局地球物理所 & $M_w$\,7.4 余震序列，$M \ge 0.5$ & 10621 \\
+        玛多 2021 目录~\citep{guan2024maduo} & 中国地震局地球物理所 & $M_w$\,7.4 余震序列，$M \ge 0.5$ & 10\,621 \\
+        泸定 2022 目录 & 四川区域台网 & $M$\,6.8 余震序列前 90 天，$M \ge 0.5$ & 8061 \\
         \hline
     \end{tabular}
     \label{tab:datasets}
 \end{table}
 
-其中 DiTing 1.0 是本论文 TranSeis 模型的训练与测试数据，由分布在中国大陆 1300 余个台站记录的事件汇总而成，每个事件包含三分量波形以及对应的 P/S 震相到时人工标签，震中距分布在 0--330\,km 之间~\citep{zhao2023diting}。DiTing 2.0 在 DiTing 1.0 的基础上扩展了样本，并加入了由 AI 算法误检产生的非地震波形噪声样本，是本论文用于检验模型对“反向样本”稳健性的关键数据集。TXED 是面向美国得克萨斯州的地震 AI 数据集~\citep{chen2024txed}，用于检验 TranSeis 模型跨大陆、跨构造背景的泛化能力。巧家–东川连续波形则是本论文第~\ref{chap:catalog} 章构建高精度地震目录的基础。Ridgecrest 2019 目录~\citep{shelly2020ridgecrest} 与玛多 2021 余震目录~\citep{guan2024maduo} 则与巧家–东川目录一起，构成第~\ref{chap:graphrag}~章知识图谱自动构建与自然语言查询评估的三套独立案例。
+其中 DiTing 1.0 是本论文 TranSeis 模型的训练与测试数据，由分布在中国大陆 1300 余个台站记录的事件汇总而成，每个事件包含三分量波形以及对应的 P/S 震相到时人工标签，震中距分布在 0--330\,km 之间~\citep{zhao2023diting}。DiTing 2.0 在 DiTing 1.0 的基础上扩展了样本，并加入了由 AI 算法误检产生的非地震波形噪声样本，是本论文用于检验模型对“反向样本”稳健性的关键数据集。TXED 是面向美国得克萨斯州的地震 AI 数据集~\citep{chen2024txed}，用于检验 TranSeis 模型跨大陆、跨构造背景的泛化能力。巧家--东川连续波形则是本论文第~\ref{chap:catalog} 章构建高精度地震目录的基础。Ridgecrest 2019 目录~\citep{shelly2020ridgecrest} 与玛多 2021 余震目录~\citep{guan2024maduo} 则与巧家--东川目录一起，构成第~\ref{chap:graphrag}~章知识图谱自动构建与自然语言查询评估的三套独立研发案例；泸定 2022 余震目录在该章中仅作为留出检验集，用于验证提示修正方案的可迁移性。
 
 % TODO 图 2-3：库仑破裂应力几何示意图。
-% TODO 图 2-4：速率–状态摩擦定律下的地震率响应曲线示意图。
+% TODO 图 2-4：速率--状态摩擦定律下的地震率响应曲线示意图。
