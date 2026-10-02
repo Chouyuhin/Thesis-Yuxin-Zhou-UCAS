@@ -6,13 +6,13 @@
 
 \subsection{P 波与 S 波}\label{sec:bg-ps}
 
-地震破裂源向外辐射的地震波主要可分为体波与面波两类。其中体波又分为压缩波 (P 波) 与剪切波 (S 波)：P 波是地震波中传播速度最快的一类，沿传播方向产生压缩与膨胀变形；S 波只能在固体介质中传播，质点振动方向垂直于传播方向。从震源传播到观测台站的过程中，由于地壳结构的非均匀性，P 波和 S 波的视速度受到地壳介质模型的强烈调制。在近震 (震中距 $\Delta < 1000$\,km) 条件下，常用的 1D 速度模型给出 P 波视速度约 $5.8 \sim 6.5$\,km/s，S 波视速度约 $3.4 \sim 3.7$\,km/s。
+地震破裂源向外辐射的地震波主要分为体波与面波两类。体波包括压缩波（P 波）与剪切波（S 波）：P 波传播速度最快，最先到达台站，质点沿传播方向振动，介质发生压缩与稀疏变形；S 波只能在固体介质中传播，质点振动方向垂直于传播方向。地壳结构的非均匀性使 P 波和 S 波的传播速度随路径变化。在近震（震中距 Δ < 1000 km）条件下，常用一维速度模型中地壳内 P 波速度约为 5.8～6.5 km/s，S 波约为 3.4～3.7 km/s；上地幔顶部的首波 Pn、Sn 速度则分别约为 7.8～8.2 km/s 和 4.4～4.6 km/s。
 
-在三分量地震观测数据上，P 波首先到达，体现在 Z 分量上的初动较为明显；其后是 S 波，体现在 N、E 分量上的剪切振动。两者的到时差 $T_S - T_P$ 与震中距大致呈线性关系，故震相到时是近震定位的核心观测量。
+在三分量地震记录上，P 波最先到达，近垂直入射时在 Z 分量上震相最清晰；S 波随后到达，在 N、E 水平分量上更为显著。S−P 到时差 $T_S − T_P$ 与震源距近似成正比，因此 P、S 震相到时是近震定位的核心观测量。
 
 \subsection{震相拾取的精度要求}\label{sec:bg-pickprecision}
 
-近震定位精度强烈依赖于震相到时拾取精度。以视速度 $v \approx 8$\,km/s 估算，到时误差为 $1$\,s 即引起约 $8$\,km 的震中距误差，足以影响对断层结构的判断和应力计算的可靠性。因此，主流深度学习震相拾取模型~\citep{zhu2018phasenet,mousavi2020eqtransformer,zhou2025transeis} 通常将到时绝对误差控制目标设定为 $\le 0.5$\,s，并以此作为 “真正例” 的判定阈值。
+近震定位精度受震相到时拾取精度、台站几何和速度模型共同制约。以波速 $v  \approx 6 $～$8 km/s$ 作量级估计，$1$\,s 的到时误差对应单台约 $6$～$8$\, km 的距离误差，可能影响对断层结构的判断和应力分析的可靠性。目前主流深度学习震相拾取模型~\citep{zhu2018phasenet,mousavi2020eqtransformer,zhou2025transeis} 通常以到时残差  $\le 0.5$\,s，作为判定真正例的容差。
 
 % TODO 图 2-1：典型近震三分量波形与 P/S 震相标注示意图。
 
@@ -20,7 +20,7 @@
 
 \subsection{卷积层与残差结构}\label{sec:bg-cnn}
 
-卷积神经网络 (Convolutional Neural Network, CNN) 通过局部感受野与权值共享，能够高效地从序列或图像数据中提取局部特征。\citet{he2016deep} 提出的残差结构 (Residual Network, ResNet) 在深度网络训练中缓解了梯度消失和性能退化问题，使得堆叠数十层乃至上百层的网络成为可能。残差块的核心思想是引入跨层恒等连接，使网络学习 “残差映射” $\mathcal{F}(x) = \mathcal{H}(x) - x$ 而非直接学习目标映射 $\mathcal{H}(x)$。配合 Batch Normalization~\citep{ioffe2015batch} 与 Dropout~\citep{srivastava2014dropout}，深层 CNN 能够稳定地训练并具备较好的泛化能力。
+卷积神经网络 (Convolutional Neural Network, CNN) 通过局部感受野与权值共享，能够高效地从序列或图像数据中提取局部特征。\citet{he2016deep} 提出的残差结构 (Residual Network, ResNet) 在深度网络训练中缓解了性能退化问题，使得堆叠数十层乃至上百层的网络成为可能。残差块的核心思想是引入跨层恒等连接，使网络学习 “残差映射” $\mathcal{F}(x) = \mathcal{H}(x) - x$ 而非直接学习目标映射 $\mathcal{H}(x)$。配合 Batch Normalization~\citep{ioffe2015batch} 与 Dropout~\citep{srivastava2014dropout}，深层 CNN 能够稳定地训练并具备较好的泛化能力。
 
 \subsection{循环网络与 BiLSTM}\label{sec:bg-rnn}
 
@@ -76,7 +76,7 @@
 \begin{equation}\label{eq:gr}
     \log_{10} N(M) = a - b\,M,
 \end{equation}
-其中常数 $a$ 反映了区域地震活动水平 (即生产率)，$b$ 值则是双对数图上拟合直线的斜率，反映大、小震的相对频度比：$b$ 值越大表示小震占比越高、应力水平相对较低；$b$ 值下降则提示介质中应力积累加剧、大震发生概率上升~\citep{wyss1973physical,shaw2025bvalue}。$b$ 值的稳定估计需要先确定完备震级 $M_c$，再对 $M \ge M_c$ 的事件进行最小二乘或最大似然拟合。本论文采用最大曲率法 (MAXC, Maximum Curvature)~\citep{wiemer2000minimum}，将非累计频度--震级分布中频度最高的那一震级取为 $M_c$；同时用自助法 (bootstrap, 100 次迭代) 估计 $M_c$ 的标准差~\citep{woessner2005assessing}。所有 $M_c$ 和 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，其参数设定 (滑动窗口大小 500 事件、震级分箱 0.1、窗口重叠 4\%、自助迭代 100 次) 在附录中给出。
+其中常数 $a$ 反映了区域地震活动水平，$b$ 值则是对数图上拟合直线的斜率，反映大、小震的相对频度比：$b$ 值越大表示小震占比越高、应力水平相对较低；$b$ 值下降则提示介质中应力积累加剧、大震发生概率上升~\citep{wyss1973physical,shaw2025bvalue}。$b$ 值的稳定估计需要先确定完备震级 $M_c$，再对 $M \ge M_c$ 的事件进行最小二乘或最大似然拟合。本论文采用最大曲率法 (MAXC, Maximum Curvature)~\citep{wiemer2000minimum}，将非累计频度--震级分布中频度最高的那一震级取为 $M_c$；同时用自助法 (bootstrap, 100 次迭代) 估计 $M_c$ 的标准差~\citep{woessner2005assessing}。所有 $M_c$ 和 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，其参数设定 (滑动窗口大小 500 事件、震级分箱 0.1、窗口重叠 4\%、自助迭代 100 次) 在附录中给出。
 
 \subsection{b-positive 估算方法}\label{sec:bg-b-positive}
 
@@ -90,7 +90,7 @@
 
 \subsection{检索增强生成}\label{sec:bg-rag}
 
-大语言模型 (Large Language Model, LLM) 在开放式问答与文本综合上表现出强大的能力，但其生成过程依赖预训练时记忆的知识，容易产生与事实不符的“幻觉” (hallucination)~\citep{ji2023hallucination}。检索增强生成 (Retrieval-Augmented Generation, RAG)~\citep{lewis2020rag} 在生成之前先从外部数据源检索与问题相关的片段，再以检索结果约束模型的回答，从而把回答“锚定”在可追溯的领域数据上。标准的 vector-RAG 把数据切分为文本块并计算嵌入向量，按向量相似度检索前 $k$ 个文本块供模型综合；这种方式擅长回答局部、具体的问题，但难以在成千上万条记录之上形成全局性的结论。
+大语言模型 (Large Language Model, LLM) 在开放式问答与文本综合上表现出强大的能力，但其生成过程依赖预训练时记忆的知识，容易产生与事实不符的“幻觉” (hallucination)~\citep{ji2023hallucination}。检索增强生成 (Retrieval-Augmented Generation, RAG)~\citep{lewis2020rag} 在生成之前先从外部数据源检索与问题相关的片段，并将其作为上下文输入模型，使回答建立在外部领域数据之上，便于溯源，并有助于减少幻觉。标准的 vector-RAG 把数据切分为文本块并计算嵌入向量，按向量相似度检索前 $k$ 个文本块供模型综合；这种方式擅长回答局部、具体的问题，但难以在成千上万条记录之上形成全局性的结论。
 
 \subsection{GraphRAG 与社区检测}\label{sec:bg-graphrag}
 

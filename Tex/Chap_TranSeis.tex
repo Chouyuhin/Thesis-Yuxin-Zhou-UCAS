@@ -4,7 +4,7 @@
 
 \section{研究动机}\label{sec:trans-motivation}
 
-正如第~\ref{sec:intro-soa-ai} 节所述，PhaseNet~\citep{zhu2018phasenet} 与 EQTransformer~\citep{mousavi2020eqtransformer} 作为当前国际上使用最广泛的预训练震相拾取模型，其训练数据分别基于意大利 INSTANCE 和全球 STEAD 数据集。在中国大陆数据上的应用研究反复表明，这些境外训练模型在中国地震观测网典型台站布设、震中距分布与背景噪声环境下，召回率与拾取精度均明显下降~\citep{jiang2021comparison,lin2022deep}。
+正如第~\ref{sec:intro-soa-ai} 节所述，PhaseNet~\citep{zhu2018phasenet} 与 EQTransformer~\citep{mousavi2020eqtransformer} 作为当前国际上使用最广泛的预训练震相拾取模型，其训练数据分别基于意大利 INSTANCE 和全球 STEAD 数据集。在中国大陆数据上的应用研究反复表明，这些境外训练模型在中国地震观测网典型台站布设、震中距分布与背景噪声环境下，召回率与拾取精度均明显下降~\citep{jiang2021comparison}。
 
 谛听 (DiTing) 1.0 数据集~\citep{zhao2023diting} 提供了一个从 1300 余个台站记录的、约 78.7 万事件、274 万条三分量波形的中国大陆波形库，且对每个事件均给出 P 波与 S 波的人工拾取到时标签，是发展面向中国大陆的预训练模型最重要的数据资源。然而 DiTing 1.0 的样本规模远大于以往同类数据集，其训练对算法结构、内存与算力效率均提出了新的要求。本工作的目标是在 DiTing 1.0 之上：
 \begin{itemize}[leftmargin=2em,nosep]
@@ -37,8 +37,8 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 
 解码器由 7 层 “上采样 + 卷积” 块组成，与编码器形成镜像，最后一层为 $1\times 11$ 卷积接 sigmoid 激活，输出每一采样点的概率值。整个模型给出两个独立的输出场：
 \begin{itemize}[leftmargin=2em,nosep]
-    \item \emph{detection field}：事件检测概率序列；
-    \item \emph{P, S field}：P/S 震相概率序列。
+    \item detection field：事件检测概率序列；
+    \item P, S field：P/S 震相概率序列。
 \end{itemize}
 
 \section{训练策略}\label{sec:trans-train}
@@ -132,7 +132,7 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
     \label{tab:trans-compare}
 \end{table}
 
-从对比结果可观察到三个突出现象：(1) PhaseNet 在 P/S 精度上偏低，但漏检率极低，体现出 \emph{敏感度高但精度低} 的特征 (“宁愿误报也不漏报”)；(2) EQTransformer 反而在 S 拾取上更强，可能与其注意力机制能够更好地聚焦于 S 波相位形成的位置有关；(3) TranSeis 在 P、S 精度上均达到最优，S 波到时残差的标准差也最小 (0.055\,s)，但 P 波残差标准差略大于 PhaseNet (0.033\,s 对 0.027\,s)，其优势更多体现为在噪声样本与漏检样本上的整体稳定性。
+从对比结果可观察到三个突出现象：(1) PhaseNet 在 P/S 精度上偏低，但漏检率极低，体现出敏感度高但精度低的特征 (“宁愿误报也不漏报”)；(2) EQTransformer 反而在 S 拾取上更强，可能与其注意力机制能够更好地聚焦于 S 波相位形成的位置有关；(3) TranSeis 在 P、S 精度上均达到最优，S 波到时残差的标准差也最小 (0.055\,s)，但 P 波残差标准差略大于 PhaseNet (0.033\,s 对 0.027\,s)，其优势更多体现为在噪声样本与漏检样本上的整体稳定性。
 
 % TODO 图 3-4：三种模型联合精度密度对比 (复用 Zhou2025 CAGEO Fig. 7)。
 
@@ -148,7 +148,7 @@ TXED~\citep{chen2024txed} 是面向美国得克萨斯州 TexNet 区域台网构�
 
 \subsection{巧家连续波形}\label{sec:trans-qiaojia}
 
-将模型应用于巧家--东川地区 200 天的连续波形 (2022.08.25--2023.03.13)，包括 201 个短周期台和 10 个宽频带台。模型对高信噪比、低信噪比、波形重叠以及背景噪声较强等多种条件均能给出合理的事件检测和震相到时输出 (见第~\ref{chap:catalog} 章)。在 \emph{某些事件} 中模型甚至能从波形微小起伏中识别出弱信号，提示出可能存在的弱事件，这种敏感性有助于避免在人工标注错误情况下机器盲从。
+将模型应用于巧家--东川地区 200 天的连续波形 (2022.08.25--2023.03.13)，包括 201 个短周期台和 10 个宽频带台。模型对高信噪比、低信噪比、波形重叠以及背景噪声较强等多种条件均能给出合理的事件检测和震相到时输出 (见第~\ref{chap:catalog} 章)。在某些事件中模型甚至能从波形微小起伏中识别出弱信号，提示出可能存在的弱事件，这种敏感性有助于避免在人工标注错误情况下机器盲从。
 
 % TODO 图 3-5：DiTing、DiTing 2.0、TXED 上的拾取误差箱线图 (复用 Zhou2025 CAGEO Fig. 9)。
 
