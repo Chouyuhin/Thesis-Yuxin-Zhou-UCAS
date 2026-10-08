@@ -7,6 +7,7 @@
 \nomenclatureitem[$\Unit{s}$]{$T_P$}{P 波到时}
 \nomenclatureitem[$\Unit{s}$]{$T_S$}{S 波到时}
 \nomenclatureitem[$\Unit{km}$]{$\Delta$}{震中距}
+\nomenclatureitem[$\Unit{km}$]{$R$}{震源距}
 \nomenclatureitem[$\Unit{Pa}$]{$\tau$}{断层面剪应力分量}
 \nomenclatureitem[$\Unit{Pa}$]{$\sigma_n$}{断层面正应力分量 (拉为正)}
 \nomenclatureitem[$\Unit{Pa}$]{$p$}{孔隙流体压力}
@@ -16,9 +17,17 @@
 \nomenclatureitem[$\Unit{Pa}$]{$\Delta\mathrm{CFS}$}{库仑破裂应力变化}
 \nomenclatureitem[$\Unit{Pa}$]{$\mu$}{剪切模量}
 \nomenclatureitem[$\Unit{1}$]{$\nu$}{泊松比}
-\nomenclatureitem[$\Unit{Pa}$]{$A$}{速率--状态摩擦直接效应参数 $a\sigma_n$}
-\nomenclatureitem[$\Unit{a}$]{$\tau_a$}{特征松弛时间}
-\nomenclatureitem[$\Unit{a^{-1}}$]{$r_0$}{背景地震率}
+\nomenclatureitem[$\Unit{Pa \cdot s}$]{$\eta$}{黏度}
+\nomenclatureitem[$\Unit{1}$]{$B$}{Skempton 系数}
+\nomenclatureitem[$\Unit{mm \cdot a^{-1}}$]{$\dot{s}$}{断层长期滑动速率}
+\nomenclatureitem[$\Unit{km}$]{$D_L$}{断层锁定深度}
+\nomenclatureitem[$\Unit{Pa \cdot a^{-1}}$]{$\dot{\tau}$}{构造剪应力加载速率}
+\nomenclatureitem[$\Unit{m^2 \cdot s^{-1}}$]{$D$}{水力扩散系数}
+\nomenclatureitem[$\Unit{1}$]{$\alpha$}{扩散前缘包络指数 ($r \propto t^{\alpha}$)}
+\nomenclatureitem[$\Unit{Pa}$]{$A\sigma$}{速率--状态摩擦直接效应参数}
+\nomenclatureitem[$\Unit{a}$]{$\tau$}{速率--状态摩擦特征松弛时间}
+\nomenclatureitem[$\Unit{1}$]{$\gamma\,b$}{背景地震率常数}
+\nomenclatureitem[$\Unit{a}$]{$t_\varepsilon$}{触发概率评估时间窗}
 \nomenclatureitem[$\Unit{1}$]{$P$}{触发概率}
 \nomenclatureitem[$\Unit{1}$]{$M$}{地震震级}
 \nomenclatureitem[$\Unit{1}$]{$M_c$}{完备震级}
@@ -45,9 +54,27 @@
 \nomenclatureitem{STA/LTA}{Short-Term / Long-Term Average (短时平均/长时平均)}
 \nomenclatureitem{MAE}{Mean Absolute Error (平均绝对误差)}
 \nomenclatureitem{CFS}{Coulomb Failure Stress (库仑破裂应力)}
+\nomenclatureitem{FMD}{Frequency--Magnitude Distribution (频度--震级分布)}
+\nomenclatureitem{MAXC}{Maximum Curvature method (最大曲率法，用于估算 $M_c$)}
 \nomenclatureitem{GNSS}{Global Navigation Satellite System (全球导航卫星系统)}
 \nomenclatureitem{CENC}{China Earthquake Networks Center (中国地震台网中心)}
+\nomenclatureitem{LLM}{Large Language Model (大语言模型)}
+\nomenclatureitem{KG}{Knowledge Graph (知识图谱)}
+\nomenclatureitem{RAG}{Retrieval-Augmented Generation (检索增强生成)}
+\nomenclatureitem{GraphRAG}{Graph-based Retrieval-Augmented Generation (基于图的检索增强生成)}
 \nomenclatureitem{DiTing}{谛听 (中国大陆地震 AI 数据集)}
 \nomenclatureitem{STEAD}{Stanford EArthquake Dataset}
 \nomenclatureitem{TXED}{Texas Earthquake Dataset for AI}
 \nomenclatureitem{INSTANCE}{Italian seismic dataset for machine learning}
+
+\section*{模型与软件}
+\nomenclatureitem{\textbf{Name}}{\textbf{Description}}
+\nomenclatureitem{TranSeis}{本文提出的多任务地震波形预训练模型 (检测 + P/S 震相拾取)}
+\nomenclatureitem{EQTransformer}{基于注意力机制的多任务地震检测与震相拾取模型}
+\nomenclatureitem{PhaseNet}{基于 U-Net 的震相拾取模型}
+\nomenclatureitem{DeepDenoiser}{基于深度学习的地震波形降噪模型}
+\nomenclatureitem{GAMMA}{基于高斯混合模型的震相关联算法}
+\nomenclatureitem{HypoInverse}{绝对震源定位程序}
+\nomenclatureitem{HypoDD}{双差相对定位程序}
+\nomenclatureitem{ZMAP}{地震活动性统计分析工具包}
+\nomenclatureitem{SeismoStats}{开源地震统计分析库 (本文贡献二维 $b$ 值制图模块)}

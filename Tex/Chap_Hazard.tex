@@ -1,6 +1,6 @@
 \chapter{巧家--东川地震空区强震危险性分析}\label{chap:hazard}
 
-第~\ref{chap:catalog} 章构建的高精度地震目录回答了 “这一空区到底有多活跃” 的问题。然而仅基于地震活动性的密集程度并不足以判断空区是否处于强震孕育阶段——尤其当观测到的事件中相当一部分由水库蓄水触发时，其释放的能量并不等价于深部构造应力的真实降低。一个悬而未决的关键问题是：水库蓄水究竟是提前释放了积累的构造应变 (可能导致大震)，还是仅仅活化了浅部次级裂隙、从而掩蔽了深部构造能量的静默积累？本章引入三条互相独立、可定量化的证据来回答这一问题：(1) 基于 GNSS 应变率与黏弹性介质模型的库仑破裂应力 (CFS) 速率场，以及基于 GNSS 剖面的震间锁定模型 (第~\ref{sec:hz-loading} 节)，给出构造加载状态的空间分布与深度分布；(2) 速率--状态摩擦触发概率与 $b$ 值时空分布 (第~\ref{sec:hz-rs}、\ref{sec:hz-bvalue} 节)，给出统计意义下的应力状态指标；(3) 水库荷载的 Boussinesq 弹性应力建模与孔隙压力扩散分析 (第~\ref{sec:hz-reservoir} 节)，给出区分水库触发事件与构造加载事件的力学判据。
+第~\ref{chap:catalog} 章构建的高精度地震目录回答了“这一空区到底有多活跃”的问题。然而仅基于地震活动性的密集程度并不足以判断空区是否处于强震孕育阶段——尤其当观测到的事件中相当一部分由水库蓄水触发时，其释放的能量并不等价于深部构造应力的真实降低。一个悬而未决的关键问题是：水库蓄水究竟是提前释放了积累的构造应变 (可能导致大震)，还是仅仅活化了浅部次级裂隙、从而掩蔽了深部构造能量的静默积累？本章引入三条互相独立、可定量化的证据来回答这一问题：(1) 基于 GNSS 应变率与黏弹性介质模型的库仑破裂应力 (CFS) 速率场，以及基于 GNSS 剖面的震间锁定模型 (第~\ref{sec:hz-loading} 节)，给出构造加载状态的空间分布与深度分布；(2) 速率--状态摩擦触发概率与 $b$ 值时空分布 (第~\ref{sec:hz-rs}、\ref{sec:hz-bvalue} 节)，给出统计意义下的应力状态指标；(3) 水库荷载的 Boussinesq 弹性应力建模与孔隙压力扩散分析 (第~\ref{sec:hz-reservoir} 节)，给出区分水库触发事件与构造加载事件的力学判据。
 
 本章最后一节 (第~\ref{sec:hz-decoupling} 节) 整合所有证据，提出 \textbf{“浅部水库触发 / 深部构造锁定”垂向解耦} 模型，即浅部水库触发地震掩蔽深部构造锁定的机制，并基于该模型对巧家--东川空区当前的临界状态作定量估计。
 
@@ -10,9 +10,9 @@
 
 本研究的构造加载场来源于 \citet{zhang2024gnss} 在球面样条插值框架下反演得到的中国大陆 GNSS 高分辨率应变率结果，其输入为遍布中国大陆的 GNSS 连续站和流动站速度场~\citep{wang2020crustal}。研究区附近的 GNSS 速度矢量呈现出明显的 SSE 向运动，与川滇菱形块体相对扬子块体的左旋走滑运动相一致。膨胀率 (dilatation rate) 在巧家--东川带北段呈现显著的正值 (压缩)，量级达到 $10^{-9}\,\mathrm{yr}^{-1}$ (图~\ref{fig:cat-region}b)，与已有的应变率反演结果相符~\citep{xu2017coulomb,cao2024strain}。
 
-为了验证反演得到的应变速率场对该区域 GNSS 速度场的拟合质量，本研究将由计算应变率反算的速度场与原始 GNSS 观测进行了空间对比 (图~\ref{fig:hz-gnss})。侧向边界上的水平位移由观测 GNSS 水平速度场插值给出。沿断层走向附近速度梯度剧烈处，模拟与观测的速度向量在大小与方向上均高度吻合，证实了所用应变率--速度反演的方法学一致性。
+为了验证反演得到的应变速率场对该区域 GNSS 速度场的拟合质量，本研究将由计算应变率反算的速度场与原始 GNSS 观测进行了空间对比 (图~\ref{fig:hz-gnss})。侧向边界上的水平位移由观测 GNSS 水平速度场插值给出。沿断层走向附近速度梯度剧烈处，模拟与观测的速度向量在大小与方向上均高度吻合，证实了所用应变率--速度反演方法的内部一致性。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/cee_fig7.jpg}
     \bicaption{\enspace 模拟 GNSS 速度场与边界约束的验证。(A) 观测 GNSS 速度矢量 (红色) 与用于应变驱动速度场重建的边界约束矢量 (绿色)；(B) 观测 (红色) 与模拟 (蓝色) 速度场在研究区的空间对比}{\enspace Validation of the simulated GNSS velocity field}
@@ -22,7 +22,7 @@
 \subsection{黏弹性 CFS 速率场}\label{sec:hz-cfs-calc}
 
 在川滇地区典型的脆性 + 黏弹性分层结构下，CFS 由弹性短期响应与黏弹性长期松弛响应共同贡献。本研究采用 Maxwell 分层黏弹性介质模型~\citep{shi2008viscosity}，介质参数取：剪切模量 $\mu = 30 \times 10^{9}$\,Pa、泊松比 $\nu = 0.25$~\citep{cao2024strain}；黏度按表~\ref{tab:hz-viscosity} 给出。
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \bicaption{\enspace 黏弹性模型分层黏度系数}{\enspace Viscosity coefficients of the layered viscoelastic model}
     \footnotesize
     \setlength{\tabcolsep}{16pt}
@@ -41,13 +41,13 @@
 \end{table}
 参考断层面参数取自 \citet{zhao2015fault} 给出的小江断裂带巧家--东川段几何：倾角 $85^\circ$、走向 $167^\circ$。表观摩擦系数 $\mu' = 0.4$。孔隙压力部分采用一个高度简化的模型：以白鹤滩官方坝前水位记录为参考，假设水位变化对孔隙压力的影响随距水库的距离指数衰减，特征衰减半径取 5\,km (见第~\ref{sec:bg-cfs} 节)。
 
-按~\eqref{eq:cfs} 计算得到的库仑应力速率场 (CFS rate, $\dot{\mathrm{CFS}}$) 在研究区呈现明显的特征 (图~\ref{fig:hz-cfs}a)：以巧家以南为中心、向西南延伸至东川的宽阔正值带，最高值超过 8\,kPa/yr，与前人结果一致~\citep{li2020coulomb,cao2024strain}；局部峰值 ($\sim 10$\,kPa/yr) 集中于则木河--小江断裂中段，具体位于巧家--东川段的北部 (图~\ref{fig:hz-cfs}b)；中等强度的正值 (3--6\,kPa/yr) 沿则木河断裂向西延伸、沿蛟脚河断裂向北延伸；而在主断段东北的昭桥断裂以东出现局部负值，构成显著的正负相邻转换带。本研究区的高 CFS rate 带位置与第~\ref{chap:catalog} 章给出的地震主走廊几何上几乎完全重合。
+按~\eqref{eq:cfs} 计算得到的库仑应力速率场 (CFS rate, $\dot{\mathrm{CFS}}$) 在研究区呈现明显的分区特征 (图~\ref{fig:hz-cfs}a)：以巧家以南为中心、向西南延伸至东川的宽阔正值带，最高值超过 8\,kPa/yr，与前人结果一致~\citep{li2020coulomb,cao2024strain}；局部峰值 ($\sim 10$\,kPa/yr) 集中于则木河--小江断裂中段，具体位于巧家--东川段的北部 (图~\ref{fig:hz-cfs}b)；中等强度的正值 (3--6\,kPa/yr) 沿则木河断裂向西延伸、沿蛟脚河断裂向北延伸；而在主断段东北的昭桥断裂以东出现局部负值，构成显著的正负相邻转换带。本研究区的高 CFS rate 带位置与第~\ref{chap:catalog} 章给出的地震主走廊在几何上几乎完全重合。
 
 \subsection{地震事件与 CFS rate 场的空间一致性}\label{sec:hz-cfs-coincidence}
 
 将本研究目录中的事件 (5218 个) 投影到 CFS rate 场上，结果显示：\textbf{所有事件均位于 $\dot{\mathrm{CFS}} > 0$ 的正应力加载区}；其中位于高 CFS rate 值区域 (定义为 $\dot{\mathrm{CFS}} > \overline{\dot{\mathrm{CFS}}}$，即区域平均值以上) 的事件占 \textbf{93.7\%}。该一致性具有双重意义：(1) 它独立印证了 AI 检测得到的事件具有物理意义上的空间合理性，并非随机噪声触发的伪事件；(2) 它表明 CFS rate 可作为面向中国西南地震空区的一阶定量危险性指标，与 \citet{stein1999role} 在全球多个事件后给出的统计结论一致。高 CFS rate 区同时对应于低 $b$ 值区间 (0.8--0.95，图~\ref{fig:hz-cfs}e)。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/cee_fig5.jpg}
     \bicaption{\enspace 巧家--东川段构造加载、触发概率与 $b$ 值演化的综合分析。(a) 库仑破裂应力速率 (CFS rate) 空间分布，红色为应力积累有利区。(b) 小江断裂系统不同断段沿走向的 CFS rate 值。(c) 速率--状态摩擦触发概率空间分布。(d) 地震位置上 CFS rate 与触发概率的散点拟合，红色虚线为显著正相关拟合 ($R^2 = 0.55$, $p < 0.001$)，符号颜色为震级。(e) 用 ZMAP 计算的 $b$ 值空间分布。(f) 用 ZMAP 计算的 $b$ 值随时间的变化，虚线为标准差}{\enspace Coulomb stress rate, triggering probability, and statistical validation in the Qiaojia--Dongchuan segment}
@@ -56,21 +56,21 @@
 
 \subsection{基于 GNSS 剖面的震间锁定模型}\label{sec:hz-locking}
 
-CFS 速率场给出了构造加载的平面分布，但要判断水库触发地震与构造加载地震是否在深度上分离，还需要构造加载沿深度的分布。为此，本研究利用一个包含 419 个台站的水平 GNSS 速度场 (华南块体固定参考框架，$1\sigma$ 中位数约 0.2--0.3\,mm/yr) 对小江断裂的震间加载进行剖面建模 (图~\ref{fig:hz-locking})。速度矢量被投影到垂直于断层 (走向 $167^\circ$、倾角 $85^\circ$，在反平面近似下视为垂直) 的剖面上；剖面走廊半宽 100\,km，沿走向在巧家、东川两个锚点之外各延伸 60\,km ($N = 22$ 个台站)。结果对 40--80\,km 的延伸范围稳定，而仅用空区段本身的台站无法分辨锁定深度。
+CFS 速率场给出了构造加载的平面分布，但要判断水库触发地震与构造加载地震是否在深度上分离，还需要构造加载沿深度的分布。为此，本研究利用一个包含 419 个台站的水平 GNSS 速度场 (华南块体固定参考框架，$1\sigma$ 中位数约 0.2--0.3\,mm/yr) 对小江断裂的震间加载进行剖面建模 (图~\ref{fig:hz-locking})。速度矢量投影到垂直于断层 (走向 $167^\circ$、倾角 $85^\circ$，在反平面近似下视为垂直) 的剖面上；剖面走廊半宽 100\,km，沿走向在巧家、东川两个锚点之外各延伸 60\,km ($N = 22$ 个台站)。结果在 40--80\,km 的延伸范围内保持稳定，而仅用空区段本身的台站无法分辨锁定深度。
 
 断层平行分量以经典的弹性螺型位错模型~\citep{savage1973geodetic} 拟合：
 \begin{equation}\label{eq:screw}
-    v(x) = \frac{\dot{s}}{\pi}\arctan\!\left(\frac{x}{D}\right),
+    v(x) = \frac{\dot{s}}{\pi}\arctan\!\left(\frac{x}{D_L}\right),
 \end{equation}
-其中 $x$ 为到断层的垂直距离，$\dot{s}$ 为长期滑动速率，$D$ 为锁定深度。锁定深度由网格搜索与加权线性最小二乘联合确定，不确定度由 3000 次台站自助重采样给出。拟合得到 \textbf{滑动速率 $\dot{s} = 10.9$\,mm/yr、锁定深度 $D = 23.8$\,km}，与前人对小江北段的估计一致 (图~\ref{fig:hz-locking}d)。断层法向分量平坦 (加权均值 $-0.48$\,mm/yr)，支持纯走滑处理；剔除水库 30\,km 范围内的 5 个台站后，拟合结果的变化小于其不确定度。由于该速度解包含了蓄水期，这一剔除检验同时排除了水库荷载形变对结果的污染。
+其中 $x$ 为到断层的垂直距离，$\dot{s}$ 为长期滑动速率，$D_L$ 为锁定深度。锁定深度由网格搜索与加权线性最小二乘联合确定，不确定度由 3000 次台站自助重采样给出。拟合得到 \textbf{滑动速率 $\dot{s} = 10.9$\,mm/yr、锁定深度 $D_L = 23.8$\,km}，与前人对小江北段的估计一致 (图~\ref{fig:hz-locking}d)。断层法向分量平坦 (加权均值 $-0.48$\,mm/yr)，支持纯走滑处理；剔除水库 30\,km 范围内的 5 个台站后，拟合结果的变化小于其不确定度。由于该速度解包含了蓄水期，这一剔除检验同时排除了水库荷载形变对结果的污染。
 
 由螺型位错模型，锁定断层面上深度 $z$ 处的构造剪应力加载速率为
 \begin{equation}\label{eq:stressing-rate}
-    \dot{\tau}(z) = \frac{\mu\,\dot{s}\,D}{\pi\,(D^2 - z^2)}, \qquad z < D,
+    \dot{\tau}(z) = \frac{\mu\,\dot{s}\,D_L}{\pi\,(D_L^2 - z^2)}, \qquad z < D_L,
 \end{equation}
-其中 $\mu = 30$\,GPa。由此得到的加载速率自 5\,km 深处的 $\approx 4.6$\,kPa/yr 上升到 15--20\,km 深处的 \textbf{7.3--15.1\,kPa/yr} (图~\ref{fig:hz-locking}e)，从一条完全独立的途径框定了上一节 $\sim 10$\,kPa/yr 的 CFS 速率。更重要的是，构造加载集中在 15--20\,km 这一深度区间——恰好与第~\ref{chap:catalog} 章识别出的深部安静震带同深——而不是近地表。
+其中 $\mu = 30$\,GPa。由此得到的加载速率自 5\,km 深处的 $\approx 4.6$\,kPa/yr 上升到 15--20\,km 深处的 \textbf{7.3--15.1\,kPa/yr} (图~\ref{fig:hz-locking}e)，从一条完全独立的途径印证了上一节 $\sim 10$\,kPa/yr 的 CFS 速率。更重要的是，构造加载集中在 15--20\,km 这一深度区间——恰好与第~\ref{chap:catalog} 章识别出的深部安静震带处于同一深度——而不是近地表。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/gap_fig5.pdf}
     \bicaption{\enspace 横跨巧家--东川地震空区的小江主断震间加载。(a) 华南块体固定的 GNSS 速度场与 $1\sigma$ 误差椭圆、断层迹线 (走向 $167^\circ$) 与剖面走廊，水库 30\,km 范围内的台站以三角形标出。(b) 断层平行速度剖面与弹性螺型位错拟合，及其 68\%/95\% 自助置信带与备选锁定深度 (虚线)。(c) 断层法向分量 (加权均值 $-0.48$\,mm/yr，与纯走滑运动一致)。(d) 滑动速率与锁定深度之间的自助权衡 (68\%/95\% 等值线)，菱形为已发表的小江北段估计。(e) 断层面上构造剪应力加载速率随深度的变化，阴影带分别标注受水库扰动的深度与深部震带}{\enspace Interseismic loading of the Xiaojiang main fault across the Qiaojia--Dongchuan seismic gap: (a) GNSS velocity field; (b) fault-parallel profile with screw-dislocation fit; (c) fault-normal component; (d) slip-rate/locking-depth trade-off; (e) tectonic shear stressing rate versus depth}
@@ -83,7 +83,7 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 把~\ref{sec:hz-loading} 节得到的 $\dot{\mathrm{CFS}}$ 场代入第~\ref{sec:bg-rs} 节的速率--状态摩擦模型~\eqref{eq:rate-state} 与~\eqref{eq:trigger}，可得到研究区域逐网格的地震触发概率。本研究中各参数取值参考 \citet{dieterich1996kilgore,catalli2008modeling,xu2017coulomb} 在类似研究中的设置：
 \begin{itemize}[leftmargin=2em,nosep]
-    \item 直接效应参数 $A\sigma = 0.3$\,MPa (典型范围 $0.0012$--$0.6$\,MPa 的中位)；
+    \item 直接效应参数 $A\sigma = 0.3$\,MPa (典型范围 $0.0012$--$0.6$\,MPa 的中值)；
     \item 特征松弛时间 $\tau = 10$\,yr；
     \item 背景地震率常数 $\gamma\,b = 0.01$；
     \item 评估时间窗 $t_\varepsilon = 6$\,yr。
@@ -91,35 +91,51 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \subsection{触发概率分布}\label{sec:hz-trigger-results}
 
-在上述参数下，研究区域的触发概率分布在 0.4007--1.0000 之间，区域平均值 \textbf{$P_{\text{avg}} = 0.5107$} (图~\ref{fig:hz-cfs}c)。最高触发概率区域 (接近 1.0) 集中于巧家以南、小江主断北段，与高 CFS rate 带、与第~\ref{chap:catalog} 章给出的地震丛集走廊在空间上一致。
+在上述参数下，研究区域的触发概率分布在 0.4007--1.0000 之间，区域平均值 \textbf{$P_{\text{avg}} = 0.5107$} (图~\ref{fig:hz-cfs}c)。最高触发概率区域 (接近 1.0) 集中于巧家以南、小江主断北段，与高 CFS rate 带以及第~\ref{chap:catalog} 章给出的地震丛集走廊在空间上一致。
 
 \subsection{参数不确定性}\label{sec:hz-trigger-uncertainty}
 
-由于直接效应参数 $A\sigma$ 与特征松弛时间 $\tau$ 在物理意义上存在合理变化范围，本研究对该组参数在合理区间内做了扫描敏感性分析 (见附录)。结果表明：(1) 当 $A\sigma$ 在 $0.05$--$0.6$\,MPa 范围内变化时，触发概率均值在 0.30--0.75 之间变化；(2) $\tau$ 在 $5$--$30$\,yr 范围内变化时，触发概率均值变化幅度较小 (<0.1)；(3) 在所有参数组合下，研究区的相对应力加载分布形态保持稳定，触发概率与 CFS rate 之间均呈显著的正相关 ($R^2 = 0.55$, $p < 0.001$，图~\ref{fig:hz-cfs}d)。这一稳健性结论表明本研究的结论对参数取值具有较好的鲁棒性。
+由于直接效应参数 $A\sigma$ 与特征松弛时间 $\tau$ 在物理意义上均存在合理的变化范围，本研究在 $A\sigma \in [0.05,\,0.6]$\,MPa 与 $\tau \in [5,\,100]$\,yr 的区间内对这组参数做了二维扫描敏感性分析 (图~\ref{fig:hz-trigger-sens})。结果表明：
+
+\begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em]
+    \item 在固定 $\tau$ 的条件下，触发概率均值对 $A\sigma$ 极不敏感——$A\sigma$ 在整个 $0.05$--$0.6$\,MPa 区间内变化时，均值的改变量不超过 0.04 (以 $\tau = 10$\,yr 为例，由 0.54 降至 0.51)，且在 $A\sigma > 0.3$\,MPa 之后曲线基本水平；
+    \item $\tau$ 才是主导参数——在 $A\sigma = 0.3$\,MPa 处，均值随 $\tau$ 由 5\,yr 的 0.38 单调升至 100\,yr 的 0.72，说明触发概率的绝对水平主要由所假设的特征时间尺度决定；
+    \item 本章采用的参数组合 ($A\sigma = 0.3$\,MPa、$\tau = 10$\,yr，图中红色五角星) 给出 $P_{\text{avg}} = 0.5107$，位于整个扫描区间的中下部，属于偏保守的取值；
+    \item 在所有参数组合下，研究区内相对应力加载的分布形态保持稳定，触发概率与 CFS rate 之间始终呈显著正相关 ($R^2 = 0.55$, $p < 0.001$，图~\ref{fig:hz-cfs}d)。
+\end{enumerate}
+
+因此，本章关于“研究区整体处于应力积累状态、且高触发概率区与地震丛集走廊在空间上一致”的结论对参数取值并不敏感；但触发概率的绝对数值应理解为与所选特征时间尺度绑定的相对指标，而非严格意义上的概率预测。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Img/gap_figS3.jpg}
+    \bicaption{\enspace 速率--状态摩擦触发概率均值对物理参数的敏感性。横轴为直接效应参数 $A\sigma$，不同颜色的曲线对应不同的特征松弛时间 $\tau$ ($5$--$100$\,yr)；红色五角星标注本章正文采用的参数组合 ($A\sigma = 0.3$\,MPa、$\tau = 10$\,yr)。曲线沿横轴近乎水平，而不同 $\tau$ 之间差异显著，说明 $\tau$ 是主导参数}{\enspace Sensitivity of the mean rate-and-state triggering probability to the constitutive parameter $A\sigma$ and the characteristic time $\tau$; the red star marks the parameter set adopted in this chapter}
+    \label{fig:hz-trigger-sens}
+\end{figure}
 
 \section{$b$ 值时空分布}\label{sec:hz-bvalue}
 
-本节聚焦于 2022 年 8 月至 2023 年 3 月白鹤滩水库高蓄水期 200 天观测窗口的 $b$ 值瞬时演化。$b$ 值的估算方法 (MAXC 完备震级、b-classical 与 b-positive 双估计器、b-significant 统计检验) 与中国大陆其他区域的对照背景见第~\ref{chap:bvalue} 章。该方法学已经在六个不同构造背景下被验证；本章直接采用第~\ref{chap:bvalue} 章对小江断裂带在 7 年长窗口 (2016--2023) 的分析结果作为长期背景。
+本节聚焦于 2022 年 8 月至 2023 年 3 月白鹤滩水库高蓄水期 200 天观测窗口的 $b$ 值瞬时演化。$b$ 值的估算方法 (MAXC 完备震级、b-classical 与 b-positive 双估计器、b-significant 统计检验) 与中国大陆其他区域的对照背景见第~\ref{chap:bvalue} 章。该方法已在六个不同构造背景下得到验证；本章直接采用第~\ref{chap:bvalue} 章对小江断裂带在 7 年长窗口 (2016--2023) 的分析结果作为长期背景。
 
 \subsection{$b$ 值的空间分布}\label{sec:hz-bvalue-spatial}
 
-利用 \texttt{ZMAP}~\citep{wiemer2001zmap} 与本研究扩展的 \texttt{SeismoStats} 空间映射模块 (见第~\ref{sec:bv-spatial} 节) 对本研究 200 天窗口目录进行 $b$ 值空间扫描 (滑动窗口 500 事件、震级分箱 0.1)，得到的 $b$ 值空间分布 (图~\ref{fig:hz-cfs}e) 显示：研究区主体的 $b$ 值集中在 0.8--0.95 区间，与第~\ref{sec:bv-xj} 节给出的小江带 7 年长期背景一致；高 CFS rate 带与低 $b$ 值带在空间上整体协同，表明应力积累指标与统计学指标在大尺度上是自洽的。但是在局部尺度上，CFS rate 峰值区域并未对应于显著的 $b$ 值异常，这提示局部细结构 (例如倾斜次级断面、盲断层等) 可能扰动了简单的应力--$b$ 值线性关系。
+利用 \texttt{ZMAP}~\citep{wiemer2001zmap} 与本研究扩展的 \texttt{SeismoStats} 空间映射模块 (见第~\ref{sec:bv-spatial} 节) 对本研究 200 天窗口目录进行 $b$ 值空间扫描 (滑动窗口 500 事件、震级分箱 0.1)，得到的 $b$ 值空间分布 (图~\ref{fig:hz-cfs}e) 显示：研究区主体的 $b$ 值集中在 0.8--0.95 区间，与第~\ref{sec:bv-xj} 节给出的小江带 7 年长期背景一致；高 CFS rate 带与低 $b$ 值带在空间上整体一致，表明应力积累指标与统计学指标在大尺度上是自洽的。但是在局部尺度上，CFS rate 峰值区域并未对应于显著的 $b$ 值异常，这提示局部细结构 (例如倾斜次级断面、盲断层等) 可能扰动了简单的应力--$b$ 值线性关系。
 
 \subsection{$b$ 值的时间序列}\label{sec:hz-bvalue-time}
 
 把目录按时间滑动窗口分段后同时估算 $b$-classical$(t)$ 与 b-positive$(t)$，得到的时间序列 (图~\ref{fig:hz-cfs}f) 具有两个显著的峰值，分别对应于 2022 年 12 月 (主峰，$b \approx 1.2$) 与 2023 年 3 月 (次峰)。两次峰均与第~\ref{sec:cat-mt-fmd} 节给出的 M--T 图上的两段地震活跃期同步。两次峰之间与峰后，$b$ 值回落至 0.8--0.85 区间——与第~\ref{sec:bv-xj} 节给出的小江带长期背景一致。在观测窗口内，浅部地震活动增加之后发生了两次 $M\,4.0$ 地震，随后 $b$ 值降至 0.8 以下。
 
-需要指出的是，单时间窗口内的事件数往往不足 100 个，导致 $b$ 值的统计不确定性较大；按 \citet{shaw2025bvalue} 的统计建议，$N > 100$ 才能获得 $\sigma_b < 0.05$ 的稳健估计，而本研究目录在 monthly 时间窗口中部分窗口事件数低于 100，因此 $b$ 值随时间的局部波动需要谨慎解读。本节所有报告的“显著变化”均通过第~\ref{sec:bv-bsignificant} 节描述的 b-significant 自相关检验 ($p < 0.05$) 过滤。两段峰这一形态特征显著超出统计噪声范围，是可解释的物理信号 (与水库蓄水主峰与延迟扩散响应在时间上同步)；第~\ref{sec:cat-depth-bvalue} 节对 12 月震群簇给出的 $b = 1.32$ (95\% 置信区间 1.05--1.81) 是这一峰值的稳健估计。
+需要指出的是，单时间窗口内的事件数往往不足 100 个，导致 $b$ 值的统计不确定性较大；按 \citet{shaw2025bvalue} 的统计建议，$N > 100$ 才能获得 $\sigma_b < 0.05$ 的稳健估计，而本研究目录在逐月时间窗口中部分窗口的事件数低于 100，因此 $b$ 值随时间的局部波动需要谨慎解读。本节所有报告的“显著变化”均通过第~\ref{sec:bv-bsignificant} 节描述的 b-significant 自相关检验 ($p < 0.05$) 过滤。两段峰的形态特征显著超出统计噪声范围，是可解释的物理信号 (与水库蓄水主峰与延迟扩散响应在时间上同步)；第~\ref{sec:cat-depth-bvalue} 节对 12 月震群簇给出的 $b = 1.32$ (95\% 置信区间 1.05--1.81) 是这一峰值的稳健估计。
 
 进一步对比 $b$-classical 与 b-positive 两类估计器：在 200 天观测窗口内 b-positive 给出更精确的“峰值时刻”识别——汶川后类似的对照见第~\ref{sec:bv-discuss-bpositive} 节，泸定地震后鲜水河区也观测到了相同的现象 ($b$-classical 被余震漏记压低、b-positive 维持稳健)。这进一步印证了在白鹤滩水库蓄水的密集小震序列条件下，b-positive 是更可靠的诊断指标。
 
 \section{水库荷载与孔隙压力扩散分析}\label{sec:hz-reservoir}
 
-第~\ref{chap:catalog} 章识别出的 2022 年 12 月与 2023 年 3 月两次震群在时间上分别对应于水位峰值平台期与其后约 3--4 个月，直观上符合水库诱发地震的两类经典机制：(a) 孔弹性 (弹性) 加载，即对水柱重量的即时响应，瞬时改变地壳应力张量；(b) 孔隙压力扩散，即流体向断层带迁移、降低有效正应力的延迟响应，通常在蓄水后数月至数年显现~\citep{simpson1988reservoir,talwani1997nature}。例如 Hoover 大坝早期蓄水 (1935--1945) 的地震活动即与浅部 (<5\,km) 的孔隙压力扩散相联系~\citep{carder1945boulder,gupta2002reservoir}。本节通过三项定量分析检验这一直观判断，并据此建立区分水库触发事件与构造加载事件的力学判据。
+第~\ref{chap:catalog} 章识别出的 2022 年 12 月与 2023 年 3 月两次震群在时间上分别对应于水位峰值平台期与其后约 3--4 个月，直观上符合水库诱发地震的两类经典机制：(a) 孔弹性 (弹性) 加载，即对水柱重量的即时响应，瞬时改变地壳应力张量；(b) 孔隙压力扩散，即流体向断层带迁移、降低有效正应力的延迟响应，通常在蓄水后数月至数年显现~\citep{simpson1988reservoir,talwani1997nature}。例如 Hoover 大坝早期蓄水 (1935--1945) 的地震活动即与浅部 ($< 5$\,km) 的孔隙压力扩散相联系~\citep{carder1945boulder,gupta2002reservoir}。本节通过三项定量分析检验这一直观判断，并据此建立区分水库触发事件与构造加载事件的力学判据。
 
 \subsection{水库水位历史}\label{sec:hz-waterlevel}
 
-自 2021 年 4 月起的每日两次水位记录来自白鹤滩库区官方水文监测报告，包括坝前站新建村 (坝上游 1.8\,km)、尾水站小尾岩 (坝下游 0.9\,km)、库区沿程四个站 (葫芦口 30\,km、金塘 57\,km、葛勒 90.8\,km、中坪子 137\,km) 以及位于白鹤滩回水区之上、反映独立调度的乌东德水库的乌东德站 (177\,km)。坝前序列经单日录入错误剔除后重采样为日均值。137\,km 以内的所有库区站与坝前水位差在约 0.3\,m 以内，证实蓄水河段表现为单一水力体；本研究所有定量分析均使用坝前序列。
+自 2021 年 4 月起的每日两次水位记录来自白鹤滩库区官方水文监测报告，包括坝前站新建村 (坝上游 1.8\,km)、尾水站小尾岩 (坝下游 0.9\,km)、库区沿程四个站 (葫芦口 30\,km、金塘 57\,km、葛勒 90.8\,km、中坪子 137\,km) 以及位于白鹤滩回水区之上、反映独立调度的乌东德水库的乌东德站 (177\,km)。坝前序列经单日录入错误剔除后重采样为日均值。137\,km 以内的所有库区站与坝前水位差在约 0.3\,m 以内，证实蓄水河段表现为单一水力单元；本研究所有定量分析均使用坝前序列。
 
 \subsection{扩散前缘的空间迁移检验}\label{sec:hz-diffusion-front}
 
@@ -127,22 +143,50 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 \begin{equation}\label{eq:diffusion-front}
     r = \sqrt{4\pi D t},
 \end{equation}
-其中 $r$ 为距压力源的距离，$t$ 为流逝时间，$D$ 为水力扩散系数。对每一个重定位事件，计算其到水库水体最近点的三维距离 $r$ 与自蓄水上升起点 (2022 年 9 月 16 日) 起的流逝时间 $t$；对 $r$--$t$ 分布的上包络分别做过原点的 $r \propto \sqrt{t}$ 分位数回归 (0.90 与 0.95 分位) 以及自由指数的分位数拟合 $r \propto t^{\alpha}$，不确定度由时间分块自助 (1000 次重采样、7 天块) 给出；扩散律预测 $\alpha = 0.5$。结果表明上包络在统计上是平坦的：$\alpha = -0.06$ (丛集稳健自助 95\% 置信区间 $-0.16$ 到 $0.00$)，说明地震活动的空间足迹是静止的，可以排除一个主导整个目录的扩散前缘。然而，通过向观测到的蓄水前背景中注入以 1--10\,m$^2$/s 的规定扩散系数扩张的合成扩散群体、再运行同一估计器的模拟功效分析显示：当构造背景地震在蓄水前就已经占据了全部距离范围时 (白鹤滩为 46\,km 以内)，经典的空间迁移律对本案例不具备检验能力。
+其中 $r$ 为距压力源的距离，$t$ 为流逝时间，$D$ 为水力扩散系数。对每一个重定位事件，计算其到水库水体最近点的三维距离 $r$ 与自蓄水上升起点 (2022 年 9 月 16 日) 起的流逝时间 $t$；对 $r$--$t$ 分布的上包络分别做过原点的 $r \propto \sqrt{t}$ 分位数回归 (0.90 与 0.95 分位) 以及自由指数的分位数拟合 $r \propto t^{\alpha}$，不确定度由时间分块自助 (1000 次重采样、7 天块) 给出；扩散律预测 $\alpha = 0.5$。结果表明上包络在统计上是平坦的：$\alpha = -0.06$ (丛集稳健自助 95\% 置信区间 $-0.16$ 到 $0.00$，图~\ref{fig:hz-diffusion-envelope})，说明地震活动的空间范围是静止的，可以排除存在主导整个目录的扩散前缘。然而，模拟功效分析显示：若向观测到的蓄水前背景中注入按 1--10\,m$^2$/s 的给定扩散系数扩张的合成扩散群体，再运行同一估计器，则当构造背景地震在蓄水前就已经占据了全部距离范围时 (白鹤滩为 46\,km 以内)，经典的空间迁移律对本案例不具备检验能力。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Img/gap_diffusion_envelope.png}
+    \bicaption{\enspace 扩散前缘包络指数检验 (0.95 分位，双对数坐标)。蓝点为每个重定位事件到水库水体的三维距离 $r$ 与自蓄水上升起点 (2022 年 9 月 16 日) 起的流逝时间 $t$；红色方块为分箱后的 95 分位点，黑色实线为自由指数的分位数拟合 ($\alpha = -0.06$)，黑色虚线为扩散律要求的 $\alpha = 0.5$ ($r \propto \sqrt{t}$)}{\enspace Envelope exponent test ($\tau = 0.95$, log--log): the free-exponent quantile fit gives $\alpha \approx -0.06$ versus the $\alpha = 0.5$ required by the diffusion law (dashed)}
+    \label{fig:hz-diffusion-envelope}
+\end{figure}
 
 \subsection{单事件 $r$--$\sqrt{t}$ 检验与一维扩散模型}\label{sec:hz-single-event}
 
 因此，本研究进一步以重定位震源、由实测水位历史驱动，对两次震群在各自观测簇深度上分别进行单事件 $r$--$\sqrt{t}$ 检验。震群簇成员按显式的时空判据定义：震中位于数字化的水库水体多边形内、且发震时刻落在 2022 年 12 月 1--11 日 ($N = 136$) 或 2023 年 3 月 6--10 日 ($N = 388$) 的爆发窗口内。对每个成员，由~\eqref{eq:diffusion-front} 反推其隐含的扩散系数 $D = r^2 / (4\pi t)$，时间起点分别取蓄水上升起点 (9 月 16 日) 与达到峰值水位的时刻 (10 月 24 日)。结果表明：
 
 \begin{itemize}[leftmargin=2em,nosep]
-    \item \textbf{12 月爆发}：没有任何扩散系数能够再现其爆发日期；形式上的匹配需要 $D \ge 126$\,m$^2$/s，比典型范围高出一个数量级，此时模型退化为一个实际上的瞬时响应；
-    \item \textbf{3 月震群}：跨整个簇的逐事件检验给出一致的水力扩散系数 $D \approx 1.1$\,m$^2$/s (中位数 1.08\,m$^2$/s，四分位距 0.94--1.30\,m$^2$/s)，97\% 的事件落在发震层典型的 0.1--10\,m$^2$/s 范围内~\citep{talwani1984pore,roeloffs1996poroelastic}，且该估计对时间起点的选择不敏感。该簇的首个事件距水库水体 15.1\,km、发生于蓄水上升起点后 $t = 172$ 天。
+    \item \textbf{12 月爆发}：没有任何扩散系数能够再现其爆发日期；形式上的匹配需要 $D \ge 126$\,m$^2$/s，比典型范围高出一个数量级，此时模型实际上退化为瞬时响应；
+    \item \textbf{3 月震群}：跨整个簇的逐事件检验给出一致的水力扩散系数 $D \approx 1.1$\,m$^2$/s (中位数 1.08\,m$^2$/s，四分位距 0.94--1.30\,m$^2$/s)，97\% 的事件落在发震层典型的 0.1--10\,m$^2$/s 范围内~\citep{talwani1984pore,roeloffs1996poroelastic}，且该估计对时间起点的选择不敏感。该簇的首个事件距水库水体 15.1\,km、发生于蓄水上升起点后 $t = 172$ 天 (图~\ref{fig:hz-diffusion-single})。
 \end{itemize}
 
-作为独立检验，由于水库是空间上延展的表面荷载而非点源，深部的排水压力传递以一维垂向扩散为主。本研究以一维扩散方程阶跃响应的 Duhamel 叠加对水库下方的孔隙压力演化 $p(z,t)$ 建模，输入为 2021 年 4 月以来坝前水位的每日增量，在两个共位震群簇的观测中位深度 (12 月簇 14.4\,km、3 月簇 14.3\,km) 上、于 0.01--1000\,m$^2$/s 的扩散系数范围内，寻找使模拟压力极大值落在观测爆发起点 $\pm 14$ 天内的扩散系数区间，并检验是否存在同时满足两个峰的单一扩散系数；搜索窗口延伸到目录之外 (至 2023 年 5 月)，以避免内部极大值被观测窗口截断。由于模拟压力幅值对未建模的 2021 年前河道水位基线 (相关深度处约 45\%) 与窄谷水库的一维理想化敏感，模型只用于判断时序、不用于绝对幅值。结论是：\textbf{12 月与 3 月两个峰不可能共享同一扩散起源}——12 月爆发只能由不排水响应解释，而 3 月震群携带着排水孔隙压力扩散的延迟时序特征。
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Img/gap_diffusion_single.png}
+    \bicaption{\enspace 两次震群簇成员的单事件 $r$--$\sqrt{t}$ 检验。横轴为自蓄水上升起点 (2022 年 9 月 16 日) 起的天数，纵轴为重定位震源到水库水体的三维距离 $r$；红点与橙点分别为 2022 年 12 月簇 ($N = 136$) 与 2023 年 3 月簇 ($N = 388$) 的成员，五角星标注各簇的首个事件；灰色曲线为 $D = 0.1$、1、10\,m$^2$/s 时的扩散前缘 $r = \sqrt{4\pi D t}$。3 月簇与 $D \approx 1$\,m$^2$/s 的前缘一致，12 月簇则没有任何典型扩散系数能够再现}{\enspace Single-event $r$--$\sqrt{t}$ check against the relocated hypocenters for the December 2022 (red, $N = 136$) and March 2023 (orange, $N = 388$) swarm clusters; stars mark the first event of each cluster and grey curves show $r = \sqrt{4\pi D t}$ for $D = 0.1$, 1 and 10\,m$^2$/s}
+    \label{fig:hz-diffusion-single}
+\end{figure}
+
+作为独立检验，由于水库是空间上延展的表面荷载而非点源，深部的排水压力传递以一维垂向扩散为主。本研究以一维扩散方程阶跃响应的 Duhamel 叠加对水库下方的孔隙压力演化 $p(z,t)$ 建模，输入为 2021 年 4 月以来坝前水位的每日增量，在两个共位震群簇的观测中位深度 (12 月簇 14.4\,km、3 月簇 14.3\,km) 上、于 0.01--1000\,m$^2$/s 的扩散系数范围内，寻找使模拟压力极大值落在观测爆发起点 $\pm 14$ 天内的扩散系数区间，并检验是否存在同时满足两个峰的单一扩散系数；搜索窗口延伸到目录之外 (至 2023 年 5 月)，以避免内部极大值被观测窗口截断。由于模拟压力幅值对未建模的 2021 年前河道水位基线 (相关深度处约 45\%) 与窄谷水库的一维理想化敏感，模型只用于判断时序，不用于绝对幅值。结论是 (图~\ref{fig:hz-diffusion-timing})：\textbf{12 月与 3 月两个峰不可能共享同一扩散起源}——12 月爆发落在荷载极大值平台期本身、只能由不排水响应解释，而 3 月震群则表现出排水孔隙压力扩散的延迟时序特征 (一维模型中与之匹配的扩散系数区间约为 8--14\,m$^2$/s)。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{Img/gap_diffusion_timing.pdf}
+    \bicaption{\enspace 区分瞬时孔弹性响应与延迟孔隙压力扩散的时序检验。(a) 白鹤滩坝前水位，阴影为约 7 周的最大荷载平台期，虚线分别标注 2022 年 12 月爆发与 2023 年 3 月震群。(b) 一维扩散模型在观测簇深度 ($z \approx 14.3$\,km) 上对一系列水力扩散系数 $D$ 给出的孔隙压力演化，三角形标注各曲线的模拟压力极大值。(c) 模拟压力峰值日期与观测爆发日期之差随 $D$ 的变化，绿色带为 $\pm 14$ 天的匹配区间，灰色带为文献给出的发震层扩散系数范围 (0.1--10\,m$^2$/s)；没有任何单一 $D$ 能同时使两个峰落入匹配区间。(d) 若单一扩散前缘 ($D = 10$\,m$^2$/s) 控制整个目录，按观测发震时刻应得到的距离--时间图样。(e) 全部重定位事件的实际距离--时间分布：包括两次震群在内的大多数事件都落在扩散律预测的“压力尚未到达”区域内，不存在传播的前缘}{\enspace Timing test distinguishing an instantaneous poroelastic response from delayed pore-pressure diffusion: (a) dam-front water level; (b) one-dimensional diffusion model at the cluster depth for a range of $D$; (c) offset between modelled pressure peak and observed burst date versus $D$; (d) expected and (e) observed distance--time patterns}
+    \label{fig:hz-diffusion-timing}
+\end{figure}
 
 \subsection{水库荷载的 Boussinesq 库仑应力变化}\label{sec:hz-boussinesq}
 
-为检验水库荷载在力学上是否足以触发观测到的事件，本研究把水库水面离散为 999 个 $0.5 \times 0.5$\,km 的单元 (合计 250\,km$^2$)，对均匀弹性半空间 ($\nu = 0.25$) 求和 Boussinesq 点荷载解~\citep{roeloffs1988fault}，其实现对均匀圆形荷载的闭式解再现精度优于 1\%。接收断层面上的库仑应力变化仍按~\eqref{eq:cfs} 计算，有效摩擦系数 $\mu' = 0.4$ (与区域 CFS 建模一致)，不排水孔隙压力响应 $\Delta p = -B\,\Delta\sigma_{kk}/3$，其中 $B$ 为 Skempton 系数~\citep{skempton1954pore,roeloffs1996poroelastic}。主荷载情景为 2022 年 8--12 月的蓄水上升 ($+49.9$\,m，775\,m $\to$ 824.9\,m)，在陡峭峡谷中把水位变化均匀铺展到水库足迹上是合理的；自 2021 年记录起点以来的全部荷载 ($+166.9$\,m) 作为按构造给出的上界。接收面取主断层面 ($167^\circ/85^\circ/0^\circ$) 与倾斜结构 (倾角 $55^\circ$) 的逆冲与正断两种滑动角。计算结果与通常认为可触发地震的 0.01--0.1\,MPa 范围~\citep{king1994static,roeloffs1988fault} 比较。
+为检验水库荷载在力学上是否足以触发观测到的事件，本研究把水库水面离散为 999 个 $0.5 \times 0.5$\,km 的单元 (合计 250\,km$^2$)，对均匀弹性半空间 ($\nu = 0.25$) 求和 Boussinesq 点荷载解~\citep{roeloffs1988fault}，该实现对均匀圆形荷载闭式解的再现精度优于 1\%。接收断层面上的库仑应力变化仍按~\eqref{eq:cfs} 计算，有效摩擦系数 $\mu' = 0.4$ (与区域 CFS 建模一致)，不排水孔隙压力响应 $\Delta p = -B\,\Delta\sigma_{kk}/3$，其中 $B$ 为 Skempton 系数~\citep{skempton1954pore,roeloffs1996poroelastic}。主荷载情景为 2022 年 8--12 月的蓄水上升 ($+49.9$\,m，775\,m $\to$ 824.9\,m)，在陡峭峡谷中把水位变化均匀铺展到水库足迹上是合理的；自 2021 年记录起点以来的全部荷载 ($+166.9$\,m) 则作为上界情景。接收面取主断层面 ($167^\circ/85^\circ/0^\circ$) 与倾斜结构 (倾角 $55^\circ$) 的逆冲与正断两种滑动角。计算结果与通常认为可触发地震的 0.01--0.1\,MPa 范围~\citep{king1994static,roeloffs1988fault} 比较 (图~\ref{fig:hz-boussinesq})。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{Img/gap_boussinesq.png}
+    \bicaption{\enspace 白鹤滩蓄水荷载的 Boussinesq 库仑应力变化。(a) 2022 年 $+49.9$\,m 蓄水上升在 12 月 (蓝) 与 3 月 (红) 震群质心正下方随深度变化的不排水 $\Delta\mathrm{CFS}$：实线为主断层面接收面，虚线与点线分别为倾斜结构上的逆冲与正断滑动角；阴影带为 0.01--0.1\,MPa 触发基准，水平点线为两个震群簇的质心深度。(b) 倾斜 (逆冲滑动角) 接收面上不排水 $\Delta\mathrm{CFS}$ 的沿断层剖面，叠加重定位地震，并标出 10\,kPa 等值线。(c) 各荷载情景与接收面组合在震群质心处的 $\Delta\mathrm{CFS}$，排水 (蓝，$\mu' = 0.4$) 与不排水 (红，$B = 0.75$) 对比，虚线与点线分别为 10\,kPa 与 100\,kPa 参考线}{\enspace Boussinesq $\Delta\mathrm{CFS}$ from the Baihetan impoundment: (a) undrained $\Delta\mathrm{CFS}$ versus depth beneath the two swarm centroids for the main-fault and dipping receivers; (b) along-fault section of undrained $\Delta\mathrm{CFS}$ on the dipping (reverse-rake) receiver with relocated seismicity; (c) $\Delta\mathrm{CFS}$ at the swarm centroids for all scenario--receiver combinations, drained versus undrained}
+    \label{fig:hz-boussinesq}
+\end{figure}
 
 结果表明：仅 2022 年蓄水上升一项，12 月震群簇质心处的不排水库仑应力变化即达 $\approx 13.5$\,kPa，高于通常与地震触发相联系的 $\sim 0.01$\,MPa 下限；且爆发窗口落在水位于 10 月 24 日首次超过所有历史最高值之后、被维持在 2\,m 以内的约 7 周平台期内——这正是“首次应力超越即触发”的经典条件~\citep{roeloffs1988fault}。由于地表水荷载在水库下方促进走滑与正断滑动、而抑制 (夹紧) 逆冲滑动，12 月的不排水响应最可能活化了与主断平行的结构上的走滑至斜滑破裂；而倾斜结构上的逆冲滑动则需要 3 月震群所例示的延迟、由扩散供给的孔隙压力通道。定量上：
 
@@ -155,13 +199,20 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \subsection{基于机制的水库触发地震分类}\label{sec:hz-classification}
 
-区分“诱发” (水库应力变化为主因) 与“触发” (水库为处于临界状态的构造断层提供最后一击) 事件对危险性预测至关重要。上述证据启发了一条简单而直观的分类规则：一个事件被归为 \textbf{水库触发} 事件，当且仅当它同时满足 (i) 发生于两次与荷载锁定的爆发窗口之一 (2022 年 12 月 1--11 日或 2023 年 3 月 6--10 日)；(ii) 位于水库的触发范围之内；(iii) 其位置上模拟的水库荷载在力学上足以触发它，即不排水库仑应力变化不小于 0.01\,MPa 这一标准触发基准~\citep{king1994static}。三项判据联合应用，把目录划分为水库触发群体与构造加载群体，第~\ref{chap:catalog} 章第~\ref{sec:cat-depth-bvalue} 节报告的 12 月震群簇 $b$ 值 (1.32) 即基于这一划分。
+区分“诱发” (水库应力变化为主因) 与“触发” (水库为处于临界状态的构造断层提供最后一击) 事件对危险性预测至关重要。上述证据启发了一条简单而直观的分类规则：一个事件被归为 \textbf{水库触发} 事件，当且仅当它同时满足 (i) 发生于与荷载过程时间锁定的两个爆发窗口之一 (2022 年 12 月 1--11 日或 2023 年 3 月 6--10 日)；(ii) 位于水库的触发范围之内；(iii) 其位置上模拟的水库荷载在力学上足以触发它，即不排水库仑应力变化不小于 0.01\,MPa 这一标准触发基准~\citep{king1994static}。三项判据联合应用，把目录划分为水库触发群体与构造加载群体，第~\ref{chap:catalog} 章第~\ref{sec:cat-depth-bvalue} 节报告的 12 月震群簇 $b$ 值 (1.32) 即基于这一划分。
 
-\section{“浅部水库触发 / 深部构造锁定” 垂向解耦模型}\label{sec:hz-decoupling}
+\section{“浅部水库触发 / 深部构造锁定”垂向解耦模型}\label{sec:hz-decoupling}
 
 \subsection{观测证据综合}\label{sec:hz-decoupling-evidence}
 
-把第~\ref{chap:catalog} 章与本章的所有观测证据综合起来，可清晰地分辨出深度依赖的两层耦合机制：
+把第~\ref{chap:catalog} 章与本章的所有观测证据综合起来，可清晰地分辨出深度依赖的两层耦合机制。图~\ref{fig:hz-3d} 以三维视角同时给出了地表的水库水体与深部的发震构造，直观地呈现出“浅部水库荷载”与“深部锁定断面”在垂向上的分离关系。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/gap_figS4.jpg}
+    \bicaption{\enspace 巧家--东川地震空区地形与深部发震构造的三维可视化。上部为研究区地形 (按高程着色)，其上标注白鹤滩水库水体 (浅蓝色) 与巧家--东川地震空区的位置；下部为重定位后的地震事件 (按震级着色) 与则木河、小江、蛟脚河、普渡河等主要断层面 (按深度着色)，并标注了由层析成像给出的 P 波低速体与高速体范围。浅部事件集中于水库水体正下方，而深部构造加载震带沿小江主断面分布于 15--20\,km 深处}{\enspace Three-dimensional visualization of the topography and the seismotectonic features beneath the Baihetan reservoir and the Qiaojia--Dongchuan seismic gap}
+    \label{fig:hz-3d}
+\end{figure}
 
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em]
     \item \textbf{浅部与中浅部 ($\lesssim 15$\,km) 的水库触发群体} 呈现以下特征：(a) 时间上锁定于水位峰值平台期 (12 月) 与其后约 3--4 个月 (3 月)；(b) 空间上位于水库水体正下方、主坝区附近，两个震群簇共位于约 14\,km 深处；(c) 其位置上的水库不排水库仑应力变化中位数 11.7--12.2\,kPa，74\%--92\% 的事件超过 0.01\,MPa 触发阈值；(d) 12 月簇 $b$ 值显著偏高 ($1.32$，95\% 置信区间 1.05--1.81)，震级以 $M_L < 3.5$ 为主，呈“高频、低震级”特征；(e) 12 月爆发由不排水弹性响应解释，3 月震群由 $D \approx 1.1$\,m$^2$/s 的排水孔隙压力扩散解释。综合判断，这一群体是典型的水库触发地震，由水体荷载的即时响应与延迟的流体扩散两种机制在不同时段驱动~\citep{simpson1988reservoir,talwani1997nature,huang2018threegorges}。
@@ -172,30 +223,28 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \subsection{临界应力状态的定量估计}\label{sec:hz-criticality}
 
-把 GNSS 反演的 CFS rate 沿巧家--东川段沿走向积分，可得到该段的年应力积累速率约为 $7$--$10$\,kPa/yr，与螺型位错模型在 15--20\,km 深处给出的 7.3--15.1\,kPa/yr 相互框定。该段最近一次破裂性强震为 1733 年东川 $M\,7.8$~\citep{zhou1733dongchuan,wen2008historical}。从 1733 年至今共 \textbf{293} 年间，假设无明显震间解锁与中等强度事件释放，则累积剪应力增量为
+把 GNSS 反演的 CFS rate 沿巧家--东川段走向积分，可得到该段的年应力积累速率约为 $7$--$10$\,kPa/yr，与螺型位错模型在 15--20\,km 深处给出的 7.3--15.1\,kPa/yr 相互印证。该段最近一次破裂性强震为 1733 年东川 $M\,7.8$~\citep{zhou1733dongchuan,wen2008historical}。从 1733 年至今共 \textbf{293} 年间，假设无明显震间解锁与中等强度事件释放，则累积剪应力增量为
 \begin{equation}\label{eq:stress-budget}
     \Delta \sigma \approx 293 \times 10\,\mathrm{kPa} \approx 3\,\mathrm{MPa}.
 \end{equation}
-该值落在板内走滑型大震的典型应力降区间 1--10\,MPa 之内~\citep{shao2016coulomb,shan2013coulomb}，意味着小江主断北段已经进入了“接近临界”的状态——即便没有外界扰动，未来若干十年内发生 $M_w \ge 7.0$ 的事件在能量上是完全可能的。
+该值落在板内走滑型大震的典型应力降区间 1--10\,MPa 之内~\citep{shao2016coulomb,shan2013coulomb}，意味着小江主断北段已经进入了“接近临界”的状态——即便没有外界扰动，未来数十年内发生 $M_w \ge 7.0$ 的事件在能量上是完全可能的。
 
-高应力区在活动断层面上累积显著滑动的部位即 asperity~\citep{lay1981asperity}，通常对应低 $b$ 值区~\citep{shaw2025bvalue}。本研究在 12--18\,km 深处识别出的局部 asperity 紧邻巧家--东川地震空区，这种“应力集中 + 破裂亏损区”相邻的配置在全球其他断层系统中被认为是强震的特征性前兆~\citep{zhao2023luding,shaw2025bvalue,lay1981asperity}。若应力加载持续，该空区可能成为未来大震的成核点。
+活动断层面上累积显著滑动的高应力部位即 asperity~\citep{lay1981asperity}，通常对应低 $b$ 值区~\citep{shaw2025bvalue}。本研究在 12--18\,km 深处识别出的局部 asperity 紧邻巧家--东川地震空区，这种“应力集中 + 破裂亏损区”相邻的配置在全球其他断层系统中被认为是强震的特征性前兆~\citep{zhao2023luding,shaw2025bvalue,lay1981asperity}。若应力加载持续，该空区可能成为未来大震的成核点。
 
-进一步地，第~\ref{sec:cat-mt-fmd} 节给出的 FMD 在 $M \approx 4.0$ 区间存在事件亏损：按拟合的 Gutenberg--Richter 关系 ($b = 1.08 \pm 0.02$、$M_c = 1.5$) 外推，200 天观测窗口内 $M \ge 4.0$ 事件的期望数为 4.4 个 (自助 95\% 置信区间 3.5--5.5)，而实际仅观测到 2 个。尽管小震数量累积上升，其释放的能量并未抵消持续的应力积累。该亏损与上述应力预算估计相互印证，与“矩张量收支未平衡”的解释相容~\citep{tormann2012recurrence}；但必须指出，由于目录时长较短，该差异在统计上并不显著 (Poisson 检验 $p = 0.19$)，因此需要更长期的监测才能从统计意义上进一步支持这一论断。
+进一步地，第~\ref{sec:cat-mt-fmd} 节给出的 FMD 在 $M \approx 4.0$ 区间存在事件亏损：按拟合的 Gutenberg--Richter 关系 ($b = 1.08 \pm 0.02$、$M_c = 1.5$) 外推，200 天观测窗口内 $M \ge 4.0$ 事件的期望数为 4.4 个 (自助 95\% 置信区间 3.5--5.5)，而实际仅观测到 2 个。尽管小震数量累积上升，其释放的能量并未抵消持续的应力积累。该亏损与上述应力预算估计相互印证，与“地震矩收支未平衡”的解释相容~\citep{tormann2012recurrence}；但必须指出，由于目录时长较短，该差异在统计上并不显著 (Poisson 检验 $p = 0.19$)，因此需要更长期的监测才能从统计意义上进一步支持这一论断。
 
 \subsection{不确定性与统计极限}\label{sec:hz-uncertainty}
 
-本评估存在若干不可忽略的不确定性，需要在结论中予以诚实地讨论：
+本评估存在若干不可忽略的不确定性，需要在结论中如实讨论：
 
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em]
-    \item \textbf{统计极限}：短时间窗的 $b$ 值估计在 $N < 100$ 时方差会显著放大。本研究监测窗口内的某些月份目录子集事件数低于 100，因此局部 $b$ 值波动 (例如向 0.8 的瞬时下降) 部分可能源于统计噪声而非真实的应力变化。$M \ge 4.0$ 事件亏损同样受制于目录时长，尚未达到统计显著。
-    \item \textbf{锁定 vs 蠕滑}：邻近的鲜水河--小江系统部分段被 InSAR 与微震观测推测存在无震蠕滑 (aseismic creep)~\citep{li2020heterogeneous,zhou2022microseismicity}。本研究揭示的倾斜次级断面提供了一个可能的折中解释：垂直主断面被锁定 (形成空区)，而沿倾斜界面的深部蠕滑则把应力持续转移给主断面的锁定段。微震群集中于断层交汇处恰可视为该应力转移过程的表征。
+    \item \textbf{统计极限}：短时间窗的 $b$ 值估计在 $N < 100$ 时方差会显著放大。本研究监测窗口内某些月份的子目录事件数低于 100，因此局部 $b$ 值波动 (例如向 0.8 的瞬时下降) 部分可能源于统计噪声而非真实的应力变化。$M \ge 4.0$ 事件亏损同样受制于目录时长，尚未达到统计显著。
+    \item \textbf{锁定 vs 蠕滑}：InSAR 与微震观测推测邻近的鲜水河--小江系统部分段存在无震蠕滑 (aseismic creep)~\citep{li2020heterogeneous,zhou2022microseismicity}。本研究揭示的倾斜次级断面提供了一个可能的折中解释：垂直主断面被锁定 (形成空区)，而沿倾斜界面的深部蠕滑则把应力持续转移给主断面的锁定段。微震群集中于断层交汇处恰可视为该应力转移过程的表征。
     \item \textbf{介质模型简化}：黏弹性 CFS 计算依赖于一维分层介质假设，未充分考虑横向非均匀性。三维介质结构对 CFS rate 局部值有量级以下的扰动，但对整体空间分布形态影响有限~\citep{cao2024strain}。螺型位错模型同样假设均匀弹性半空间与垂直断层。
     \item \textbf{孔隙压力与荷载模型的理想化}：区域 CFS 中的孔隙压力项为随距离指数衰减的简化形式；一维 Duhamel 扩散模型的压力幅值对 2021 年前的河道水位基线 (约 45\%) 与窄谷水库的一维理想化敏感，因此只用于判断时序。Boussinesq 荷载模型假设均匀弹性半空间，且经典的 $r = \sqrt{4\pi D t}$ 前缘检验在构造背景已占据全部距离范围的本案例中不具备检验能力~\citep{donascimento2005acu,lui2021fluid}。
-    \item \textbf{速率--状态参数}：$A\sigma$ 与 $\tau$ 在合理范围内变化对触发概率绝对数值有量级以下影响，但不改变空间相对分布 (见~\ref{sec:hz-trigger-uncertainty})。
+    \item \textbf{速率--状态参数}：$A\sigma$ 与 $\tau$ 在合理范围内变化对触发概率绝对数值有量级以下影响，但不改变空间相对分布 (见第~\ref{sec:hz-trigger-uncertainty} 节)。
     \item \textbf{单一案例}：垂向解耦模型建立在白鹤滩这一单一案例之上，其普适性有待在更多水库--断层耦合系统中检验。
 \end{enumerate}
-
-% TODO 图 6-x：垂向解耦机制示意图。上层 (≲15\,km) 标注水库、不排水荷载响应、孔隙压力扩散 ($D \approx 1.1$\,m$^2$/s)、高 $b$ 值震群簇；下层 (15--20\,km) 标注 asperity 锁定、蓄水前已活动的连续震带、倾斜次级断面、锁定深度 24\,km；箭头表示由浅至深的应力转移。
 
 \section{本章小结}\label{sec:hz-summary}
 
@@ -210,4 +259,4 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
     \item 自 1733 年东川 $M$\,7.8 地震以来累积应力增量约 3\,MPa，落在板内走滑型大震典型应力降区间内；FMD 在 $M \approx 4.0$ 段的事件亏损 (期望 4.4、观测 2) 与之相容，但统计上尚不显著 ($p = 0.19$)。
 \end{itemize}
 
-综合上述证据，本论文判断 \textbf{巧家--东川地震空区目前处于强震孕育的应力积累临界阶段}，未来若干十年内具有较高的 $M_w \ge 7.0$ 强震潜势；最高危险段集中于小江主断北段、与白鹤滩水库轴线重合的 15--20\,km 深度区间。这一结果具有普遍的实践意义：蓄水后浅部地震活动的增强不应被单独解读为局部应力释放，而必须与深部构造应变积累的指标一并评估，以避免低估深部锁定断层的危险性。
+综合上述证据，本论文判断 \textbf{巧家--东川地震空区目前处于强震孕育的应力积累临界阶段}，未来数十年内具有较高的 $M_w \ge 7.0$ 强震潜势；最高危险段集中于小江主断北段、与白鹤滩水库轴线重合的 15--20\,km 深度区间。这一结果具有普遍的实践意义：蓄水后浅部地震活动的增强不应被单独解读为局部应力释放，而必须与深部构造应变积累的指标一并评估，以避免低估深部锁定断层的危险性。

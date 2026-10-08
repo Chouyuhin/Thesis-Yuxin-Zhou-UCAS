@@ -154,6 +154,20 @@
     \renewcommand{\headrulewidth}{0.8pt}% header rule
     \renewcommand{\footrulewidth}{0pt}% footer rule
 }
+%-
+%-> Float pages: align content to the top instead of centring it
+%-
+%- LaTeX's default \@fptop (0pt plus 1fil) centres floats vertically on
+%- float-only pages, leaving a large gap above a short figure or table
+%- (87mm for a float occupying 21% of the text height). ucasthesis.cls
+%- never sets \@fptop, so the centring is plain LaTeX's default rather
+%- than a template choice, and the UCAS thesis specification does not
+%- prescribe float-page alignment. \@fpbot keeps its 'plus 1fil', so the
+%- slack moves to the bottom of the page.
+%- Note: '@' is already a letter inside a .sty file, so \makeatletter is
+%- not needed -- and a stray \makeatother here would break the \@title
+%- uses in the \fancypagestyle blocks above.
+\setlength{\@fptop}{0pt}% float pages begin at the top margin
 %---------------------------------------------------------------------------%
 \endinput
 

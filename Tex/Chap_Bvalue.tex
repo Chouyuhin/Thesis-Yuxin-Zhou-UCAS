@@ -1,8 +1,8 @@
 \chapter{中国大陆 $b$ 值时空演化与 b-positive 估计器评估}\label{chap:bvalue}
 
-第~\ref{chap:catalog} 章给出了巧家--东川地震空区在 200 天密集观测窗口内的高分辨率地震目录，并显示出水库触发震群簇 ($b = 1.32$) 与目录整体 ($b = 0.86$) 之间按机制组织的 $b$ 值反差。然而，对单一地震空区目录给出的 $b$ 值结论是否具有真正的物理意义、是否可以被独立验证、是否能够作为可靠的强震前兆指标，仍然依赖于一个更广的、跨区域的方法学基础。本章基于中国地震台网中心 (CENC) 公布的 1970--2024 年共 55 年地震目录，对中国大陆六个不同构造背景的子区域进行系统的 $b$ 值时空演化分析，并对经典 $b$-classical 与 b-positive 两类估计器在中国大陆数据条件下的稳健性进行对比评估。本章工作完成了一篇拟投稿于 \textit{Journal of Geophysical Research: Solid Earth} 的方法学论文。
+第~\ref{chap:catalog} 章给出了巧家--东川地震空区在 200 天密集观测窗口内的高分辨率地震目录，并显示出水库触发震群簇 ($b = 1.32$) 与目录整体 ($b = 0.86$) 之间按机制组织的 $b$ 值反差。然而，对单一地震空区目录给出的 $b$ 值结论是否具有真正的物理意义、是否能够独立验证、是否能够作为可靠的强震前兆指标，仍然依赖于一个更广的、跨区域的方法学基础。本章基于中国地震台网中心 (CENC) 公布的 1970--2024 年共 55 年地震目录，对中国大陆六个不同构造背景的子区域进行系统的 $b$ 值时空演化分析，并对 $b$-classical 与 b-positive 两类估计器在中国大陆数据条件下的稳健性进行对比评估。本章工作形成了一篇已投稿于 \textit{Journal of Geophysical Research: Solid Earth} 的方法学论文。
 
-本章主要科学问题包括：(1) 中国大陆不同构造背景下，$b$ 值的空间分布是否具有可解释的构造意义？ (2) 在 $M_c$ 取值、滑动窗口大小、空间搜索半径等敏感参数下，$b$ 值时空模式是否稳健？(3) 中等--强震前 $b$ 值变化是否具有统计显著性？(4) b-classical 与 b-positive 估计器在中国大陆 1970--2024 年这一非均质目录上的优劣如何？
+本章主要科学问题包括：(1) 中国大陆不同构造背景下，$b$ 值的空间分布是否具有可解释的构造意义？(2) 在 $M_c$ 取值、滑动窗口大小、空间搜索半径等敏感参数下，$b$ 值时空模式是否稳健？(3) 中等--强震前 $b$ 值变化是否具有统计显著性？(4) b-classical 与 b-positive 估计器在中国大陆 1970--2024 年这一非均质目录上的优劣如何？
 
 \section{研究区域与数据}\label{sec:bv-data}
 
@@ -11,14 +11,14 @@
 依据构造背景与活动断层系统的差异，将研究区域划分为三大块、共六个子区域 (图~\ref{fig:bv-mainland})：
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
     \item \textbf{川滇区} (Sichuan--Yunnan)：处于印度--欧亚碰撞带的侧向挤出区，构造变形强烈、活动断层网络复杂。进一步细分为四个子区——龙门山 (LMS)、鲜水河 (XSH)、西云南 (Western Yunnan)、小江 (XJ, 包含巧家--东川带)~\citep{wen2008historical,zheng2024gaps}；
-    \item \textbf{华北平原}：处于华北克拉通东部，是新生代裂谷盆地叠加于古老变质基底之上的“刚性块体”型构造区，历史上承载过 1679 三河--平谷 $M$\,8.0、1976 唐山 $M$\,7.8 等高应力降型大震；
+    \item \textbf{华北平原}：处于华北克拉通东部，是新生代裂谷盆地叠加于古老变质基底之上的“刚性块体”型构造区，历史上承载过 1679 年三河--平谷 $M$\,8.0、1976 年唐山 $M$\,7.8 等高应力降型大震；
     \item \textbf{西北区}：包括天山--昆仑地震带与帕米尔高原，是典型的“盆--山耦合”构造系统，自 2006 年以来发生了多次 $M_w \ge 6.5$ 强震。
 \end{enumerate}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig1.jpg}
-    \bicaption{\enspace 中国大陆 1970--2024 年地震事件分布与研究区划分。深红色点为地震事件，黄色五角星标注各区域内最大事件，白色梯形框为三大研究区。(b) 西北区；(c) 川滇区；(d) 华北平原；(e) 震级随时间的演化；(f) 震级类别频度直方图}{\enspace Distribution of earthquakes across mainland China (1970--2024) and study-area zoning}
+    \bicaption{\enspace 中国大陆 1970--2024 年地震事件分布与研究区划分。(a) 全区事件分布：深红色点为地震事件，黄色五角星标注各区域内最大事件，白色梯形框为三大研究区。(b) 西北区；(c) 川滇区；(d) 华北平原；(e) 震级随时间的演化；(f) 震级类别频度直方图}{\enspace Distribution of earthquakes across mainland China (1970--2024) and study-area zoning}
     \label{fig:bv-mainland}
 \end{figure}
 
@@ -28,7 +28,7 @@ CENC 目录中各事件采用多种震级标度记录 ($M_L$、$M_S$、$M_b$、$
 
 \subsection{时间窗划分}\label{sec:bv-windows}
 
-\citet{mignan2013completeness} 把 CENC 目录的时间历程依据完备性变化分为三个相对均一的阶段：1970--2001、2001--2008、2008-至今。本研究以此为参考，在不同子区域采用如下两类时间窗策略：
+\citet{mignan2013completeness} 把 CENC 目录的时间历程依据完备性变化分为三个相对均一的阶段：1970--2001、2001--2008、2008 年至今。本研究以此为参考，在不同子区域采用如下两类时间窗策略：
 \begin{itemize}[leftmargin=2em,nosep]
     \item \textbf{长时间窗} (10--24 年)：用于刻画稳定的构造背景；
     \item \textbf{短时间窗} (1--5 年)：围绕具体中等--强震，用于解析震前--震后的瞬时演化。
@@ -43,7 +43,7 @@ CENC 目录中各事件采用多种震级标度记录 ($M_L$、$M_S$、$M_b$、$
 \begin{equation}\label{eq:mc-correct}
     M_c = M_c^{\mathrm{MAXC}} + 0.2.
 \end{equation}
-对本研究多数子区域，修正后的 $M_c$ 约为 1.9，与 \citet{li2023predicting} 给出的中国大陆台网未来约 67\% 区域 $M_c < 2.0$ 的预测一致。$M_c$ 在每个时间窗和每个空间邻域内独立重新估算，避免因子区域监测能力差异而造成全局平均的虚假抬升或压低。
+对本研究多数子区域，修正后的 $M_c$ 约为 1.9，与 \citet{li2023predicting} 给出的中国大陆台网未来约 67\% 区域 $M_c < 2.0$ 的预测一致。$M_c$ 在每个时间窗和每个空间邻域内独立重新估算，避免因各子区域监测能力差异而造成全局平均的虚假抬升或压低。
 
 \subsection{$b$-classical 估计}\label{sec:bv-bclassical}
 
@@ -64,13 +64,13 @@ CENC 目录中各事件采用多种震级标度记录 ($M_L$、$M_S$、$M_b$、$
 b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
     \item 在大震后短时间内，由于波形混叠和拾取困难，小震漏记会同时影响相邻事件的 $M_{i}$ 与 $M_{i+1}$，但二者之差 $\delta M_i$ 受漏记的整体偏置较小；
-    \item 仅取 $\delta M_i > 0$ 部分相当于自动剔除了完备阈值附近的“虚假下侧尾巴”，从而把 $b$ 值估计对 $M_c$ 的敏感性大幅压低~\citep{vanderelst2021bpositive}。
+    \item 仅取 $\delta M_i > 0$ 部分相当于自动剔除了完备阈值附近的“虚假下侧尾部”，从而把 $b$ 值估计对 $M_c$ 的敏感性大幅压低~\citep{vanderelst2021bpositive}。
 \end{enumerate}
-本研究在 \texttt{SeismoStats} 工具包~\citep{mirwald2025seismostats} 的基础上，统一在同一 $M_c$ 上同时计算 $b$-classical 与 $b$-positive，并取 $\Delta M_b = 0.1$、$M_c^{+} = 0.1$。
+本研究在 \texttt{SeismoStats} 工具包~\citep{mirwald2025seismostats} 的基础上，在同一 $M_c$ 上同时计算 $b$-classical 与 $b$-positive，并取 $\Delta M_b = 0.1$、$M_c^{+} = 0.1$。
 
 \subsection{时间序列的统计显著性检验}\label{sec:bv-bsignificant}
 
-短时间窗 $b$ 值波动既可能源于真正的构造应力变化，也可能仅是小样本统计噪声造成的伪信号。本研究采用 \citet{mirwald2024bsignificant} 提出的 b-significant 自相关方法：通过对滑动窗口序列的自相关分析检验“常 $b$ 值”原假设 ($H_0$)，把 $p < 0.05$ 拒绝 $H_0$ 的波动才解读为构造信号。所有报告的 $b$ 值波动均经过该统计检验。
+短时间窗 $b$ 值波动既可能源于真正的构造应力变化，也可能仅是小样本统计噪声造成的伪信号。本研究采用 \citet{mirwald2024bsignificant} 提出的 b-significant 自相关方法：通过对滑动窗口序列的自相关分析检验“常 $b$ 值”原假设 ($H_0$)，只有 $p < 0.05$ 拒绝 $H_0$ 的波动才解读为构造信号。所有报告的 $b$ 值波动均经过该统计检验。
 
 \subsection{空间映射模块}\label{sec:bv-spatial}
 
@@ -78,11 +78,13 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 \subsection{多参数敏感性测试}\label{sec:bv-sensitivity}
 
-为了证明所报告的 $b$ 值模式不是任何单一参数选择的产物，本研究以龙门山 2006--2010 时间窗为基准案例，对滑动窗口大小 $N$、$M_c$、空间网格间距、搜索半径、节点最小事件数等关键参数进行了多组合扫描。详细结果见附录与发表论文的支撑信息表 S2/S3 与图 S15/S16。
+为了证明所报告的 $b$ 值模式不是任何单一参数选择的产物，本研究以龙门山 2006--2010 时间窗为基准案例，对滑动窗口大小 $N$、$M_c$、空间网格间距、搜索半径、节点最小事件数等关键参数进行了多组合扫描。各参数组合及其显著性检验结果列于附录~\ref{sec:app-bv-sens} 的表~\ref{tab:app-bv-sens-temporal} 与表~\ref{tab:app-bv-sens-spatial}，对应的诊断图见图~\ref{fig:app-bvS15} 与图~\ref{fig:app-bvS16}。
 
 \section{川滇区 $b$ 值时空特征}\label{sec:bv-scyn}
 
-\begin{figure}[htbp]
+川滇地区位于青藏高原东南缘，受印度板块与欧亚板块碰撞所驱动的物质侧向挤出作用控制，发育龙门山、鲜水河、小江、红河等多条大型活动断裂，是中国大陆强震活动最为频繁的区域。依据构造性质与地震活动特征，本研究在该区划分出龙门山 (LMS)、鲜水河 (XSH)、西云南 (WY) 与小江 (XJ) 四个子区 (图~\ref{fig:bv-scyn})，分别代表逆冲型、走滑型、流体活跃型与走滑锁定型四类构造背景，以便在同一分析框架下比较不同构造环境下的 $b$ 值行为。
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.9\textwidth]{Img/bv_fig2.jpg}
     \bicaption{\enspace 川滇区地震事件与子区域划分。深绿色圆点为 2000 年前 $M \ge 6$ 事件，浅绿色圆点为 2000 年后 $M \ge 6$ 事件。白色虚线为主、次级断层；白色矩形为划分的四个子区——龙门山 (LMS)、鲜水河 (XSH)、西云南 (WY)、小江 (XJ)。XSHF: 鲜水河断裂；LMSF: 龙门山断裂；JJHF: 蛟脚河断裂；XJF: 小江断裂；RRF: 红河断裂；NJF: 怒江断裂}{\enspace Earthquake distribution and sub-region division in the Sichuan--Yunnan area}
@@ -91,9 +93,9 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 \subsection{龙门山区 (LMS)}\label{sec:bv-lms}
 
-龙门山断裂带位于青藏高原东缘，是巴颜喀拉块体与四川盆地之间的逆冲推覆型构造边界 (图~\ref{fig:bv-lms-basemap})。其滑动速率仅 1.3--1.5\,mm/yr，跨断层缩短率小于 2--3\,mm/yr~\citep{zhang2013active}。尽管加载速率较低，该断裂带却孕育了 2008 年 $M_s$\,8.0 汶川地震与 2013 年 $M_s$\,7.0 芦山地震两次特大灾难性事件。
+龙门山断裂带位于青藏高原东缘，是巴颜喀拉块体与四川盆地之间的逆冲推覆型构造边界 (图~\ref{fig:bv-lms-basemap})。其滑动速率仅 1.3--1.5\,mm/yr，跨断层缩短率小于 2--3\,mm/yr~\citep{zhang2013active}。尽管加载速率较低，该断裂带却孕育了 2008 年 $M_s$\,8.0 汶川地震与 2013 年 $M_s$\,7.0 芦山地震两次灾难性大震。该带 1970--2023 年长时间窗的 $b$ 值时空演化见图~\ref{fig:app-bvS1}。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{Img/bv_fig3.jpg}
     \bicaption{\enspace 龙门山区地震事件分布与主震位置 (含频度--震级图)。事件颜色按发震时间编码；星号标注震级最大的三次事件}{\enspace Earthquake distribution and mainshock locations in the Longmenshan region}
@@ -102,7 +104,7 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 \subsubsection{2006--2010：汶川地震序列}\label{sec:bv-lms-wenchuan}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig4.jpg}
     \bicaption{\enspace 龙门山区 2006--2010 年 $b$ 值时空演化。(a) 频度--震级分布 (FMD)；(b) 震级--时间分布；(c) $b$ 值随 $M_c$ 的变化；(d) $b$ 值时间序列；(e) $b$-classical 二维空间分布；(f) 二维 $b$ 值分布的标准差}{\enspace Spatio-temporal evolution of $b$-values in the Longmenshan region, 2006--2010}
@@ -111,15 +113,15 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 在覆盖 2008 年汶川地震的短时间窗内，得到 $M_c \approx 1.9$、整体 $b$-classical $= 0.76$，显著低于全球平均的 $b \approx 1.0$，统计上提示介质处于高应力锁定状态~\citep{schorlemmer2005variations}。
 
-时间序列上 (图~\ref{fig:bv-lms2006}d)：2008 年 5 月之前 $b$ 值在 1.0 附近、b-positive 约 1.2；震前几个月内 $b$-classical 急剧降至 0.2--0.4，b-positive 也降至 0.5 附近；震后 1--1.5 年内 $b$ 值快速恢复到 1.0 附近。\citet{zhao2008wenchuan} 在 10--31 年长时间窗中仅观测到震前轻微下降，但在更短窗口内本研究分辨出了显著的下降。
+时间序列上 (图~\ref{fig:bv-lms2006}d)：2008 年 5 月之前 $b$ 值在 1.0 附近、b-positive 约 1.2；震前几个月内 $b$-classical 急剧降至 0.2--0.4，b-positive 也降至 0.5 附近；震后 1--1.5 年内 $b$ 值快速恢复到 1.0 附近。\citet{zhao2008wenchuan} 在 10--31 年长时间窗中仅观测到震前轻微下降，但本研究在更短的窗口内分辨出了显著的下降。
 
-需要警惕的是：汶川主震后台网密度显著加强，目录的微震记录大幅增加，呈现明显的“人为变化”~\citep{mousavi2017comment}。若采用对完备性极敏感的 $b$-classical，“震前下降”有可能部分源自台网未升级前的漏记。本研究用 b-positive 给出的同样下降趋势，则在统计上反向加强了“应力积累”的物理解释。
+需要警惕的是：汶川主震后台网密度显著加强，目录的微震记录大幅增加，呈现明显的“人为变化”~\citep{mousavi2017comment}。若采用对完备性极敏感的 $b$-classical，“震前下降”有可能部分源自台网未升级前的漏记。本研究用 b-positive 给出的同样下降趋势，则反过来从统计上支持了“应力积累”的物理解释。
 
-空间分布 (图~\ref{fig:bv-lms2006}e) 显示沿龙门山断裂带 NE--SW 走向的线性低 $b$ 值带 ($b < 0.8$)，与 \citet{wiemer1997asperity} 在 San Andreas 断裂提出的“低 $b$ 值映射 asperity”思路一致。该低 $b$ 值带为汶川主震沿断裂带约 290\,km 的多段级联破裂提供了观测端依据。
+空间分布 (图~\ref{fig:bv-lms2006}e) 显示沿龙门山断裂带 NE--SW 走向的线性低 $b$ 值带 ($b < 0.8$)，与 \citet{wiemer1997asperity} 在 San Andreas 断裂提出的“低 $b$ 值映射 asperity”思路一致。该低 $b$ 值带为汶川主震沿断裂带约 290\,km 的多段级联破裂提供了观测依据。
 
 \subsubsection{2011--2016：汶川后恢复 + 芦山地震}\label{sec:bv-lms-lushan}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig5.jpg}
     \bicaption{\enspace 龙门山区 2011--2016 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the Longmenshan region, 2011--2016}
@@ -130,73 +132,75 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 时间序列上 (图~\ref{fig:bv-lms2011}d) 在 2013 年芦山主震附近出现了 $b$-classical 的暂态下降，但相对汶川前的“灾难性下降”幅度较小、且有时间延迟。本研究将该延迟归因于芦山主震当日同时发生的 4 次 $M > 5.0$ 余震。值得注意的是，2014 年 7 月 $M_w$\,4.8 事件之前，$b$-classical 仍有延迟，而 b-positive 给出了更精确的时间响应。
 
-空间分布上 (图~\ref{fig:bv-lms2011}e)，龙门山带南段 (芦山源区) 出现显著低 $b$ 值带，准确刻画了高应力 asperity；中段、北段 (汶川主破裂区) 整体呈现高 $b$ 值，反映破裂后介质碎裂、应力释放较彻底。值得注意的是北段嵌入了若干低 $b$ 斑块 ($b < 0.8$)——其中一个斑块在空间上恰好对应 2017 年 8 月 8 日九寨沟 $M_w$\,6.5 地震的震源区，体现出 $b$ 值制图潜在的前兆识别价值。
+空间分布上 (图~\ref{fig:bv-lms2011}e)，龙门山带南段 (芦山源区) 出现显著低 $b$ 值带，准确刻画了高应力 asperity；中段、北段 (汶川主破裂区) 整体呈现高 $b$ 值，反映破裂后介质碎裂、应力释放较彻底。此外，北段还嵌入了若干低 $b$ 斑块 ($b < 0.8$)——其中一个斑块在空间上恰好对应 2017 年 8 月 8 日九寨沟 $M_w$\,6.5 地震的震源区，体现出 $b$ 值制图潜在的前兆识别价值。该斑块在覆盖九寨沟地震的 2016--2023 年时间窗中的后续演化见图~\ref{fig:app-bvS2}。
 
 \subsection{鲜水河区 (XSH)}\label{sec:bv-xsh}
 
-鲜水河断裂带在中国大陆是另一典型左旋走滑系统，过去 1000 万年累积约 90--100\,km 的左旋走滑位移，平均滑动速率 $9.3 \pm 1.8$\,mm/yr~\citep{zhang2013active}。该带在过去 50 年间承载了 2014 年康定地震序列与 2022 年泸定 $M_s$\,6.8 ($M_w$\,6.6) 地震两次重要事件。
+鲜水河断裂带是中国大陆另一个典型的左旋走滑系统，过去 1000 万年累积约 90--100\,km 的左旋走滑位移，平均滑动速率 $9.3 \pm 1.8$\,mm/yr~\citep{zhang2013active}。该带在过去 50 年间承载了 2014 年康定地震序列与 2022 年泸定 $M_s$\,6.8 ($M_w$\,6.6) 地震两次重要事件。该带 1970--2023 年长时间窗的 $b$ 值时空演化见图~\ref{fig:app-bvS3}。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig6.jpg}
     \bicaption{\enspace 鲜水河区 2022--2023 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the Xianshuihe region, 2022--2023}
     \label{fig:bv-xsh}
 \end{figure}
 
-在 2022--2023 年短窗口内，$b$-classical 为 0.83、b-positive 为 1.11，差异显著。结合 M--T 图可知：2022 年泸定主震后短期内余震密集导致波形混叠、目录瞬时不完整。$b$-classical 因小震漏记而被低估，而 b-positive 因仅使用震级差正值部分天然不受该漏记影响，给出的 1.11 才更符合物理状态。这是 b-positive 估计器优越性的典型案例。
+在 2022--2023 年短窗口内 (图~\ref{fig:bv-xsh})，$b$-classical 为 0.83、b-positive 为 1.11，差异显著。结合震级--时间分布 (图~\ref{fig:bv-xsh}b) 可知：2022 年泸定主震后短期内余震密集导致波形混叠、目录瞬时不完整。$b$-classical 因小震漏记而被低估，而 b-positive 因仅使用震级差正值部分天然不受该漏记影响，给出的 1.11 更接近真实状态。这是 b-positive 估计器优越性的典型案例。
 
 与龙门山区相比，鲜水河区 $b$ 值整体明显偏高。\citet{farrell2009yellowstone,mousavi2017induced} 把高 $b$ 值 ($b > 1.3$) 解释为与岩浆/热流体迁移相关的应力变化，孔隙压力扰动促进了微震活动并降低有效正应力。鲜水河带的高 $b$ 值因此可能反映了该带高度破碎、富流体的介质状态——这一机制将在第~\ref{sec:bv-wy} 节关于西云南漾濞地震中得到进一步的独立支持。
 
 \subsection{西云南区与漾濞地震}\label{sec:bv-wy}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig7.jpg}
     \bicaption{\enspace 西云南区 2020--2023 年 $b$ 值时空分布}{\enspace Spatio-temporal distribution of $b$-values in the Western Yunnan region, 2020--2023}
     \label{fig:bv-wy}
 \end{figure}
 
-本时间窗聚焦于 2021 年 5 月 21 日 $M_w$\,6.2 漾濞地震 (25.7°N, 99.88°E)~\citep{duan2021yangbi} 及其前震--主震--余震序列。受益于 2020 年后部署的现代密集台网，$b$-classical $= 0.96$ 与 b-positive $= 1.05$ 的一致性显著优于其他窗口，提示当目录质量足够好时，两类估计器在数值上趋于一致。
+本时间窗聚焦于 2021 年 5 月 21 日 $M_w$\,6.2 漾濞地震 (25.7°N, 99.88°E)~\citep{duan2021yangbi} 及其前震--主震--余震序列；该区的震源分布与频度--震级图见图~\ref{fig:app-bvS5}，1970--2023 年长时间窗的 $b$ 值时空演化见图~\ref{fig:app-bvS6}。受益于 2020 年后部署的现代密集台网，$b$-classical $= 0.96$ 与 b-positive $= 1.05$ 的一致性显著优于其他窗口，提示当目录质量足够好时，两类估计器在数值上趋于一致。
 
-空间分布上 (图~\ref{fig:bv-wy}e) 漾濞震源区呈现一个清晰的深蓝色低 $b$ 值斑块 (主破裂 asperity)，外围被一圈红黄色的高 $b$ 值 “光晕” 包裹——这一“低 $b$ 核 + 高 $b$ 晕”的环状结构具有重要的物理意义：高 $b$ 晕通常是高破碎度、高孔隙压力流体的活动区。\citet{sun2022yangbi} 此前通过波形与流体迁移分析提出漾濞地震的孕震过程与未识别断层带的流体活动密切相关，本研究的 $b$ 值统计端为该假说提供了独立证据。
+空间分布上 (图~\ref{fig:bv-wy}e) 漾濞震源区呈现一个清晰的深蓝色低 $b$ 值斑块 (主破裂 asperity)，外围被一圈红黄色的高 $b$ 值“光晕”包裹——这一“低 $b$ 核 + 高 $b$ 晕”的环状结构具有重要的物理意义：高 $b$ 晕通常是高破碎度、高孔隙压力流体的活动区。\citet{sun2022yangbi} 此前通过波形与流体迁移分析提出漾濞地震的孕震过程与未识别断层带的流体活动密切相关，本研究的 $b$ 值统计为该假说提供了独立证据。
 
 \subsection{小江区 (XJ)}\label{sec:bv-xj}
 
-小江断裂带位于川滇菱形块体东南缘，是控制块体东南向挤出的关键左旋走滑构造带。历史上该带承载了 1833 年 $M_w$\,8.0 嵩明地震~\citep{shen2003xiaojiang} 与 2014 年 $M_w$\,6.3 鲁甸地震~\citep{riaz2017ludian} 等大震。
+小江断裂带位于川滇菱形块体东南缘，是控制块体东南向挤出的关键左旋走滑构造带。历史上该带承载了 1833 年 $M_w$\,8.0 嵩明地震~\citep{shen2003xiaojiang} 与 2014 年 $M_w$\,6.5 鲁甸地震~\citep{riaz2017ludian} 等大震。该区的震源分布与长时间窗背景见图~\ref{fig:app-bvS8}。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig8.jpg}
     \bicaption{\enspace 小江区 2016--2023 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the Xiaojiang region, 2016--2023}
     \label{fig:bv-xj}
 \end{figure}
 
-从短期 (2016--2023, 7 年) 来看，$b$-classical 长期处于 0.8--0.9 的低值平台、波动极小，是典型的“强锁定”信号：断层面上正应力极高，小破裂被抑制，能量快速积累。
+从短期 (2016--2023 年，共 7 年) 来看，$b$-classical 长期处于 0.8--0.9 的低值平台、波动极小，是典型的“强锁定”信号：断层面上正应力极高，小破裂被抑制，能量快速积累。
 
-空间分布上 (图~\ref{fig:bv-xj}e) 呈现典型的“碎片化、斑块状”模式：在地图中部存在一个突出的深蓝色低 $b$ 值斑块，对应于小江断裂带巧家--东川段——也就是第~\ref{chap:catalog}~章与第~\ref{chap:hazard}~章重点研究的地震空区。与龙门山区的线性低 $b$ 值带相比，小江区的高低 $b$ 值交替更为复杂，提示存在多条次级断层的相互作用、应力集中点比较分散。
+空间分布上 (图~\ref{fig:bv-xj}e) 呈现典型的“碎片化、斑块状”模式：在地图中部存在一个突出的深蓝色低 $b$ 值斑块，对应于小江断裂带巧家--东川段——也就是第~\ref{chap:catalog}~章与第~\ref{chap:hazard}~章重点研究的地震空区。与龙门山区的线性低 $b$ 值带相比，小江区的高低 $b$ 值交替更为复杂，提示存在多条次级断层的相互作用，应力集中点比较分散。
 
 综合判断：小江断裂带在空间上呈现“局部强锁定 (低 $b$ 核) 嵌入广泛碎裂背景 (高 $b$ 值)”的非均质镶嵌结构。2014 年鲁甸地震虽然释放了一部分区域应力，但低 $b$ 值斑块所对应的局部锁定单元仍然显著，区域内 $\sim 5.0$ 级中等地震的风险不可忽视。本章给出的小江区 $b$ 值时空特征构成了第~\ref{chap:hazard} 章巧家--东川强震危险性评估的关键独立证据。
 
 \section{华北平原 $b$ 值时空特征}\label{sec:bv-ncp}
 
-\begin{figure}[htbp]
+华北平原位于华北克拉通内部，构造上以相对刚性的块体为主体，地震活动的强度与频度均明显低于川滇地区，可作为与活跃造山带对照的参考区。该区的震源分布与频度--震级图见图~\ref{fig:app-bvS10}，2008--2023 年的 $b$ 值时空演化见图~\ref{fig:bv-ncp}。
+
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig9.jpg}
     \bicaption{\enspace 华北平原 2008--2023 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the North China Plain, 2008--2023}
     \label{fig:bv-ncp}
 \end{figure}
 
-从 50 年长时间窗看，华北平原 $b$-classical 仅 0.64、b-positive 达 1.02——两者之间的巨大裂隙说明该区域目录在 50 年尺度上严重非均一。早期台网稀疏导致大量小震漏记，人为压低了 $b$-classical。即便经 b-positive 修正后的 $\sim 1.02$ 值，对于裂谷型构造区也并不高 (典型裂谷区 $b > 1.1$~\citep{schorlemmer2005variations})，反映了高背景应力水平。这一“低 $b$ 值均匀分布”恰恰是刚性块体的典型特征。
+从 50 年长时间窗看，华北平原 $b$-classical 仅 0.64、b-positive 达 1.02——两者之间的巨大差距说明该区域目录在 50 年尺度上严重非均一。早期台网稀疏导致大量小震漏记，人为压低了 $b$-classical。即便是经 b-positive 修正后的 $\sim 1.02$，对于裂谷型构造区也并不算高 (典型裂谷区 $b > 1.1$~\citep{schorlemmer2005variations})，反映了高背景应力水平。这一“低 $b$ 值均匀分布”恰恰是刚性块体的典型特征。
 
-把时间窗缩到 2008--2023 年、近 15 年间，$b$-classical 恢复至 0.81、与 b-positive 的 0.94 差距明显缩小。这部分是台网升级 ($M_c$ 由 1.9 降至 1.3) 的结果。即便如此，0.81 仍显著低于川滇区 (>1.0)，印证了华北平原相对更高的背景应力。该地区受华北克拉通新生代裂谷活动控制，发育 NNE 走向的岩石圈断层与 NW 走向的隐伏断层~\citep{kusky2016ncc}，断层网络复杂。
+把时间窗缩到 2008--2023 年、近 15 年间 (图~\ref{fig:bv-ncp}d)，$b$-classical 恢复至 0.81、与 b-positive 的 0.94 差距明显缩小。这在一定程度上是台网升级 ($M_c$ 由 1.9 降至 1.3) 的结果。即便如此，0.81 仍显著低于川滇区 ($> 1.0$)，印证了华北平原相对更高的背景应力。该地区受华北克拉通新生代裂谷活动控制，发育 NNE 走向的岩石圈断层与 NW 走向的隐伏断层~\citep{kusky2016ncc}，断层网络复杂。
 
-值得注意的是，尽管本时段仅发生 $M \le 4.0$ 的中小事件，$b$ 值曲线对这些事件呈现高度敏感的“脉冲”型响应——震前先升后降的 pulse 形态明显，但幅值远小于强震前的剧烈下降。空间分布上低值斑块的精细识别能为该区域未来 $M\,4$--$5$ 甚至更强事件提供潜在的高风险候选区。
+值得注意的是，尽管本时段仅发生 $M \le 4.0$ 的中小事件，$b$ 值曲线对这些事件呈现高度敏感的“脉冲”型响应——震前先升后降的脉冲形态明显，但幅值远小于强震前的剧烈下降。空间分布上 (图~\ref{fig:bv-ncp}e) 低值斑块的精细识别能为该区域未来 $M\,4$--$5$ 甚至更强事件提供潜在的高风险候选区。
 
 \section{西北区 $b$ 值时空特征}\label{sec:bv-nw}
 
-西北区涵盖天山--昆仑地震带 (含新疆及邻近区)，具有典型的“盆--山耦合”构造结构。地震活动主要集中在天山、昆仑及帕米尔高原等刚性造山带内，塔里木盆地内部相对稳定。
+西北区涵盖天山--昆仑地震带 (含新疆及邻近区)，具有典型的“盆--山耦合”构造结构。地震活动主要集中在天山、昆仑及帕米尔高原等刚性造山带内，塔里木盆地内部相对稳定。该区 1970--2023 年长时间窗的 $b$ 值时空演化见图~\ref{fig:app-bvS13}。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/bv_fig10.jpg}
     \bicaption{\enspace 西北区 2006--2023 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the Northwest region, 2006--2023}
@@ -205,19 +209,19 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 自 2006 年以来该区域承载了多次 $M_w \ge 6.5$ 强震，包括 2008 年 $M_w$\,6.9 于田、2014 年于田、2023 年塔吉克斯坦--新疆边境地震等。现代台网下 $M_c$ 稳定在 1.9。整体 $b$-classical $= 0.71$、b-positive $= 0.87$，确认了该区域的低 $b$ 值是构造属性而非数据缺陷。在每次 $M_w \ge 6.5$ 主震之前 $b$ 值均出现显著的瞬时下降——尤其是 2008 年 $M_w$\,6.9 地震前的下降幅度最大。
 
-空间分布上 (图~\ref{fig:bv-nw}e)，最深蓝的斑块出现在地图左下角，对应帕米尔高原与西昆仑山交汇处——该区是中国大陆当前压性应力最为集中的区域之一。北侧天山带呈蓝黄相间的格局，提示天山带不同段的活动状态显著差异：部分段被锁定 (蓝色)、部分段相对碎裂活跃 (黄色)。
+空间分布上 (图~\ref{fig:bv-nw}e)，最深蓝的斑块出现在地图左下角，对应帕米尔高原与西昆仑山交汇处——该区是中国大陆当前压性应力最为集中的区域之一。北侧天山带呈蓝黄相间的格局，提示天山带不同段的活动状态存在显著差异：部分段被锁定 (蓝色)、部分段相对碎裂活跃 (黄色)。
 
 \section{讨论}\label{sec:bv-discuss}
 
 \subsection{敏感性测试与不确定性分析}\label{sec:bv-discuss-sens}
 
-正文报告的所有结论的可靠性都依赖于 $M_c$、$N$、空间搜索半径与统计框架的具体选择。为了证明上述结论不是任何单一参数的产物，本研究以龙门山 2006--2010 窗口为基准，对时间序列做了三种 $N$ (300, 500, 1000) 与三种 $M_c$ (1.7, 1.9, 2.1) 的组合扫描；对二维空间分布做了六组参数 (网格间距、搜索半径、节点最小事件数、$M_c$) 的扫描。结果显示：汶川震前 b-positive 的下降、汶川破裂区的低 $b$ 斑块都在所有参数组合下被稳定再现。
+正文报告的所有结论，其可靠性都依赖于 $M_c$、$N$、空间搜索半径与统计框架的具体选择。为了证明上述结论不是任何单一参数的产物，本研究以龙门山 2006--2010 窗口为基准，对时间序列做了三种 $N$ (300、500、1000) 与三种 $M_c$ (1.7、1.9、2.1) 的组合扫描；对二维空间分布做了六组参数 (网格间距、搜索半径、节点最小事件数、$M_c$) 的扫描。结果显示：汶川震前 b-positive 的下降、汶川破裂区的低 $b$ 斑块均在所有参数组合下稳定再现。
 
 进一步地，每一段时间序列的 $b$ 值波动都通过 \citet{mirwald2024bsignificant} 的 b-significant 自相关检验，仅有 $p < 0.05$ 的波动被解读为构造信号。本章报告的所有“显著下降”均通过该统计检验。
 
 \subsection{中国大陆三大构造区的 $b$ 值层级}\label{sec:bv-discuss-regimes}
 
-\citet{schorlemmer2005variations} 全球综合研究给出正断 $b \approx 1.1 >$ 走滑 $b \approx 0.9 >$ 逆断 $b \approx 0.7$ 的层级结构。本章中国大陆各区域的 $b$ 值数据与这一层级高度自洽：
+\citet{schorlemmer2005variations} 的全球综合研究给出正断 $b \approx 1.1 >$ 走滑 $b \approx 0.9 >$ 逆断 $b \approx 0.7$ 的层级结构。本章中国大陆各区域的 $b$ 值数据在逆冲与走滑系统上与这一层级一致，而刚性拉张块体 (华北平原) 构成例外——其低 $b$ 值反映的是高背景应力与高介质完整度，而非断层类型：
 \begin{itemize}[leftmargin=2em,nosep]
     \item 龙门山带 (逆断系统)：长期低 $b$ ($\sim 0.7$--0.8)，沿走向线性带状分布；
     \item 鲜水河带 (走滑系统)：背景值 $\sim 1.04$；高 $b$ 部分源自介质破碎与流体；
@@ -229,7 +233,7 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 \subsection{$b$ 值作为大震前兆的可靠性}\label{sec:bv-discuss-precursor}
 
-历史上对 $b$ 值前兆性的争议主要源于 \citet{kamer2015data,kamer2013comment} 等指出：在没有严格统计显著性检验时，“前兆下降”往往与目录非均质性、台网升级或随机滑动窗口波动无法区分。本研究的核心改进有三：
+历史上对 $b$ 值前兆性的争议主要源于 \citet{kamer2015data,kamer2013comment} 等的质疑：在没有严格统计显著性检验时，“前兆下降”往往与目录非均质性、台网升级或随机滑动窗口波动无法区分。本研究的核心改进有三：
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
     \item 同时计算 b-classical 与 b-positive，并保持同一 $M_c$；
     \item 通过 b-significant 统计检验排除“看似下降但 $p > 0.05$”的伪信号；
@@ -243,7 +247,7 @@ b-positive 估计器之所以对目录非均一性稳健，源自两点观察：
 
 经典 MLE 与 b-positive 在中国大陆 1970--2024 目录上的比较显示：b-positive 在以下三种场景下显著优于 $b$-classical：
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
-    \item \textbf{台网升级前后的目录跳变}：1980 年代以前西云南目录中 $b$-classical 异常低 ($\sim 0.25$)，b-positive 维持在 $\sim 1.0$ 附近；这一差异由历史台网稀疏导致的目录漏记造成，b-positive 因不依赖完备性而免疫；
+    \item \textbf{台网升级前后的目录跳变}：1980 年代以前西云南目录中 $b$-classical 异常低 ($\sim 0.25$)，b-positive 维持在 $\sim 1.0$ 附近；这一差异由历史台网稀疏导致的目录漏记造成，b-positive 因不依赖完备性而不受影响；
     \item \textbf{大震后短期余震不完整}：泸定地震后的鲜水河区是典型案例，$b$-classical $= 0.83$ 而 b-positive $= 1.11$；前者因余震漏记而被压低；
     \item \textbf{中等--强震前的瞬时下降识别}：在汶川、九寨沟、泸定等案例中，b-positive 给出比 $b$-classical 更精确的“震前下降”时间点。
 \end{enumerate}
