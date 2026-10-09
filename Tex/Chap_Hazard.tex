@@ -14,8 +14,8 @@
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{Img/cee_fig7.jpg}
-    \bicaption{\enspace 模拟 GNSS 速度场与边界约束的验证。(A) 观测 GNSS 速度矢量 (红色) 与用于应变驱动速度场重建的边界约束矢量 (绿色)；(B) 观测 (红色) 与模拟 (蓝色) 速度场在研究区的空间对比}{\enspace Validation of the simulated GNSS velocity field}
+    \includegraphics[width=0.75\textwidth]{Img/cee_fig7.jpg}
+    \bicaption[\enspace 模拟 GNSS 速度场与边界约束的验证]{\enspace 模拟 GNSS 速度场与边界约束的验证。(A) 观测 GNSS 速度矢量 (红色) 与用于应变驱动速度场重建的边界约束矢量 (绿色)；(B) 观测 (红色) 与模拟 (蓝色) 速度场在研究区的空间对比}{\enspace Validation of the simulated GNSS velocity field}
     \label{fig:hz-gnss}
 \end{figure}
 
@@ -50,13 +50,20 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/cee_fig5.jpg}
-    \bicaption{\enspace 巧家--东川段构造加载、触发概率与 $b$ 值演化的综合分析。(a) 库仑破裂应力速率 (CFS rate) 空间分布，红色为应力积累有利区。(b) 小江断裂系统不同断段沿走向的 CFS rate 值。(c) 速率--状态摩擦触发概率空间分布。(d) 地震位置上 CFS rate 与触发概率的散点拟合，红色虚线为显著正相关拟合 ($R^2 = 0.55$, $p < 0.001$)，符号颜色为震级。(e) 用 ZMAP 计算的 $b$ 值空间分布。(f) 用 ZMAP 计算的 $b$ 值随时间的变化，虚线为标准差}{\enspace Coulomb stress rate, triggering probability, and statistical validation in the Qiaojia--Dongchuan segment}
+    \bicaption[\enspace 巧家--东川段构造加载、触发概率与 $b$ 值演化的综合分析]{\enspace 巧家--东川段构造加载、触发概率与 $b$ 值演化的综合分析。(a) 库仑破裂应力速率 (CFS rate) 空间分布，红色为应力积累有利区。(b) 小江断裂系统不同断段沿走向的 CFS rate 值。(c) 速率--状态摩擦触发概率空间分布。(d) 地震位置上 CFS rate 与触发概率的散点拟合，红色虚线为显著正相关拟合 ($R^2 = 0.55$, $p < 0.001$)，符号颜色为震级。(e) 用 ZMAP 计算的 $b$ 值空间分布。(f) 用 ZMAP 计算的 $b$ 值随时间的变化，虚线为标准差}{\enspace Coulomb stress rate, triggering probability, and statistical validation in the Qiaojia--Dongchuan segment}
     \label{fig:hz-cfs}
 \end{figure}
 
 \subsection{基于 GNSS 剖面的震间锁定模型}\label{sec:hz-locking}
 
-CFS 速率场给出了构造加载的平面分布，但要判断水库触发地震与构造加载地震是否在深度上分离，还需要构造加载沿深度的分布。为此，本研究利用一个包含 419 个台站的水平 GNSS 速度场 (华南块体固定参考框架，$1\sigma$ 中位数约 0.2--0.3\,mm/yr) 对小江断裂的震间加载进行剖面建模 (图~\ref{fig:hz-locking})。速度矢量投影到垂直于断层 (走向 $167^\circ$、倾角 $85^\circ$，在反平面近似下视为垂直) 的剖面上；剖面走廊半宽 100\,km，沿走向在巧家、东川两个锚点之外各延伸 60\,km ($N = 22$ 个台站)。结果在 40--80\,km 的延伸范围内保持稳定，而仅用空区段本身的台站无法分辨锁定深度。
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Img/gap_fig5.pdf}
+    \bicaption{\enspace 横跨巧家--东川地震空区的小江主断震间加载。(a) GNSS 速度场与剖面走廊；(b) 断层平行速度剖面与螺型位错拟合；(c) 断层法向分量；(d) 滑动速率与锁定深度的权衡；(e) 构造剪应力加载速率随深度的变化}{\enspace Interseismic loading of the Xiaojiang main fault across the Qiaojia--Dongchuan seismic gap: (a) GNSS velocity field; (b) fault-parallel profile with screw-dislocation fit; (c) fault-normal component; (d) slip-rate/locking-depth trade-off; (e) tectonic shear stressing rate versus depth}
+    \label{fig:hz-locking}
+\end{figure}
+
+CFS 速率场给出了构造加载的平面分布，但要判断水库触发地震与构造加载地震是否在深度上分离，还需要构造加载沿深度的分布。为此，本研究利用一个包含 419 个台站的水平 GNSS 速度场 (华南块体固定参考框架，$1\sigma$ 中位数约 0.2--0.3\,mm/yr) 对小江断裂的震间加载进行剖面建模 (图~\ref{fig:hz-locking})。图~\ref{fig:hz-locking}(a) 为华南块体固定的 GNSS 速度场与 $1\sigma$ 误差椭圆、断层迹线 (走向 $167^\circ$) 与剖面走廊，水库 30\,km 范围内的台站以三角形标出；(b) 为断层平行速度剖面与弹性螺型位错拟合，及其 68\%/95\% 自助置信带与备选锁定深度 (虚线)；(c) 为断层法向分量；(d) 为滑动速率与锁定深度之间的自助权衡 (68\%/95\% 等值线)，菱形为已发表的小江北段估计；(e) 为断层面上构造剪应力加载速率随深度的变化，阴影带分别标注受水库扰动的深度与深部震带。速度矢量投影到垂直于断层 (走向 $167^\circ$、倾角 $85^\circ$，在反平面近似下视为垂直) 的剖面上；剖面走廊半宽 100\,km，沿走向在巧家、东川两个锚点之外各延伸 60\,km ($N = 22$ 个台站)。结果在 40--80\,km 的延伸范围内保持稳定，而仅用空区段本身的台站无法分辨锁定深度。
 
 断层平行分量以经典的弹性螺型位错模型~\citep{savage1973geodetic} 拟合：
 \begin{equation}\label{eq:screw}
@@ -70,14 +77,14 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 \end{equation}
 其中 $\mu = 30$\,GPa。由此得到的加载速率自 5\,km 深处的 $\approx 4.6$\,kPa/yr 上升到 15--20\,km 深处的 \textbf{7.3--15.1\,kPa/yr} (图~\ref{fig:hz-locking}e)，从一条完全独立的途径印证了上一节 $\sim 10$\,kPa/yr 的 CFS 速率。更重要的是，构造加载集中在 15--20\,km 这一深度区间——恰好与第~\ref{chap:catalog} 章识别出的深部安静震带处于同一深度——而不是近地表。
 
+\section{速率--状态摩擦触发概率}\label{sec:hz-rs}
+
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{Img/gap_fig5.pdf}
-    \bicaption{\enspace 横跨巧家--东川地震空区的小江主断震间加载。(a) 华南块体固定的 GNSS 速度场与 $1\sigma$ 误差椭圆、断层迹线 (走向 $167^\circ$) 与剖面走廊，水库 30\,km 范围内的台站以三角形标出。(b) 断层平行速度剖面与弹性螺型位错拟合，及其 68\%/95\% 自助置信带与备选锁定深度 (虚线)。(c) 断层法向分量 (加权均值 $-0.48$\,mm/yr，与纯走滑运动一致)。(d) 滑动速率与锁定深度之间的自助权衡 (68\%/95\% 等值线)，菱形为已发表的小江北段估计。(e) 断层面上构造剪应力加载速率随深度的变化，阴影带分别标注受水库扰动的深度与深部震带}{\enspace Interseismic loading of the Xiaojiang main fault across the Qiaojia--Dongchuan seismic gap: (a) GNSS velocity field; (b) fault-parallel profile with screw-dislocation fit; (c) fault-normal component; (d) slip-rate/locking-depth trade-off; (e) tectonic shear stressing rate versus depth}
-    \label{fig:hz-locking}
+    \includegraphics[width=0.70\textwidth]{Img/gap_figS3.jpg}
+    \bicaption[\enspace 速率--状态摩擦触发概率均值对物理参数的敏感性]{\enspace 速率--状态摩擦触发概率均值对物理参数的敏感性。横轴为直接效应参数 $A\sigma$，不同颜色的曲线对应不同的特征松弛时间 $\tau$ ($5$--$100$\,yr)；红色五角星标注本章正文采用的参数组合 ($A\sigma = 0.3$\,MPa、$\tau = 10$\,yr)。曲线沿横轴近乎水平，而不同 $\tau$ 之间差异显著，说明 $\tau$ 是主导参数}{\enspace Sensitivity of the mean rate-and-state triggering probability to the constitutive parameter $A\sigma$ and the characteristic time $\tau$; the red star marks the parameter set adopted in this chapter}
+    \label{fig:hz-trigger-sens}
 \end{figure}
-
-\section{速率--状态摩擦触发概率}\label{sec:hz-rs}
 
 \subsection{触发概率参数选择}\label{sec:hz-trigger-param}
 
@@ -105,13 +112,6 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 \end{enumerate}
 
 因此，本章关于“研究区整体处于应力积累状态、且高触发概率区与地震丛集走廊在空间上一致”的结论对参数取值并不敏感；但触发概率的绝对数值应理解为与所选特征时间尺度绑定的相对指标，而非严格意义上的概率预测。
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]{Img/gap_figS3.jpg}
-    \bicaption{\enspace 速率--状态摩擦触发概率均值对物理参数的敏感性。横轴为直接效应参数 $A\sigma$，不同颜色的曲线对应不同的特征松弛时间 $\tau$ ($5$--$100$\,yr)；红色五角星标注本章正文采用的参数组合 ($A\sigma = 0.3$\,MPa、$\tau = 10$\,yr)。曲线沿横轴近乎水平，而不同 $\tau$ 之间差异显著，说明 $\tau$ 是主导参数}{\enspace Sensitivity of the mean rate-and-state triggering probability to the constitutive parameter $A\sigma$ and the characteristic time $\tau$; the red star marks the parameter set adopted in this chapter}
-    \label{fig:hz-trigger-sens}
-\end{figure}
 
 \section{$b$ 值时空分布}\label{sec:hz-bvalue}
 
@@ -147,8 +147,8 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{Img/gap_diffusion_envelope.png}
-    \bicaption{\enspace 扩散前缘包络指数检验 (0.95 分位，双对数坐标)。蓝点为每个重定位事件到水库水体的三维距离 $r$ 与自蓄水上升起点 (2022 年 9 月 16 日) 起的流逝时间 $t$；红色方块为分箱后的 95 分位点，黑色实线为自由指数的分位数拟合 ($\alpha = -0.06$)，黑色虚线为扩散律要求的 $\alpha = 0.5$ ($r \propto \sqrt{t}$)}{\enspace Envelope exponent test ($\tau = 0.95$, log--log): the free-exponent quantile fit gives $\alpha \approx -0.06$ versus the $\alpha = 0.5$ required by the diffusion law (dashed)}
+    \includegraphics[width=0.70\textwidth]{Img/gap_diffusion_envelope.png}
+    \bicaption[\enspace 扩散前缘包络指数检验 (0.95 分位，双对数坐标)]{\enspace 扩散前缘包络指数检验 (0.95 分位，双对数坐标)。蓝点为每个重定位事件到水库水体的三维距离 $r$ 与自蓄水上升起点 (2022 年 9 月 16 日) 起的流逝时间 $t$；红色方块为分箱后的 95 分位点，黑色实线为自由指数的分位数拟合 ($\alpha = -0.06$)，黑色虚线为扩散律要求的 $\alpha = 0.5$ ($r \propto \sqrt{t}$)}{\enspace Envelope exponent test ($\tau = 0.95$, log--log): the free-exponent quantile fit gives $\alpha \approx -0.06$ versus the $\alpha = 0.5$ required by the diffusion law (dashed)}
     \label{fig:hz-diffusion-envelope}
 \end{figure}
 
@@ -163,8 +163,8 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{Img/gap_diffusion_single.png}
-    \bicaption{\enspace 两次震群簇成员的单事件 $r$--$\sqrt{t}$ 检验。横轴为自蓄水上升起点 (2022 年 9 月 16 日) 起的天数，纵轴为重定位震源到水库水体的三维距离 $r$；红点与橙点分别为 2022 年 12 月簇 ($N = 136$) 与 2023 年 3 月簇 ($N = 388$) 的成员，五角星标注各簇的首个事件；灰色曲线为 $D = 0.1$、1、10\,m$^2$/s 时的扩散前缘 $r = \sqrt{4\pi D t}$。3 月簇与 $D \approx 1$\,m$^2$/s 的前缘一致，12 月簇则没有任何典型扩散系数能够再现}{\enspace Single-event $r$--$\sqrt{t}$ check against the relocated hypocenters for the December 2022 (red, $N = 136$) and March 2023 (orange, $N = 388$) swarm clusters; stars mark the first event of each cluster and grey curves show $r = \sqrt{4\pi D t}$ for $D = 0.1$, 1 and 10\,m$^2$/s}
+    \includegraphics[width=0.70\textwidth]{Img/gap_diffusion_single.png}
+    \bicaption[\enspace 两次震群簇成员的单事件 $r$--$\sqrt{t}$ 检验]{\enspace 两次震群簇成员的单事件 $r$--$\sqrt{t}$ 检验。横轴为自蓄水上升起点 (2022 年 9 月 16 日) 起的天数，纵轴为重定位震源到水库水体的三维距离 $r$；红点与橙点分别为 2022 年 12 月簇 ($N = 136$) 与 2023 年 3 月簇 ($N = 388$) 的成员，五角星标注各簇的首个事件；灰色曲线为 $D = 0.1$、1、10\,m$^2$/s 时的扩散前缘 $r = \sqrt{4\pi D t}$。3 月簇与 $D \approx 1$\,m$^2$/s 的前缘一致，12 月簇则没有任何典型扩散系数能够再现}{\enspace Single-event $r$--$\sqrt{t}$ check against the relocated hypocenters for the December 2022 (red, $N = 136$) and March 2023 (orange, $N = 388$) swarm clusters; stars mark the first event of each cluster and grey curves show $r = \sqrt{4\pi D t}$ for $D = 0.1$, 1 and 10\,m$^2$/s}
     \label{fig:hz-diffusion-single}
 \end{figure}
 
@@ -173,7 +173,7 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{Img/gap_diffusion_timing.pdf}
-    \bicaption{\enspace 区分瞬时孔弹性响应与延迟孔隙压力扩散的时序检验。(a) 白鹤滩坝前水位，阴影为约 7 周的最大荷载平台期，虚线分别标注 2022 年 12 月爆发与 2023 年 3 月震群。(b) 一维扩散模型在观测簇深度 ($z \approx 14.3$\,km) 上对一系列水力扩散系数 $D$ 给出的孔隙压力演化，三角形标注各曲线的模拟压力极大值。(c) 模拟压力峰值日期与观测爆发日期之差随 $D$ 的变化，绿色带为 $\pm 14$ 天的匹配区间，灰色带为文献给出的发震层扩散系数范围 (0.1--10\,m$^2$/s)；没有任何单一 $D$ 能同时使两个峰落入匹配区间。(d) 若单一扩散前缘 ($D = 10$\,m$^2$/s) 控制整个目录，按观测发震时刻应得到的距离--时间图样。(e) 全部重定位事件的实际距离--时间分布：包括两次震群在内的大多数事件都落在扩散律预测的“压力尚未到达”区域内，不存在传播的前缘}{\enspace Timing test distinguishing an instantaneous poroelastic response from delayed pore-pressure diffusion: (a) dam-front water level; (b) one-dimensional diffusion model at the cluster depth for a range of $D$; (c) offset between modelled pressure peak and observed burst date versus $D$; (d) expected and (e) observed distance--time patterns}
+    \bicaption[\enspace 区分瞬时孔弹性响应与延迟孔隙压力扩散的时序检验]{\enspace 区分瞬时孔弹性响应与延迟孔隙压力扩散的时序检验。(a) 白鹤滩坝前水位，阴影为约 7 周的最大荷载平台期，虚线分别标注 2022 年 12 月爆发与 2023 年 3 月震群。(b) 一维扩散模型在观测簇深度 ($z \approx 14.3$\,km) 上对一系列水力扩散系数 $D$ 给出的孔隙压力演化，三角形标注各曲线的模拟压力极大值。(c) 模拟压力峰值日期与观测爆发日期之差随 $D$ 的变化，绿色带为 $\pm 14$ 天的匹配区间，灰色带为文献给出的发震层扩散系数范围 (0.1--10\,m$^2$/s)；没有任何单一 $D$ 能同时使两个峰落入匹配区间。(d) 若单一扩散前缘 ($D = 10$\,m$^2$/s) 控制整个目录，按观测发震时刻应得到的距离--时间图样。(e) 全部重定位事件的实际距离--时间分布：包括两次震群在内的大多数事件都落在扩散律预测的“压力尚未到达”区域内，不存在传播的前缘}{\enspace Timing test distinguishing an instantaneous poroelastic response from delayed pore-pressure diffusion: (a) dam-front water level; (b) one-dimensional diffusion model at the cluster depth for a range of $D$; (c) offset between modelled pressure peak and observed burst date versus $D$; (d) expected and (e) observed distance--time patterns}
     \label{fig:hz-diffusion-timing}
 \end{figure}
 
@@ -184,7 +184,7 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{Img/gap_boussinesq.png}
-    \bicaption{\enspace 白鹤滩蓄水荷载的 Boussinesq 库仑应力变化。(a) 2022 年 $+49.9$\,m 蓄水上升在 12 月 (蓝) 与 3 月 (红) 震群质心正下方随深度变化的不排水 $\Delta\mathrm{CFS}$：实线为主断层面接收面，虚线与点线分别为倾斜结构上的逆冲与正断滑动角；阴影带为 0.01--0.1\,MPa 触发基准，水平点线为两个震群簇的质心深度。(b) 倾斜 (逆冲滑动角) 接收面上不排水 $\Delta\mathrm{CFS}$ 的沿断层剖面，叠加重定位地震，并标出 10\,kPa 等值线。(c) 各荷载情景与接收面组合在震群质心处的 $\Delta\mathrm{CFS}$，排水 (蓝，$\mu' = 0.4$) 与不排水 (红，$B = 0.75$) 对比，虚线与点线分别为 10\,kPa 与 100\,kPa 参考线}{\enspace Boussinesq $\Delta\mathrm{CFS}$ from the Baihetan impoundment: (a) undrained $\Delta\mathrm{CFS}$ versus depth beneath the two swarm centroids for the main-fault and dipping receivers; (b) along-fault section of undrained $\Delta\mathrm{CFS}$ on the dipping (reverse-rake) receiver with relocated seismicity; (c) $\Delta\mathrm{CFS}$ at the swarm centroids for all scenario--receiver combinations, drained versus undrained}
+    \bicaption[\enspace 白鹤滩蓄水荷载的 Boussinesq 库仑应力变化]{\enspace 白鹤滩蓄水荷载的 Boussinesq 库仑应力变化。(a) 2022 年 $+49.9$\,m 蓄水上升在 12 月 (蓝) 与 3 月 (红) 震群质心正下方随深度变化的不排水 $\Delta\mathrm{CFS}$：实线为主断层面接收面，虚线与点线分别为倾斜结构上的逆冲与正断滑动角；阴影带为 0.01--0.1\,MPa 触发基准，水平点线为两个震群簇的质心深度。(b) 倾斜 (逆冲滑动角) 接收面上不排水 $\Delta\mathrm{CFS}$ 的沿断层剖面，叠加重定位地震，并标出 10\,kPa 等值线。(c) 各荷载情景与接收面组合在震群质心处的 $\Delta\mathrm{CFS}$，排水 (蓝，$\mu' = 0.4$) 与不排水 (红，$B = 0.75$) 对比，虚线与点线分别为 10\,kPa 与 100\,kPa 参考线}{\enspace Boussinesq $\Delta\mathrm{CFS}$ from the Baihetan impoundment: (a) undrained $\Delta\mathrm{CFS}$ versus depth beneath the two swarm centroids for the main-fault and dipping receivers; (b) along-fault section of undrained $\Delta\mathrm{CFS}$ on the dipping (reverse-rake) receiver with relocated seismicity; (c) $\Delta\mathrm{CFS}$ at the swarm centroids for all scenario--receiver combinations, drained versus undrained}
     \label{fig:hz-boussinesq}
 \end{figure}
 
@@ -205,12 +205,12 @@ CFS 速率场给出了构造加载的平面分布，但要判断水库触发地�
 
 \subsection{观测证据综合}\label{sec:hz-decoupling-evidence}
 
-把第~\ref{chap:catalog} 章与本章的所有观测证据综合起来，可清晰地分辨出深度依赖的两层耦合机制。图~\ref{fig:hz-3d} 以三维视角同时给出了地表的水库水体与深部的发震构造，直观地呈现出“浅部水库荷载”与“深部锁定断面”在垂向上的分离关系。
+把第~\ref{chap:catalog} 章与本章的所有观测证据综合起来，可清晰地分辨出深度依赖的两层耦合机制。图~\ref{fig:hz-3d} 以三维视角同时给出了地表的水库水体与深部的发震构造：上部为按高程着色的研究区地形，其上标注白鹤滩水库水体 (浅蓝色) 与巧家--东川地震空区的位置；下部为重定位后的地震事件 (按震级着色) 与则木河、小江、蛟脚河、普渡河等主要断层面 (按深度着色)，并标注了由层析成像给出的 P 波低速体与高速体范围。浅部事件集中于水库水体正下方，而深部构造加载震带沿小江主断面分布于 15--20\,km 深处，直观地呈现出“浅部水库荷载”与“深部锁定断面”在垂向上的分离关系。
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{Img/gap_figS4.jpg}
-    \bicaption{\enspace 巧家--东川地震空区地形与深部发震构造的三维可视化。上部为研究区地形 (按高程着色)，其上标注白鹤滩水库水体 (浅蓝色) 与巧家--东川地震空区的位置；下部为重定位后的地震事件 (按震级着色) 与则木河、小江、蛟脚河、普渡河等主要断层面 (按深度着色)，并标注了由层析成像给出的 P 波低速体与高速体范围。浅部事件集中于水库水体正下方，而深部构造加载震带沿小江主断面分布于 15--20\,km 深处}{\enspace Three-dimensional visualization of the topography and the seismotectonic features beneath the Baihetan reservoir and the Qiaojia--Dongchuan seismic gap}
+    \includegraphics[width=0.75\textwidth]{Img/gap_figS4.jpg}
+    \bicaption{\enspace 巧家--东川地震空区地形与深部发震构造的三维可视化。上部为地形与白鹤滩水库水体，下部为重定位地震事件与主要断层面}{\enspace Three-dimensional visualization of the topography and the seismotectonic features beneath the Baihetan reservoir and the Qiaojia--Dongchuan seismic gap}
     \label{fig:hz-3d}
 \end{figure}
 

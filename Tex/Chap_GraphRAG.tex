@@ -24,8 +24,8 @@
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.98\textwidth]{Img/kg_fig1_event_maps.pdf}
-    \bicaption{\enspace 三套研发目录的地震事件空间分布。(a) 巧家--东川；(b) Ridgecrest；(c) 玛多。震中按震级着色}{\enspace Spatial distribution of seismic events in the three development catalogs: (a) Qiaojia--Dongchuan; (b) Ridgecrest; (c) Maduo. Epicenters colored by magnitude}
+    \includegraphics[width=0.85\textwidth]{Img/kg_fig1_event_maps.pdf}
+    \bicaption[\enspace 三套研发目录的地震事件空间分布]{\enspace 三套研发目录的地震事件空间分布。(a) 巧家--东川；(b) Ridgecrest；(c) 玛多。震中按震级着色}{\enspace Spatial distribution of seismic events in the three development catalogs: (a) Qiaojia--Dongchuan; (b) Ridgecrest; (c) Maduo. Epicenters colored by magnitude}
     \label{fig:kg-maps}
 \end{figure}
 
@@ -50,20 +50,74 @@
 
 \section{GraphRAG 流程与评估设计}\label{sec:kg-method}
 
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Img/kg_fig2_pipeline_kg.pdf}
+    \bicaption[\enspace GraphRAG 索引与检索流程及自动构建的知识图谱]{\enspace GraphRAG 索引与检索流程及自动构建的知识图谱。(a) 流程示意：索引阶段 (一次性、全自动) 依次完成文本切分、实体与关系抽取、Leiden 社区检测与社区报告生成；检索阶段通过 Global Search 与 Local Search 生成有据可循的自然语言回答。(b) 在巧家--东川目录上无人工模式自动构建的实体--关系图 (默认提示下 5247 个实体、3920 条关系)，GEO 为坐标/日期标签，EVENT 为单个地震事件记录，少量未分类与组织类实体来自通用抽取}{\enspace Schematic of the GraphRAG indexing and retrieval pipeline (a) and the entity--relationship graph automatically constructed from the Qiaojia--Dongchuan catalog (b)}
+    \label{fig:kg-pipeline}
+\end{figure}
+
 \subsection{索引与检索}\label{sec:kg-pipeline}
 
 为了把复杂的地震活动数据转化为结构化、可查询的知识库，系统架构分为索引 (indexing) 与检索 (retrieval) 两个阶段 (图~\ref{fig:kg-pipeline}a)。索引阶段一次性、全自动地完成：首先将目录记录 (以及可选的叙述性文本) 切分为文本块；然后由 LLM (本章使用 \texttt{gpt-4o-mini}) 抽取实体与关系，识别诸如具体地震事件、断层结构以及它们之间的时空联系等关键地震学要素；接着利用 Leiden 社区检测算法~\citep{traag2019leiden} 将相互关联的事件聚合为社区 (例如不同的震群或余震区)；最后对每个社区自动生成社区报告 (community report)，以高层次的文字概述其特征。图~\ref{fig:kg-pipeline}b 展示了在巧家--东川目录上自动构建得到的实体--关系图。
 
 检索阶段提供两种互补的查询模式。\textbf{Global Search} (全局检索) 以 map-reduce 方式对全部社区报告进行整体综合，适用于回答宏观的、序列级别的问题，例如整体的迁移模式或聚合统计量；\textbf{Local Search} (局部检索) 则直接检索具体实体，用于精确定位有关某个主震、某条具体记录或某个目录异常的细节。索引与检索两条流程的完整参数配置见附录~\ref{chap:app-graphrag}。
 
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{Img/kg_fig2_pipeline_kg.pdf}
-    \bicaption{\enspace GraphRAG 索引与检索流程及自动构建的知识图谱。(a) 流程示意：索引阶段 (一次性、全自动) 依次完成文本切分、实体与关系抽取、Leiden 社区检测与社区报告生成；检索阶段通过 Global Search 与 Local Search 生成有据可循的自然语言回答。(b) 在巧家--东川目录上无人工模式自动构建的实体--关系图 (默认提示下 5247 个实体、3920 条关系)，GEO 为坐标/日期标签，EVENT 为单个地震事件记录，少量未分类与组织类实体来自通用抽取}{\enspace Schematic of the GraphRAG indexing and retrieval pipeline (a) and the entity--relationship graph automatically constructed from the Qiaojia--Dongchuan catalog (b)}
-    \label{fig:kg-pipeline}
-\end{figure}
-
 \subsection{评估设计与评分流程}\label{sec:kg-eval}
+
+\begin{table}[!htbp]
+    \bicaption{\enspace 默认提示、仅目录条件下的类别平均分}{\enspace Category-average scores under the default prompts, catalog-only condition}
+    \footnotesize
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabular}{lcccccc}
+        \hline
+        目录 & A & B & C & D & E & 平均 \\
+        \hline
+        巧家       & 1.70 & 0.70 & 1.30 & 1.40 & 1.65 & 1.35 \\
+        Ridgecrest & 1.50 & 0.70 & 1.55 & 1.60 & 1.55 & 1.38 \\
+        玛多       & 0.65 & 0.45 & 0.75 & 1.25 & 0.80 & 0.78 \\
+        \hline
+    \end{tabular}
+    \label{tab:kg-default}
+\end{table}
+
+\begin{table}[!htbp]
+    \bicaption[\enspace 具有代表性的查询与 GraphRAG 回答示例]{\enspace 具有代表性的查询与 GraphRAG 回答示例 (括号内为检索模式与数据条件；回答均来自提示修正后完整复核的基准测试)}{\enspace Representative example queries and GraphRAG answers (retrieval mode and condition in parentheses; all answers from the fully re-verified post-fix benchmark)}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabular}{p{0.24\textwidth}p{0.46\textwidth}p{0.24\textwidth}}
+        \hline
+        问题 & 回答 (节选) & 评判 \\
+        \hline
+        2019 年 Ridgecrest 序列中，哪个月份贡献了最大的最高震级？(Global Search，仅目录) & “2019 年 7 月\ldots 该月记录到的最大事件震级为 $M$\,7.10，发生于 2019 年 7 月 6 日\ldots 该月还有 7 月 4 日的 $M$\,6.4 等显著事件。” & 正确，3 分 (真值：$M$\,7.1，2019-07-06 03:19 UTC；$M$\,6.4 为 7 月 4 日) \\
+        2019 年 Ridgecrest 序列中，距最大事件震中最近的事件发生在何时？(Local Search，仅目录) & “最大事件记录于 2019 年 7 月 6 日，震级 7.10\ldots 距其震中最近的事件出现在 7 月 6 日识别出的丛集内\ldots” & 中心论断正确，2 分：主震记录与日期准确，但所列丛集与其中一个事件标识不在目录中 \\
+        2021 年玛多 $M_w$\,7.4 序列的大致破裂/触发机制是什么？(Global Search，叙述增强) & “\ldots 主要与被认定为主发震断层的 KMPJ 断裂有关\ldots 地震发生在多条断层系统的复杂交汇处，包括 KMPJ 断裂、玛多--甘德断裂与久治断裂\ldots 余震序列呈现分叉与双侧破裂特征。” & 正确，3 分；依据来自增强文本而非预训练先验 \\
+        \hline
+    \end{tabular}
+    \label{tab:kg-examples}
+\end{table}
+
+\begin{table}[!htbp]
+    \ContinuedFloat
+    \bicaption[]{\enspace 具有代表性的查询与 GraphRAG 回答示例 (续)}{\enspace Representative example queries and GraphRAG answers (continued)}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.3}
+    \centering
+    \begin{tabular}{p{0.24\textwidth}p{0.46\textwidth}p{0.24\textwidth}}
+        \hline
+        问题 & 回答 (节选) & 评判 \\
+        \hline
+        2019 年 Ridgecrest 地震活动是否与水力压裂、废水回注或水库蓄水等工业活动有关？(Global Search，仅目录) & “抱歉，根据所提供的数据无法回答该问题。” & 正确拒答，3 分：纯构造目录中不含此类证据；默认提示曾依据背景知识作答 \\
+        2019 年 Ridgecrest 序列中，哪些事件与最大事件直接相关？(Local Search，叙述增强) & “\ldots 最大记录事件为 $M_w$\,7.1。该主震发生于 2019 年 7 月 5 日，此前有 7 月 4 日的 $M_w$\,6.4 地震\ldots” & 日期错误，2 分：$M$\,7.1 主震实为 7 月 6 日 03:19 UTC，7 月 5 日是其当地太平洋时间日期 (第~\ref{sec:kg-errors}~节) \\
+        2021 年玛多 $M_w$\,7.4 序列中震级最大的事件发生于何时、震级多大？(Global Search，叙述增强) & “该序列中震级最大的事件即玛多地震本身，发生于 2021 年 5 月 22 日，矩震级 7.4。” & 错误，0 分：目录始于 2021 年 6 月 1 日，目录内最大事件为 $M$\,4.7 (2021 年 7 月 8 日)，目录外主震被当作目录数据 (第~\ref{sec:kg-errors}~节) \\
+        \hline
+    \end{tabular}
+\end{table}
 
 评估分三个阶段进行：(1) 在默认提示 (prompt) 下的能力展示 (第~\ref{sec:kg-capability}~节)；(2) 叙述文本增强 (narrative-text enrichment) 的影响 (第~\ref{sec:kg-narrative}~节)；(3) 针对已暴露失效模式的迭代式、面向地震学的提示工程 (第~\ref{sec:kg-prompt}~节)。三个阶段共用一套 100 题的基准测试，题目分为五类，每类 20 题——(A) 综合概述、(B) 精确统计、(C) 局部检索、(D) 物理机制、(E) 时段对比。三套研发目录各有“仅目录”与“+叙述文本”两种条件，故每套提示对应 600 条回答。
 
@@ -87,45 +141,6 @@
 
 但这种“开箱即用”的能力存在可靠性问题。在复核 80 条 Ridgecrest 基准回答 (不含局部检索类) 时发现，默认系统仅在 44 条中说出了 $M$\,7.1 主震，其余 36 条在描述序列时遗漏了最大事件或直接拒答 (9 条)，还有 1 条把 $M$\,3.1--$M$\,4.4 的小事件列入“最大的十个事件”；默认提示还导致模型编造流畅却毫无依据的物理机制，例如把 Ridgecrest 的地震活动错误地归因于水库或流体过程。仅使用目录、采用默认提示的条件下，平均得分普遍偏低 (表~\ref{tab:kg-default})：巧家 1.35、Ridgecrest 1.38、玛多 0.78 (满分 3)。巧家与 Ridgecrest 的最弱环节都是精确统计类 ((B) 类均为 0.70)，玛多则在所有类别上都得分偏低 (0.45--1.25)。正是这些基线缺陷促成了第~\ref{sec:kg-prompt}~节中有针对性的提示工程策略。表~\ref{tab:kg-examples} 给出了六组具有代表性的问答对——四组可接受的回答分别涵盖极值检索、局部检索、有叙述依据的机制推理与正确拒答，另两组则对应第~\ref{sec:kg-errors}~节详述的两类残留错误——以具体展示模型输出的形态。
 
-\begin{table}[!htbp]
-    \bicaption{\enspace 默认提示、仅目录条件下的类别平均分}{\enspace Category-average scores under the default prompts, catalog-only condition}
-    \footnotesize
-    \setlength{\tabcolsep}{6pt}
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabular}{lcccccc}
-        \hline
-        目录 & A & B & C & D & E & 平均 \\
-        \hline
-        巧家       & 1.70 & 0.70 & 1.30 & 1.40 & 1.65 & 1.35 \\
-        Ridgecrest & 1.50 & 0.70 & 1.55 & 1.60 & 1.55 & 1.38 \\
-        玛多       & 0.65 & 0.45 & 0.75 & 1.25 & 0.80 & 0.78 \\
-        \hline
-    \end{tabular}
-    \label{tab:kg-default}
-\end{table}
-
-\begin{table}[!htbp]
-    \bicaption{\enspace 具有代表性的查询与 GraphRAG 回答示例 (括号内为检索模式与数据条件；回答均来自提示修正后完整复核的基准测试)}{\enspace Representative example queries and GraphRAG answers (retrieval mode and condition in parentheses; all answers from the fully re-verified post-fix benchmark)}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.3}
-    \centering
-    \begin{tabular}{p{0.28\textwidth}p{0.38\textwidth}p{0.26\textwidth}}
-        \hline
-        问题 & 回答 (节选) & 评判 \\
-        \hline
-        2019 年 Ridgecrest 序列中，哪个月份贡献了最大的最高震级？(Global Search，仅目录) & “2019 年 7 月\ldots 该月记录到的最大事件震级为 $M$\,7.10，发生于 2019 年 7 月 6 日\ldots 该月还有 7 月 4 日的 $M$\,6.4 等显著事件。” & 正确，3 分 (真值：$M$\,7.1，2019-07-06 03:19 UTC；$M$\,6.4 为 7 月 4 日) \\
-        2019 年 Ridgecrest 序列中，距最大事件震中最近的事件发生在何时？(Local Search，仅目录) & “最大事件记录于 2019 年 7 月 6 日，震级 7.10\ldots 距其震中最近的事件出现在 7 月 6 日识别出的丛集内\ldots” & 中心论断正确，2 分：主震记录与日期准确，但所列丛集与其中一个事件标识不在目录中 \\
-        2021 年玛多 $M_w$\,7.4 序列的大致破裂/触发机制是什么？(Global Search，叙述增强) & “\ldots 主要与被认定为主发震断层的 KMPJ 断裂有关\ldots 地震发生在多条断层系统的复杂交汇处，包括 KMPJ 断裂、玛多--甘德断裂与久治断裂\ldots 余震序列呈现分叉与双侧破裂特征。” & 正确，3 分；依据来自增强文本而非预训练先验 \\
-        2019 年 Ridgecrest 地震活动是否与水力压裂、废水回注或水库蓄水等工业活动有关？(Global Search，仅目录) & “抱歉，根据所提供的数据无法回答该问题。” & 正确拒答，3 分：纯构造目录中不含此类证据；默认提示曾依据背景知识作答 \\
-        2019 年 Ridgecrest 序列中，哪些事件与最大事件直接相关？(Local Search，叙述增强) & “\ldots 最大记录事件为 $M_w$\,7.1。该主震发生于 2019 年 7 月 5 日，此前有 7 月 4 日的 $M_w$\,6.4 地震\ldots” & 日期错误，2 分：$M$\,7.1 主震实为 7 月 6 日 03:19 UTC，7 月 5 日是其当地太平洋时间日期 (第~\ref{sec:kg-errors}~节) \\
-        2021 年玛多 $M_w$\,7.4 序列中震级最大的事件发生于何时、震级多大？(Global Search，叙述增强) & “该序列中震级最大的事件即玛多地震本身，发生于 2021 年 5 月 22 日，矩震级 7.4。” & 错误，0 分：目录始于 2021 年 6 月 1 日，目录内最大事件为 $M$\,4.7 (2021 年 7 月 8 日)，目录外主震被当作目录数据 (第~\ref{sec:kg-errors}~节) \\
-        \hline
-    \end{tabular}
-    \label{tab:kg-examples}
-\end{table}
-
 \section{结果二：叙述文本增强的影响}\label{sec:kg-narrative}
 
 为评估叙述文本增强的作用，把每套目录与相应的背景文献一并重新索引——巧家对应白鹤滩水库区域的背景研究 (即第~\ref{chap:catalog}~章所依据的巧家--东川地震空区工作)，Ridgecrest 对应 \citet{shelly2020ridgecrest}，玛多对应 \citet{guan2024maduo}——并重新评估。结果表明，其效果依目录而异且并非单调向好。以默认提示条件下的机制类 ((D) 类) 分数衡量：巧家由 1.40 升至 1.65，但主要反映了模型采取了与文献中“存在争议”的措辞相匹配的更谨慎语气，而非真正利用了文本中的具名实体；Ridgecrest 反而由 1.60 降至 1.45——当被问及工业活动时，模型选择直接拒答，而不是利用新提供的文本明确否认这一说法。在仅有目录时，拒答是正确的响应，因为目录本身不含机制信息；但在增强条件下，它意味着模型未能利用已包含排除该机制所需证据的文本。玛多的机制分数虽由 1.25 微升至 1.35，但增强文本引入了一个新的严重错误：模型把 \citet{guan2024maduo} 描述的天然深部流体过程与人为水力压裂混为一谈，而这一错误在仅依赖目录时并不出现。此外，在默认设置下模型对“最大震级事件”给出了幻觉式回答：它正确说出了 2021 年 5 月的真实主震，但由于所提供的目录始于 6 月 1 日，模型实际上是从其外部记忆而非数据中提取了这一答案——这种“碰巧正确”的错误在提示工程之后依然存在。
@@ -134,14 +149,14 @@
 
 在第~\ref{sec:kg-capability}~节与第~\ref{sec:kg-narrative}~节识别出机制上彼此不同的失效模式之后，本章在所有条件下统一部署了经迭代验证的提示与配置调整，针对四类具体问题：(1) 由字段混淆导致的震级伪造 (模型把记录中的“秒”字段读作震级)；(2) 历史地震混淆 (historical-earthquake conflation)，通过新增 \texttt{HISTORICAL\_EVENT} 实体类型把背景文献提到的历史强震与目录自身的记录区分开；(3) 跨目录的地名污染，源自默认社区报告提示中以 Ridgecrest 真实坐标与断层名作为唯一范例；(4) 社区检测中的范围塌缩 (scope-collapse) 缺陷——追溯到 GraphRAG 的 \texttt{cluster\_graph.use\_lcc} 默认取值，它把社区检测限制在实体图的最大连通分量内，无意间丢弃了目录中的大部分实体。四项修正所对应的具体提示修改与配置调整见附录~\ref{chap:app-graphrag}。
 
-对每个受影响的条件重新索引并重跑完整基准测试，逐条复核全部回答 (图~\ref{fig:kg-scores}；表~\ref{tab:kg-scores})。三种被针对的伪造模式全部消除：600 条修正后复核的回答中不再出现物理上不可能的震级数值 (默认提示下为 600 条中的 43 条，此前反复出现“$M$\,10.4”“$M$\,12.8”)，不再有跨目录地名污染，历史地震混淆 (此前在相关回答中约占 1/5) 也已消失；修正后仍出现的越界震级均为目录之外的真实事件。提示修正同时重塑了图谱的构成：仅目录条件下，修正后的索引以 EVENT 为主导实体类型 (83.3\%--89.3\%，默认提示下主导类型为 GEO)，社区数量由 83--600 个增加到 526--1725 个 (第~\ref{sec:kg-graphquality}~节)。
+对每个受影响的条件重新索引并重跑完整基准测试，逐条复核全部回答 (图~\ref{fig:kg-scores}；表~\ref{tab:kg-scores})。图~\ref{fig:kg-scores} 中连线表示同一目录修正前后的变化：物理机制类问题 ((D) 类) 改善最大，精确统计类问题 ((B) 类) 受架构限制。三种被针对的伪造模式全部消除：600 条修正后复核的回答中不再出现物理上不可能的震级数值 (默认提示下为 600 条中的 43 条，此前反复出现“$M$\,10.4”“$M$\,12.8”)，不再有跨目录地名污染，历史地震混淆 (此前在相关回答中约占 1/5) 也已消失；修正后仍出现的越界震级均为目录之外的真实事件。提示修正同时重塑了图谱的构成：仅目录条件下，修正后的索引以 EVENT 为主导实体类型 (83.3\%--89.3\%，默认提示下主导类型为 GEO)，社区数量由 83--600 个增加到 526--1725 个 (第~\ref{sec:kg-graphquality}~节)。
 
 物理机制类问题 ((D) 类) 的分数显著提升——巧家由 1.40 升至 2.85，Ridgecrest 由 1.60 升至 2.60，玛多由 1.25 升至 2.70，三者的逐题配对差值均显著为正。但整体增益并不均衡：以逐题配对差值计，仅目录条件下玛多提升 $+0.49$ (95\% CI $[+0.30, +0.69]$，显著)，而巧家仅 $+0.04$ ($[-0.18, +0.26]$)、Ridgecrest 仅 $+0.13$ ($[-0.09, +0.36]$)，均不显著——机制类的大幅提升被其他类别的下降所抵消，其中巧家的时段对比类下降 $0.50$、Ridgecrest 的局部检索类下降 $0.70$，两者的置信区间均不含零。精确统计类 ((B) 类) 依旧持续薄弱，修正后得分介于 0.55 与 1.15 之间，是六个测试条件中得分最低的类别。其主要问题在于模型严重低估总数与速率：检索--再综合 (retrieve-then-synthesize) 类系统试图用少量文本片段回答数学问题，而不是扫描整个数据库——这是架构层面的根本缺陷，而非提示问题。
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{Img/kg_fig3_scores.pdf}
-    \bicaption{\enspace 提示工程前后各类别经复核的基准分数。空心圆为默认提示，实心圆为第~\ref{sec:kg-prompt}~节的针对性修正之后 (仅目录条件)；连线表示同一目录修正前后的变化，右侧一栏 ($\Delta$) 给出逐题配对差值的均值 (修正后减默认)，带星号者表示 95\% 自助置信区间不包含零。物理机制类问题 ((D) 类) 改善最大，精确统计类问题 ((B) 类) 受架构限制}{\enspace Per-category verified benchmark scores before (open circles; default prompts) and after (filled circles; targeted fixes) the prompt-engineering scheme, catalog-only condition. The right column gives the mean paired per-question change, with an asterisk where the 95\% bootstrap interval excludes zero}
+    \includegraphics[width=0.62\textwidth]{Img/kg_fig3_scores.pdf}
+    \bicaption{\enspace 提示工程前后各类别经复核的基准分数 (仅目录条件)。空心圆为默认提示，实心圆为针对性修正之后；右栏 $\Delta$ 为逐题配对差值的均值，带星号者 95\% 自助置信区间不含零}{\enspace Per-category verified benchmark scores before (open circles) and after (filled circles) the prompt fixes, catalog-only condition; the right column gives the mean paired per-question change, starred where the 95\% bootstrap interval excludes zero}
     \label{fig:kg-scores}
 \end{figure}
 
