@@ -23,6 +23,15 @@ Doctor of Natural Science (Geodynamics) &nbsp;·&nbsp; January 2027
 
 </div>
 
+<br>
+
+<p align="center">
+  <img src="Img/gap_fig1.jpg" width="88%" alt="Tectonic setting of the Qiaojia–Dongchuan seismic gap">
+</p>
+<p align="center"><sub>
+Seismic gaps along the Xianshuihe–Xiaojiang fault system (a), the temporary and broadband network deployed around the Qiaojia–Dongchuan gap over the GNSS dilation-rate field (b), and the latitude–depth distribution of seismicity (c).
+</sub></p>
+
 ---
 
 ## Abstract
@@ -34,6 +43,41 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 - A **nationwide b-value study** compares the classical and b-positive estimators across six tectonic sub-regions of mainland China using the CENC catalog from 1970 to 2024.
 - **Hazard analysis** of the gap combines viscoelastic Coulomb stress loading from GNSS, rate-and-state triggering probability, a GNSS-constrained locking depth, and Boussinesq loading plus pore-pressure diffusion from the Baihetan reservoir. Shallow reservoir-triggered seismicity is shown to mask deep tectonic locking that has accumulated roughly 3 MPa since the 1733 earthquake.
 - **GraphRAG** turns raw catalogs into a knowledge graph that can be queried in natural language, tested on the Qiaojia, Ridgecrest and Maduo sequences with Luding as a hold-out.
+
+## Highlights
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Img/ts_arch.jpg" alt="TranSeis architecture"><br>
+      <sub><b>Ch. 3 · TranSeis.</b> Encoder, RNN, BiLSTM, Transformer and local-attention blocks feed two decoders for event detection and P/S phase picking.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Img/gap_fig2.jpg" alt="High-resolution catalog of the Qiaojia–Dongchuan gap"><br>
+      <sub><b>Ch. 4 · High-resolution catalog.</b> 5218 events over 200 days against 532 in the network catalog, with magnitude–frequency statistics, depth sections and the reservoir-level time series.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Img/gap_fig3.jpg" alt="Relocated seismicity and the candidate asperity"><br>
+      <sub><b>Ch. 4 · Hidden asperity.</b> Relocated hypocentres along the fault, cross sections through the candidate asperity, and 3-D views beneath the Baihetan reservoir.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Img/bv_fig1.jpg" alt="Mainland China seismicity 1970–2024"><br>
+      <sub><b>Ch. 5 · b-value across mainland China.</b> The CENC catalog from 1970 to 2024, the sub-regions analysed, and magnitude-type statistics.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Img/cee_fig5.jpg" alt="Coulomb stress rate and triggering probability"><br>
+      <sub><b>Ch. 6 · Hazard.</b> Viscoelastic Coulomb stress loading rate, rate-and-state triggering probability, their correlation, and the spatial and temporal b-value.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Img/readme/kg_pipeline.png" alt="GraphRAG pipeline and knowledge graph"><br>
+      <sub><b>Ch. 7 · GraphRAG.</b> Fully automatic indexing of a raw catalog into a knowledge graph with Leiden communities, then global and local retrieval for natural-language queries.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Thesis structure
 
@@ -85,6 +129,7 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 │   ├── Appendix.tex        # appendices A–D
 │   └── Backmatter.tex      # acknowledgements, CV and publication list
 ├── Img/                    # figures: ts_* TranSeis · gap_* seismic gap · bv_* b-value · kg_* GraphRAG
+│   └── readme/             # raster copies used only by this README
 ├── Biblio/
 │   ├── ref.bib             # bibliography (136 entries)
 │   └── gb*7714*            # GB/T 7714-2015 styles shipped with the template
