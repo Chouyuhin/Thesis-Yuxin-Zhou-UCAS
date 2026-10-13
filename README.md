@@ -26,6 +26,83 @@ Doctor of Natural Science (Geodynamics) &nbsp;·&nbsp; January 2027
 
 ---
 
+## How to cite
+
+The thesis builds on four papers. If any of them is useful to your work, please cite the paper rather than the thesis.
+
+**TranSeis** (Chapter 3) — published
+Zhou, Y., Zhang, H., Chen, S., Yuan, Z., Tan, C., Huang, F., Guo, Y., & Shi, Y. (2025). TranSeis: A high precision multitask seismic waveform detector. *Computers & Geosciences*, 196, 105867.
+[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.cageo.2025.105867-orange?style=flat-square)](https://doi.org/10.1016/j.cageo.2025.105867)
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@article{zhou2025transeis,
+  author  = {Zhou, Yuxin and Zhang, Huai and Chen, Shi and Yuan, Zheng and Tan, Chuanqi and Huang, Fei and Guo, Yicun and Shi, Yaolin},
+  title   = {{TranSeis}: A high precision multitask seismic waveform detector},
+  journal = {Computers \& Geosciences},
+  volume  = {196},
+  pages   = {105867},
+  year    = {2025},
+  doi     = {10.1016/j.cageo.2025.105867}
+}
+```
+</details>
+
+**Seismic-gap catalog and hazard** (Chapters 4 and 6) — preprint, revised manuscript in review
+Zhou, Y., Zhang, H., Mousavi, S. M., Yin, G., He, P., Guo, Y., Yi, S., & Shi, Y. (2026). Juxtaposition of shallow reservoir-triggered seismicity and deep tectonic locking in the Qiaojia–Dongchuan seismic gap. *arXiv*, 2607.19606.
+[![arXiv](https://img.shields.io/badge/arXiv-2607.19606-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.19606)
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@article{zhou2026gap,
+  author        = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa and Yin, Guangyao and He, Pei and Guo, Yicun and Yi, Shuang and Shi, Yaolin},
+  title         = {Juxtaposition of shallow reservoir-triggered seismicity and deep tectonic locking in the {Qiaojia}--{Dongchuan} seismic gap},
+  journal       = {arXiv preprint arXiv:2607.19606},
+  year          = {2026},
+  doi           = {10.48550/arXiv.2607.19606}
+}
+```
+</details>
+
+**b-value across mainland China** (Chapter 5) — preprint, in revision at *JGR: Solid Earth*
+Zhou, Y., Zhang, H., & Mousavi, S. M. (2026). Spatiotemporal analysis for frequency–magnitude distribution of earthquakes across mainland China: Comparing classical and b-positive b-values across tectonic regimes. *arXiv*, 2609.20239.
+[![arXiv](https://img.shields.io/badge/arXiv-2609.20239-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.20239)
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@article{zhou2026bvalue,
+  author  = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa},
+  title   = {Spatiotemporal analysis for frequency--magnitude distribution of earthquakes across mainland {China}: Comparing classical and b-positive b-values across tectonic regimes},
+  journal = {arXiv preprint arXiv:2609.20239},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2609.20239}
+}
+```
+</details>
+
+**GraphRAG for earthquake catalogs** (Chapter 7) — published
+Zhou, Y., Zhang, H., & Mousavi, S. M. (2026). Automatic knowledge graph construction and query for earthquake catalogs. *IEEE Access*.
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FACCESS.2026.3743834-orange?style=flat-square)](https://doi.org/10.1109/ACCESS.2026.3743834)
+[![arXiv](https://img.shields.io/badge/arXiv-2607.24984-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.24984)
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@article{zhou2026graphrag,
+  author  = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa},
+  title   = {Automatic knowledge graph construction and query for earthquake catalogs},
+  journal = {IEEE Access},
+  year    = {2026},
+  doi     = {10.1109/ACCESS.2026.3743834}
+}
+```
+</details>
+
+---
+
 ## Abstract
 
 This thesis builds a complete chain from raw seismic waveforms to strong-earthquake hazard assessment, with the **Qiaojia–Dongchuan seismic gap** (巧家–东川地震空区) on the Xiaojiang fault system as its focus.
@@ -78,9 +155,9 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 | 1 | 绪论 — Introduction | [`Tex/Chap_Intro.tex`](Tex/Chap_Intro.tex) | Background, state of the art, five scientific questions |
 | 2 | 基础理论与方法 — Theory and methods | [`Tex/Chap_Background.tex`](Tex/Chap_Background.tex) | Phases, deep learning, CFS, rate-and-state, b-value estimators, KG / RAG |
 | 3 | TranSeis：多任务地震波形预训练模型 | [`Tex/Chap_TranSeis.tex`](Tex/Chap_TranSeis.tex) | Published in *Computers & Geosciences* (2025) |
-| 4 | 巧家–东川地震空区高精度地震目录构建 | [`Tex/Chap_Catalog.tex`](Tex/Chap_Catalog.tex) | 5218 events vs. 532 (CENC); b = 0.86 ± 0.01 |
-| 5 | 中国大陆 b 值时空演化与 b-positive 估计器评估 | [`Tex/Chap_Bvalue.tex`](Tex/Chap_Bvalue.tex) | In revision at *JGR: Solid Earth* |
-| 6 | 巧家–东川地震空区强震危险性分析 | [`Tex/Chap_Hazard.tex`](Tex/Chap_Hazard.tex) | CFS 7–10 kPa/yr; triggering probability 0.51 |
+| 4 | 巧家–东川地震空区高精度地震目录构建 | [`Tex/Chap_Catalog.tex`](Tex/Chap_Catalog.tex) | 5218 events vs. 532 (CENC); preprint [arXiv:2607.19606](https://arxiv.org/abs/2607.19606) |
+| 5 | 中国大陆 b 值时空演化与 b-positive 估计器评估 | [`Tex/Chap_Bvalue.tex`](Tex/Chap_Bvalue.tex) | In revision at *JGR: Solid Earth*; preprint [arXiv:2609.20239](https://arxiv.org/abs/2609.20239) |
+| 6 | 巧家–东川地震空区强震危险性分析 | [`Tex/Chap_Hazard.tex`](Tex/Chap_Hazard.tex) | CFS 7–10 kPa/yr; triggering probability 0.51; preprint [arXiv:2607.19606](https://arxiv.org/abs/2607.19606) |
 | 7 | 面向地震目录的知识图谱自动构建与自然语言查询 | [`Tex/Chap_GraphRAG.tex`](Tex/Chap_GraphRAG.tex) | Published in *IEEE Access* (2026) |
 | 8 | 总结与展望 — Conclusions and outlook | [`Tex/Chap_Conclusion.tex`](Tex/Chap_Conclusion.tex) | Contributions, innovations, outlook |
 
@@ -90,23 +167,6 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 - **B** Qiaojia–Dongchuan catalog processing: 3-D velocity model, HypoDD, magnitude formula, b-value parameters
 - **C** Supplementary b-value figures and sensitivity tables
 - **D** GraphRAG configuration and seismology-oriented prompt modifications
-
-## Related publications
-
-**Published**
-
-- **Zhou, Y.**, Zhang, H., Chen, S., Yuan, Z., Tan, C., Huang, F., Guo, Y., Shi, Y. (2025). TranSeis: A high precision multitask seismic waveform detector. *Computers & Geosciences*, 196, 105867. [doi:10.1016/j.cageo.2025.105867](https://doi.org/10.1016/j.cageo.2025.105867)
-- **Zhou, Y.**, Zhang, H., Mousavi, S. M. (2026). Automatic Knowledge Graph Construction and Query for Earthquake Catalogs. *IEEE Access*. [doi:10.1109/ACCESS.2026.3743834](https://doi.org/10.1109/ACCESS.2026.3743834)
-- Zhang, Y., Chu, B., Huang, T., Qi, S., Manga, M., Zhang, H., Zheng, B., **Zhou, Y.** (2024). Using the tidal response of groundwater to assess and monitor caprock confinement in CO$_2$ geological sequestration. *Water*, 16, 868. [doi:10.3390/w16060868](https://doi.org/10.3390/w16060868)
-
-**Under review**
-
-- **Zhou, Y.**, Zhang, H., Mousavi, S. M., Yin, G., He, P., Guo, Y., Yi, S., Shi, Y. Shallow Reservoir-Triggered Seismicity Masks Deep Tectonic Locking in a Mature Seismic Gap. *(revised manuscript in review)*
-- **Zhou, Y.**, Zhang, H., Mousavi, S. M. Spatiotemporal Analysis for Frequency–Magnitude Distribution of Earthquakes Across Mainland China: Comparing Classical b-value and b-positive Across Tectonic Regimes. *Journal of Geophysical Research: Solid Earth* *(in revision)*
-
-**Patent application**
-
-- Zhang, H., **Zhou, Y.**, Chen, S., Guo, Y., Yin, G. 一种基于深度学习的微弱震相识别方法 (A deep-learning method for weak seismic-phase recognition). Chinese invention patent, filed 10 July 2026.
 
 ## Repository layout
 
