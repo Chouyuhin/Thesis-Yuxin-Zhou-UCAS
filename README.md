@@ -143,7 +143,7 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 
 ## Acknowledgement
 
-This thesis owes most to my supervisor, Prof. ZHANG Huai, who shaped its direction and, early on, rewrote my first paper almost line by line to show me what finished work looks like. Prof. SHI Yaolin kept offering advice and references long after our first conversation. The catalog at the heart of this work exists because of the colleagues who deployed and maintained the temporary array in the field, and the years in Room 101 were made lighter by the lab mates who shared them. To my friends and my family, thank you for the patience and the laughter. The full 致谢 is in [`Tex/Backmatter.tex`](Tex/Backmatter.tex).
+To those who walked before me and lit the way, and to the kind souls whose guidance and inspiration have been a gift along my journey. To my friends and my family, thank you for the patience and the laughter. To the best Yubei and the best me.
 
 ## License
 
