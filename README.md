@@ -45,7 +45,7 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 | 4 | 巧家–东川地震空区高精度地震目录构建 | [`Tex/Chap_Catalog.tex`](Tex/Chap_Catalog.tex) | 5218 events vs. 532 (CENC); b = 0.86 ± 0.01 |
 | 5 | 中国大陆 b 值时空演化与 b-positive 估计器评估 | [`Tex/Chap_Bvalue.tex`](Tex/Chap_Bvalue.tex) | In revision at *JGR: Solid Earth* |
 | 6 | 巧家–东川地震空区强震危险性分析 | [`Tex/Chap_Hazard.tex`](Tex/Chap_Hazard.tex) | CFS 7–10 kPa/yr; triggering probability 0.51 |
-| 7 | 面向地震目录的知识图谱自动构建与自然语言查询 | [`Tex/Chap_GraphRAG.tex`](Tex/Chap_GraphRAG.tex) | In review at *IEEE Access* |
+| 7 | 面向地震目录的知识图谱自动构建与自然语言查询 | [`Tex/Chap_GraphRAG.tex`](Tex/Chap_GraphRAG.tex) | Published in *IEEE Access* (2026) |
 | 8 | 总结与展望 — Conclusions and outlook | [`Tex/Chap_Conclusion.tex`](Tex/Chap_Conclusion.tex) | Contributions, innovations, outlook |
 
 **Appendices** ([`Tex/Appendix.tex`](Tex/Appendix.tex))
@@ -60,12 +60,12 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 **Published**
 
 - **Zhou, Y.**, Zhang, H., Chen, S., Yuan, Z., Tan, C., Huang, F., Guo, Y., Shi, Y. (2025). TranSeis: A high precision multitask seismic waveform detector. *Computers & Geosciences*, 196, 105867. [doi:10.1016/j.cageo.2025.105867](https://doi.org/10.1016/j.cageo.2025.105867)
+- **Zhou, Y.**, Zhang, H., Mousavi, S. M. (2026). Automatic Knowledge Graph Construction and Query for Earthquake Catalogs. *IEEE Access*. [doi:10.1109/ACCESS.2026.3743834](https://doi.org/10.1109/ACCESS.2026.3743834)
 
 **Under review**
 
 - **Zhou, Y.**, Zhang, H., Mousavi, S. M., Yin, G., He, P., Guo, Y., Yi, S., Shi, Y. Shallow Reservoir-Triggered Seismicity Masks Deep Tectonic Locking in a Mature Seismic Gap. *(revised manuscript in review)*
 - **Zhou, Y.**, Zhang, H., Mousavi, S. M. Spatiotemporal Analysis for Frequency–Magnitude Distribution of Earthquakes Across Mainland China: Comparing Classical b-value and b-positive Across Tectonic Regimes. *Journal of Geophysical Research: Solid Earth* *(in revision)*
-- **Zhou, Y.**, Zhang, H., Mousavi, S. M. Automatic Knowledge Graph Construction and Query for Earthquake Catalogs. *IEEE Access* *(revised manuscript in review)*
 
 **Patent application**
 
