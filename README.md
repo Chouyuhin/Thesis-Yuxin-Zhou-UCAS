@@ -25,12 +25,6 @@ Doctor of Natural Science (Geodynamics) &nbsp;·&nbsp; January 2027
 
 <br>
 
-<p align="center">
-  <img src="Img/gap_fig1.jpg" width="88%" alt="Tectonic setting of the Qiaojia–Dongchuan seismic gap">
-</p>
-<p align="center"><sub>
-Seismic gaps along the Xianshuihe–Xiaojiang fault system (a), the temporary and broadband network deployed around the Qiaojia–Dongchuan gap over the GNSS dilation-rate field (b), and the latitude–depth distribution of seismicity (c).
-</sub></p>
 
 ---
 
@@ -105,6 +99,7 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 
 - **Zhou, Y.**, Zhang, H., Chen, S., Yuan, Z., Tan, C., Huang, F., Guo, Y., Shi, Y. (2025). TranSeis: A high precision multitask seismic waveform detector. *Computers & Geosciences*, 196, 105867. [doi:10.1016/j.cageo.2025.105867](https://doi.org/10.1016/j.cageo.2025.105867)
 - **Zhou, Y.**, Zhang, H., Mousavi, S. M. (2026). Automatic Knowledge Graph Construction and Query for Earthquake Catalogs. *IEEE Access*. [doi:10.1109/ACCESS.2026.3743834](https://doi.org/10.1109/ACCESS.2026.3743834)
+- Zhang, Y., Chu, B., Huang, T., Qi, S., Manga, M., Zhang, H., Zheng, B., **Zhou, Y.** (2024). Using the tidal response of groundwater to assess and monitor caprock confinement in CO$_2$ geological sequestration. *Water*, 16, 868. [doi:10.3390/w16060868](https://doi.org/10.3390/w16060868)
 
 **Under review**
 
@@ -138,33 +133,20 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
 └── Thesis-Yuxin Zhou.pdf   # latest compiled snapshot
 ```
 
-## Building
-
-The canonical build runs on **Overleaf** with XeLaTeX + bibtex and the Fandol CJK fonts. This repository is the Overleaf project itself, so every push to `master` is picked up there directly.
-
-A local build uses the upstream script shipped with the template:
-
-```sh
-./artratex.sh xa Thesis
-```
-
-Local TeX installations typically fall back to the system Chinese fonts (for example Songti on macOS), which changes line breaking and pagination. Page numbers quoted from the Overleaf build will therefore not match a local build unless the Fandol fonts are installed.
 
 ## Editing conventions
 
 - **Content lives in** `Tex/`, `Img/` and `Biblio/ref.bib`. Everything under `Style/`, the GB/T 7714 style files in `Biblio/` and `Img/ucas_logo.pdf` are template territory and stay exactly as upstream ships them.
 - The manuscript is written in **简体中文**. English appears only for technical terms and proper nouns such as TranSeis, DiTing and HypoDD.
 - Every figure and table carries a bilingual `\bicaption{中文}{English}`. Multi-panel figures use `subfigure`, tables follow the three-line rule, and cross-references use `~\ref{}` / `~\eqref{}`.
-- Figures are added as PDF for vector plots and JPG at about 300 dpi for maps and rasters, with lowercase ASCII file names prefixed by their source paper.
-- Overleaf and local git share one `master` branch. Pull with `git pull --rebase origin master` before editing locally so Overleaf-side changes are never overwritten.
 
-## Credits
 
-- Thesis template: [ucasthesis](https://github.com/mohuangrui/ucasthesis) by Huangrui Mo, released under the GNU GPL v3.
-- This work was supported by the National Key R&D Program of China (2023YFC3007303), the NSFC Joint Fund (U2039207) and the NSFC Young Scientists Fund (42104054).
+## Acknowledgement
+
+
 
 ## License
 
 The manuscript, figures and data tables are © ZHOU Yuxin, all rights reserved. Template files under `Style/` and `Biblio/` keep their original GPL v3 licence.
 
-*Manuscript in preparation for the January 2027 defense.*
+*Manuscript in preparation for the November 2026 defense.*
