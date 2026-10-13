@@ -34,72 +34,19 @@ The thesis builds on four papers. If any of them is useful to your work, please 
 Zhou, Y., Zhang, H., Chen, S., Yuan, Z., Tan, C., Huang, F., Guo, Y., & Shi, Y. (2025). TranSeis: A high precision multitask seismic waveform detector. *Computers & Geosciences*, 196, 105867.
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.cageo.2025.105867-orange?style=flat-square)](https://doi.org/10.1016/j.cageo.2025.105867)
 
-<details><summary>BibTeX</summary>
-
-```bibtex
-@article{zhou2025transeis,
-  author  = {Zhou, Yuxin and Zhang, Huai and Chen, Shi and Yuan, Zheng and Tan, Chuanqi and Huang, Fei and Guo, Yicun and Shi, Yaolin},
-  title   = {{TranSeis}: A high precision multitask seismic waveform detector},
-  journal = {Computers \& Geosciences},
-  volume  = {196},
-  pages   = {105867},
-  year    = {2025},
-  doi     = {10.1016/j.cageo.2025.105867}
-}
-```
-</details>
-
 **Seismic-gap catalog and hazard** (Chapters 4 and 6) — preprint, revised manuscript in review
 Zhou, Y., Zhang, H., Mousavi, S. M., Yin, G., He, P., Guo, Y., Yi, S., & Shi, Y. (2026). Juxtaposition of shallow reservoir-triggered seismicity and deep tectonic locking in the Qiaojia–Dongchuan seismic gap. *arXiv*, 2607.19606.
 [![arXiv](https://img.shields.io/badge/arXiv-2607.19606-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.19606)
 
-<details><summary>BibTeX</summary>
-
-```bibtex
-@article{zhou2026gap,
-  author        = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa and Yin, Guangyao and He, Pei and Guo, Yicun and Yi, Shuang and Shi, Yaolin},
-  title         = {Juxtaposition of shallow reservoir-triggered seismicity and deep tectonic locking in the {Qiaojia}--{Dongchuan} seismic gap},
-  journal       = {arXiv preprint arXiv:2607.19606},
-  year          = {2026},
-  doi           = {10.48550/arXiv.2607.19606}
-}
-```
-</details>
-
 **b-value across mainland China** (Chapter 5) — preprint, in revision at *JGR: Solid Earth*
 Zhou, Y., Zhang, H., & Mousavi, S. M. (2026). Spatiotemporal analysis for frequency–magnitude distribution of earthquakes across mainland China: Comparing classical and b-positive b-values across tectonic regimes. *arXiv*, 2609.20239.
 [![arXiv](https://img.shields.io/badge/arXiv-2609.20239-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.20239)
-
-<details><summary>BibTeX</summary>
-
-```bibtex
-@article{zhou2026bvalue,
-  author  = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa},
-  title   = {Spatiotemporal analysis for frequency--magnitude distribution of earthquakes across mainland {China}: Comparing classical and b-positive b-values across tectonic regimes},
-  journal = {arXiv preprint arXiv:2609.20239},
-  year    = {2026},
-  doi     = {10.48550/arXiv.2609.20239}
-}
-```
-</details>
 
 **GraphRAG for earthquake catalogs** (Chapter 7) — published
 Zhou, Y., Zhang, H., & Mousavi, S. M. (2026). Automatic knowledge graph construction and query for earthquake catalogs. *IEEE Access*.
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FACCESS.2026.3743834-orange?style=flat-square)](https://doi.org/10.1109/ACCESS.2026.3743834)
 [![arXiv](https://img.shields.io/badge/arXiv-2607.24984-b31b1b?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2607.24984)
 
-<details><summary>BibTeX</summary>
-
-```bibtex
-@article{zhou2026graphrag,
-  author  = {Zhou, Yuxin and Zhang, Huai and Mousavi, S. Mostafa},
-  title   = {Automatic knowledge graph construction and query for earthquake catalogs},
-  journal = {IEEE Access},
-  year    = {2026},
-  doi     = {10.1109/ACCESS.2026.3743834}
-}
-```
-</details>
 
 ---
 
