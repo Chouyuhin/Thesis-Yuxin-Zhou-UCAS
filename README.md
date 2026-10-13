@@ -13,8 +13,6 @@ Doctor of Natural Science (Geodynamics) &nbsp;·&nbsp; January 2027
 
 [![LaTeX](https://img.shields.io/badge/LaTeX-XeLaTeX-008080?style=flat-square&logo=latex&logoColor=white)](Thesis.tex)
 [![Template](https://img.shields.io/badge/Template-ucasthesis-blue?style=flat-square)](https://github.com/mohuangrui/ucasthesis)
-[![Bibliography](https://img.shields.io/badge/Bibliography-GB%2FT%207714--2015-6a5acd?style=flat-square)](Biblio/ref.bib)
-[![Built on](https://img.shields.io/badge/Built%20on-Overleaf-47A141?style=flat-square&logo=overleaf&logoColor=white)](#building)
 [![Language](https://img.shields.io/badge/Language-简体中文-c0392b?style=flat-square)](#thesis-structure)
 
 <br>
