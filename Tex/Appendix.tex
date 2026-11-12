@@ -27,8 +27,8 @@
 
 \begin{itemize}[leftmargin=2em,nosep]
     \item 优化器：Adam~\citep{kingma2014adam}，初始学习率 $1\times 10^{-3}$；
-    \item Batch size：$60\,000$ 条 (来自 28 份分片的均匀采样)；
-    \item 训练 epoch 数：9；
+    \item 批大小：$60\,000$ 条 (从 28 份分片中均匀采样)；
+    \item 训练轮次：9；
     \item Dropout 概率：0.2；
     \item 损失函数：检测、P 拾取、S 拾取的二元交叉熵之加权和。
 \end{itemize}
@@ -42,7 +42,7 @@
 
 \section{HypoDD 双差重定位}\label{sec:app-hypodd}
 
-事件配对最大距离 5\,km；最小公共台站数 6；震相到时差权重与互相关到时差权重比 1:2；最大重定位迭代次数 10。
+事件配对最大距离 5\,km；最小公共台站数 6；震相到时差与互相关到时差的权重比为 1:2；最大重定位迭代次数 10。
 
 \section{震级估算公式}\label{sec:app-magnitude}
 
@@ -53,16 +53,16 @@
 第~\ref{sec:bg-b-classical} 节与第~\ref{chap:catalog} 章对巧家--东川目录的完备震级与 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，参数设定如下：
 \begin{itemize}[leftmargin=2em,nosep]
     \item 完备震级 $M_c$：最大曲率法 (MAXC)，取非累计频度--震级分布中频度最高的震级；
-    \item 滑动窗口：固定样本量 500 事件，相邻窗口重叠 4\%；
+    \item 滑动窗口：固定样本量 500 个事件，相邻窗口重叠 4\%；
     \item 震级分箱宽度：0.1；
     \item $M_c$ 与 $b$ 值不确定度：自助重采样 100 次，取标准差；
     \item $b$ 值估计：$M \ge M_c$ 事件的最大似然估计 (b-classical)；时间序列同时给出 b-positive (差分阈值 $M_c^{+} = 0.1$)；
-    \item 深度分辨的 $b$ 值 (第~\ref{sec:cat-depth-bvalue} 节)：按深度排序、每窗 500 事件，在每个窗口内重新估算 $M_c$ 并加 0.2 修正，再做最大似然拟合。
+    \item 深度分辨的 $b$ 值 (第~\ref{sec:cat-depth-bvalue} 节)：按深度排序，每个窗口 500 个事件；在每个窗口内重新估算 $M_c$ 并加 0.2 修正，再进行最大似然拟合。
 \end{itemize}
 
 \chapter{$b$ 值分析补充图}\label{chap:app-bvalue}
 
-本附录列出第~\ref{chap:bvalue} 章中国大陆 $b$ 值时空演化分析所对应论文的补充图 (Supporting Figures S1--S16)，覆盖六个子区域的长时间窗 (1970--2023) $b$ 值演化、震源区基础地图，以及龙门山 2006--2010 时间窗作为基准案例的多参数敏感性测试结果。补充图与正文图采用相同的子图布局：(a) 频度--震级分布 (FMD)；(b) 震级--时间分布；(c) $b$ 值随 $M_c$ 的变化；(d) $b$ 值时间序列；(e) $b$-classical 二维空间分布；(f) 二维 $b$ 值分布的标准差。
+本附录列出第~\ref{chap:bvalue} 章中国大陆 $b$ 值时空演化分析所对应论文的补充图 (Supporting Figures S1--S16)，覆盖六个子区域的长时间窗 (1970--2023) $b$ 值演化、震源区基础地图，以及以龙门山 2006--2010 时间窗为基准案例的多参数敏感性测试结果。补充图与正文图采用相同的子图布局：(a) 频度--震级分布 (FMD)；(b) 震级--时间分布；(c) $b$ 值随 $M_c$ 的变化；(d) $b$ 值时间序列；(e) $b$-classical 二维空间分布；(f) 二维 $b$ 值分布的标准差。
 
 \section{龙门山区补充图}\label{sec:app-bv-lms}
 
@@ -76,7 +76,7 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{Img/bv_figS2.jpg}
-    \bicaption{\enspace 龙门山区 2016--2023 年 $b$ 值时空演化，覆盖九寨沟地震}{\enspace Spatio-temporal evolution of $b$-values in the Longmenshan region, 2016--2023}
+    \bicaption{\enspace 龙门山区 2016--2023 年 $b$ 值时空演化，时间窗涵盖九寨沟地震}{\enspace Spatio-temporal evolution of $b$-values in the Longmenshan region, 2016--2023}
     \label{fig:app-bvS2}
 \end{figure}
 
@@ -134,10 +134,10 @@
 
 \section{多参数敏感性测试 (龙门山 2006--2010 基准案例)}\label{sec:app-bv-sens}
 
-为证明正文报告的 $b$ 值模式不依赖于任何单一参数取值，以龙门山 2006--2010 时间窗为基准案例，分别针对时间序列 (滑动窗口 $N$ 与 $M_c$) 与二维空间分布 (网格间距、搜索半径、节点最小事件数、$M_c$) 进行了多组合扫描。参数组合及统计检验结果列于表~\ref{tab:app-bv-sens-temporal} 与表~\ref{tab:app-bv-sens-spatial}，对应的诊断图在图~\ref{fig:app-bvS15}--\ref{fig:app-bvS16} 中给出。图~\ref{fig:app-bvS15} 的四个变体分别为：(a) $N = 1000$；(b) $N = 300$；(c) $M_c = 1.7$；(d) $M_c = 2.1$，所有变体下均保留了震前 b-positive 的下降。图~\ref{fig:app-bvS16} 的每对面板包含 $b$ 值图 (左) 与逐网格自助标准差 (右)，六个变体分别为：(a) 0.005° 细网格；(b) 0.7° 大搜索半径；(c) $N = 300$ 严格阈值；(d) $M_c = 2.0$；(e) $M_c = 1.8$；(f) $N = 100$ 宽松阈值。在所有参数组合下，汶川震前 b-positive 下降与汶川破裂区的低 $b$ 值斑块均稳定再现。
+为证明正文报告的 $b$ 值模式不依赖于任何单一参数取值，以龙门山 2006--2010 时间窗为基准案例，分别针对时间序列 (滑动窗口 $N$ 与 $M_c$) 与二维空间分布 (网格间距、搜索半径、节点最小事件数、$M_c$) 进行了多参数组合扫描。参数组合及统计检验结果列于表~\ref{tab:app-bv-sens-temporal} 与表~\ref{tab:app-bv-sens-spatial}，对应的诊断图在图~\ref{fig:app-bvS15}--\ref{fig:app-bvS16} 中给出。图~\ref{fig:app-bvS15} 的四个变体分别为：(a) $N = 1000$；(b) $N = 300$；(c) $M_c = 1.7$；(d) $M_c = 2.1$。在所有变体中，震前 b-positive 的下降均得以保留。图~\ref{fig:app-bvS16} 的每对面板包含 $b$ 值图 (左) 与逐网格自助标准差 (右)，六个变体分别为：(a) 0.005° 细网格；(b) 0.7° 大搜索半径；(c) $N = 300$ 严格阈值；(d) $M_c = 2.0$；(e) $M_c = 1.8$；(f) $N = 100$ 宽松阈值。在所有参数组合下，汶川震前 b-positive 下降与汶川破裂区的低 $b$ 值斑块均稳定再现。
 
 \begin{table}[!htbp]
-    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试。$M_c$ 为局部完备震级，$N$ 为滑动窗口事件数；$p$ 值来自 b-significant 自相关检验 (原假设为常 $b$ 值)，$p < 0.05$ 表示时间变化不能归因于常 $b$ 值的采样噪声；“面板”列对应图~\ref{fig:app-bvS15} 中的子图}{\enspace Sensitivity test of the temporal $b$-value series for the Longmenshan region, 2006--2010 window}
+    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试。$M_c$ 为局部完备震级，$N$ 为滑动窗口事件数；$p$ 值来自 b-significant 自相关检验 (原假设为 $b$ 值恒定)，$p < 0.05$ 表示 $b$ 值的时间变化不能归因于恒定 $b$ 值下的采样噪声；“面板”列对应图~\ref{fig:app-bvS15} 中的子图}{\enspace Sensitivity test of the temporal $b$-value series for the Longmenshan region, 2006--2010 window}
     \footnotesize
     \setlength{\tabcolsep}{10pt}
     \renewcommand{\arraystretch}{1.3}
@@ -157,7 +157,7 @@
 \end{table}
 
 \begin{table}[!htbp]
-    \bicaption[\enspace 龙门山 2006--2010 时间窗二维 $b$ 值分布的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗二维 $b$ 值分布的参数敏感性测试。网格间距与搜索半径单位为度，“节点最小事件数”为网格节点给出有效 $b$ 值所需的最少事件数，“使用事件数”为 $M \ge M_c$ 的参与事件总数；“面板”列对应图~\ref{fig:app-bvS16} 中的子图}{\enspace Sensitivity test of the 2D $b$-value map for the Longmenshan region, 2006--2010 window}
+    \bicaption[\enspace 龙门山 2006--2010 时间窗二维 $b$ 值分布的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗二维 $b$ 值分布的参数敏感性测试。网格间距与搜索半径的单位为度，“节点最小事件数”为网格节点给出有效 $b$ 值所需的最少事件数，“使用事件数”为 $M \ge M_c$ 的参与事件总数；“面板”列对应图~\ref{fig:app-bvS16} 中的子图}{\enspace Sensitivity test of the 2D $b$-value map for the Longmenshan region, 2006--2010 window}
     \footnotesize
     \setlength{\tabcolsep}{8pt}
     \renewcommand{\arraystretch}{1.3}
@@ -192,13 +192,13 @@
     \label{fig:app-bvS16}
 \end{figure}
 
-\chapter{GraphRAG 配置与面向地震学的提示修改}\label{chap:app-graphrag}
+\chapter{GraphRAG 配置与面向地震学的提示词修改}\label{chap:app-graphrag}
 
-本附录给出第~\ref{chap:graphrag} 章 GraphRAG 流程的运行配置，以及第~\ref{sec:kg-prompt} 节四项针对性修正所对应的具体提示修改。所有提示修改均以英文写入 GraphRAG 的提示模板文件，此处按原文摘录关键段落。
+本附录给出第~\ref{chap:graphrag} 章 GraphRAG 流程的运行配置，以及第~\ref{sec:kg-prompt} 节四项针对性修正所对应的具体提示词修改。所有提示词修改均以英文写入 GraphRAG 的提示词模板文件，此处按原文摘录关键段落。
 
 \section{运行配置}\label{sec:app-kg-config}
 
-两组运行 (默认提示与面向地震学提示) 使用相同的软件版本、模型与切分参数，差异仅在提示文件与表~\ref{tab:app-kg-config} 中标注的两项设置；各目录的配置副本仅在输入/输出目录路径上不同，未列出的设置均为 GraphRAG 默认值。
+两组运行 (默认提示词与面向地震学提示词) 使用相同的软件版本、模型与切分参数，差异仅在于提示词文件与表~\ref{tab:app-kg-config} 中标注的两项设置；各地震目录的配置副本仅在输入与输出路径上有所不同，未列出的设置均为 GraphRAG 默认值。
 
 \begin{table}[!htbp]
     \bicaption{\enspace GraphRAG 运行配置 (\texttt{settings.yaml} 关键项)}{\enspace GraphRAG configuration used for the default-prompt and seismology-prompt runs}
@@ -208,12 +208,12 @@
     \centering
     \begin{tabular}{p{0.47\textwidth}p{0.2\textwidth}p{0.24\textwidth}}
         \hline
-        设置项 & 默认提示运行 & 面向地震学提示运行 \\
+        设置项 & 默认提示词运行 & 面向地震学提示词运行 \\
         \hline
         GraphRAG 版本 & 2.7.0 & 同左 \\
         对话模型 (\texttt{default\_chat\_model.model}) & \texttt{gpt-4o-mini} & 同左 \\
         嵌入模型 (\texttt{default\_embedding\_model.model}) & \texttt{text-embedding-3-small} & 同左 \\
-        文本块长度 / 重叠 (\texttt{chunks.size} / \texttt{overlap}) & 1200 / 100 token & 同左 \\
+        文本块长度 / 重叠 (\texttt{chunks.size} / \texttt{overlap}) & 1200 / 100 词元 (token) & 同左 \\
         抽取补充轮数 (\texttt{extract\_graph.max\_gleanings}) & 1 & 同左 \\
         声明抽取 (\texttt{extract\_claims.enabled}) & 关闭 & 同左 \\
         社区最大规模 (\texttt{cluster\_graph.max\_cluster\_size}) & 10 & 同左 \\
@@ -221,15 +221,15 @@
         实体类型 (\texttt{extract\_graph.entity\_types}) & organization, person, geo, event & geo, event, historical\_event, cluster, sequence, fault, facility \\
         社区报告长度上限 (\texttt{community\_reports.max\_length}) & 2000 & 同左 \\
         向量库 (\texttt{vector\_store.type}) & lancedb & 同左 \\
-        对话模型并发数 / 最大重试 & 5 / 10 & 同左 \\
-        嵌入模型并发数 / 最大重试 & 25 / 10 & 同左 \\
-        Local Search 检索文本块数 (vector-RAG 基线同) & 前 10 个 & 同左 \\
+        对话模型并发数 / 最大重试次数 & 5 / 10 & 同左 \\
+        嵌入模型并发数 / 最大重试次数 & 25 / 10 & 同左 \\
+        局部搜索 (Local Search) 的检索文本块数 (向量 RAG 基线亦同) & 前 10 个 & 同左 \\
         \hline
     \end{tabular}
     \label{tab:app-kg-config}
 \end{table}
 
-\section{实体与关系抽取提示的修改}\label{sec:app-kg-extract}
+\section{实体与关系抽取提示词的修改}\label{sec:app-kg-extract}
 
 针对失效模式 (1) 字段混淆导致的震级伪造，在 \texttt{extract\_graph.txt} 的 Goal 段之后插入了一段面向表格型数值记录的指令，并新增一个由两条真实目录记录及其正确输出组成的示例。插入指令的核心内容为：
 
@@ -237,13 +237,13 @@
 Treat each individual record (e.g., each earthquake) as one EVENT entity. Its entity\_description must state its date/time, latitude, longitude, depth, and magnitude exactly as given, each correctly attributed to the right field --- never substitute one numeric field for another (e.g., never report a latitude or longitude value as if it were a magnitude, or vice versa). Relationships between EVENT entities should be based only on genuine proximity in time and/or space that is explicit or directly computable from the data.
 \end{quote}
 
-审核发现模型仍会把记录中的“秒”字段 (如 17:43:06.000 中的 6.000) 读作震级，于是把上述规则推广为与目录格式无关的“按列位置/列名对齐”规则：
+审核发现，模型仍会把记录中的“秒”字段 (如 17:43:06.000 中的 6.000) 读作震级，因此本研究将上述规则推广为与目录格式无关的“按列位置或列名对齐”规则：
 
 \begin{quote}\small
 If the input record has explicit column headers, you MUST align every number in a data row to its column strictly by POSITION/HEADER NAME, not by which number ``looks like'' a plausible value for a given field. Several unrelated fields in this data can be small decimal numbers of similar magnitude (for example, the ``second'' field can look deceptively similar to a magnitude value). Never substitute one column's value for another just because they happen to look similar.
 \end{quote}
 
-并追加了一个“秒 = 7.960、震级 = 1.6”的易混淆示例。重新索引后，此前被伪造为 $M$\,5.6 与 $M$\,7.96 的两条记录分别被修正为 $M$\,1.3 与约 $M$\,1.56 (真值 1.6)。
+此外，还追加了一个“秒 = 7.960、震级 = 1.6”的易混淆示例。重新索引后，此前被伪造为 $M$\,5.6 与 $M$\,7.96 的两条记录分别被修正为 $M$\,1.3 与约 $M$\,1.56 (真值 1.6)。
 
 \section{HISTORICAL\_EVENT 实体类型}\label{sec:app-kg-historical}
 
@@ -253,11 +253,11 @@ If the input record has explicit column headers, you MUST align every number in 
 Only create an EVENT entity for a record that comes from the actual numeric data table (i.e., a genuine earthquake catalog row). If the input text elsewhere merely MENTIONS a historical or otherwise external earthquake for context, you MUST create it as a HISTORICAL\_EVENT entity instead, never as EVENT.
 \end{quote}
 
-同时把每套目录 \texttt{settings.yaml} 中的实体类型列表更新为表~\ref{tab:app-kg-config} 所示，并在社区报告提示、两条 Global Search 提示与 Local Search 提示中加入对应的排除规则：回答“本目录中最大/最早/最近事件”“前 $N$ 大事件”等关于数据集本身的问题时，不得把 HISTORICAL\_EVENT 实体计入。该机制消除了巧家目录中 1733 年与 1789 年历史强震与 2022--2023 年记录的混淆，但如第~\ref{sec:kg-errors} 节所述，不能抑制“属于序列本身、但不在目录内的知名主震”这一结构上不同的问题。
+同时，将每套目录 \texttt{settings.yaml} 中的实体类型列表更新为表~\ref{tab:app-kg-config} 所示的内容，并在社区报告提示词、两条全局搜索 (Global Search) 提示词与局部搜索提示词中加入对应的排除规则：回答“本目录中的最大、最早或最近事件”“前 $N$ 大事件”等关于数据集本身的问题时，不得把 HISTORICAL\_EVENT 实体计入。该机制消除了巧家目录中 2022--2023 年记录与 1733 年、1789 年历史强震之间的混淆，但如第~\ref{sec:kg-errors} 节所述，不能抑制“属于序列本身、但不在目录内的知名主震”这一结构上不同的问题。
 
-\section{社区报告提示的修改}\label{sec:app-kg-community}
+\section{社区报告提示词的修改}\label{sec:app-kg-community}
 
-针对聚合偏差 (Global Search 摘要遗漏极值事件)，在 \texttt{community\_report\_graph.txt} 与 \texttt{community\_report\_text.txt} 的 SUMMARY 字段说明后各追加一句：
+针对聚合偏差 (全局搜索摘要遗漏极值事件)，在 \texttt{community\_report\_graph.txt} 与 \texttt{community\_report\_text.txt} 的 SUMMARY 字段说明后各追加一句：
 
 \begin{quote}\small
 If the community's entities include EVENT entities with a numeric magnitude attribute, the summary must explicitly state the single largest-magnitude event in this community (its value, date, and location) and the single smallest-magnitude event, even if briefly --- do not omit this even when many events are similar.
@@ -269,10 +269,10 @@ If the community's entities include EVENT entities with a numeric magnitude attr
 Never invent a real-world place name --- unless a GEO or FAULT entity explicitly provided in THIS community's own input data names it --- do not guess, infer, or pattern-match a location name from what this kind of earthquake cluster typically resembles in seismological literature.
 \end{quote}
 
-\section{检索阶段提示的修改}\label{sec:app-kg-retrieval}
+\section{检索阶段提示词的修改}\label{sec:app-kg-retrieval}
 
-在 \texttt{global\_search\_map\_system\_prompt.txt}、\texttt{global\_search\_reduce\_system\_prompt.txt} 与 \texttt{local\_search\_system\_prompt.txt} 原有的“不知道就不要编造”指令之后，追加了面向地震目录的四条规则：(1) 物理机制类问题，若上下文未明确描述该数据集的机制，必须声明上下文不含此信息，而不得凭一般地震学背景知识作答；(2) 极值统计类问题，只报告上下文中明确出现的数值，不得估算、平均或虚构，且不得给出超出合理范围的数值 (如震级一般介于 $-2$ 与 10 之间)；(3) 关于具体日期或具名事件 (如主震) 的问题，回答前须核对该日期是否落在源数据的时间范围内，否则必须明确说明，即使模型从一般知识中“认识”该事件也不得凭记忆作答；(4) 不得把天然地质流体过程 (如下地壳流体上涌、岩浆或变质流体) 与人为流体注入 (如水力压裂、废水回注) 混为一谈。此外，Local Search 提示中“可结合相关一般知识”的表述被限定为仅适用于风格性、定义性或背景性的说明，不允许据此引入数据中不存在的具体事实、数值、日期或机制论断。
+在 \texttt{global\_search\_map\_system\_prompt.txt}、\texttt{global\_search\_reduce\_system\_prompt.txt} 与 \texttt{local\_search\_system\_prompt.txt} 原有的“若不知道答案则不得编造”指令之后，追加了面向地震目录的四条规则：(1) 对于物理机制类问题，若上下文未明确描述该数据集的机制，必须声明上下文不含此信息，而不得凭一般地震学背景知识作答；(2) 对于极值统计类问题，只报告上下文中明确出现的数值，不得估算、平均或虚构，且不得给出超出合理范围的数值 (如震级一般介于 $-2$ 与 10 之间)；(3) 关于具体日期或具名事件 (如主震) 的问题，回答前须核对该日期是否落在源数据的时间范围内，否则必须明确说明，即使模型从一般知识中“认识”该事件也不得凭记忆作答；(4) 不得把天然地质流体过程 (如下地壳流体上涌、岩浆或变质流体) 与人为流体注入 (如水力压裂、废水回注) 混为一谈。此外，局部搜索提示词中“可结合相关一般知识”的表述被限定为仅适用于风格性、定义性或背景性的说明，不允许据此引入数据中不存在的具体事实、数值、日期或机制论断。
 
 \section{社区检测范围塌缩的配置修正}\label{sec:app-kg-lcc}
 
-GraphRAG 的 \texttt{cluster\_graph.use\_lcc} 设置默认为 true，把 Leiden 社区检测 (以及所有下游社区报告与 Global/Local Search 检索) 限制在实体图的最大连通分量内。对巧家“+叙述文本”中间版本索引的连通分量分析显示，该设置使索引仅含 30 个社区、层级 0 成员 93 个实体 (约占抽取实体的 1.7\%)；在其他设置与提示均不变的条件下将 \texttt{use\_lcc} 设为 false 并重新索引后，社区数增至 1546 个、层级 0 实体 5223 个 (约 94.7\%)。因此所有目录与条件的 \texttt{settings.yaml} 中均设置 \texttt{use\_lcc: false}。
+GraphRAG 的 \texttt{cluster\_graph.use\_lcc} 设置默认为 true，即把 Leiden 社区检测 (以及下游的全部社区报告与全局、局部搜索) 限制在实体图的最大连通分量内。对巧家“+叙述文本”条件下中间版本索引的连通分量分析显示，该设置使索引仅包含 30 个社区，层级 0 的成员实体为 93 个 (约占抽取实体的 1.7\%)；在其他设置与提示词均不变的条件下，将 \texttt{use\_lcc} 设为 false 并重新索引后，社区数增至 1546 个，层级 0 实体增至 5223 个 (约 94.7\%)。因此，所有目录与条件的 \texttt{settings.yaml} 中均设置了 \texttt{use\_lcc: false}。

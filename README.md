@@ -1,8 +1,8 @@
 <div align="center">
 
-# 高分辨率地震目录与地震空区强震危险性分析
+# 高精度地震目录与地震空区强震危险性分析
 
-### High-Resolution Earthquake Catalog and Strong-Earthquake Hazard Analysis of Seismic Gaps
+### High-Precision Earthquake Catalog and Strong-Earthquake Hazard Analysis of Seismic Gaps
 
 **ZHOU Yuxin** &nbsp;·&nbsp; Supervisor: **Prof. ZHANG Huai**
 
@@ -55,7 +55,7 @@ Zhou, Y., Zhang, H., & Mousavi, S. M. (2026). Automatic knowledge graph construc
 This thesis builds a complete chain from raw seismic waveforms to strong-earthquake hazard assessment, with the **Qiaojia–Dongchuan seismic gap** (巧家–东川地震空区) on the Xiaojiang fault system as its focus.
 
 - **TranSeis**, a multitask Transformer-based waveform detector, performs event detection and P/S phase picking in one pass. Trained on DiTing 1.0, it reaches 97.3 % P-wave and 87.5 % S-wave picking accuracy and generalizes to DiTing 2.0 and TXED.
-- A **high-resolution earthquake catalog** for the gap is assembled with an ensemble of PhaseNet, EQTransformer and TranSeis, followed by GAMMA association and HypoInverse / HypoDD relocation. Over 200 days it recovers **5218 events** against 532 in the CENC network catalog and lowers the completeness magnitude from 1.8 to 1.29.
+- A **high-precision earthquake catalog** for the gap is assembled with an ensemble of PhaseNet, EQTransformer and TranSeis, followed by GAMMA association and HypoInverse / HypoDD relocation. Over 200 days it recovers **5218 events** against 532 in the CENC network catalog and lowers the completeness magnitude from 1.8 to 1.29.
 - A **nationwide b-value study** compares the classical and b-positive estimators across six tectonic sub-regions of mainland China using the CENC catalog from 1970 to 2024.
 - **Hazard analysis** of the gap combines viscoelastic Coulomb stress loading from GNSS, rate-and-state triggering probability, a GNSS-constrained locking depth, and Boussinesq loading plus pore-pressure diffusion from the Baihetan reservoir. Shallow reservoir-triggered seismicity is shown to mask deep tectonic locking that has accumulated roughly 3 MPa since the 1733 earthquake.
 - **GraphRAG** turns raw catalogs into a knowledge graph that can be queried in natural language, tested on the Qiaojia, Ridgecrest and Maduo sequences with Luding as a hold-out.
@@ -69,8 +69,8 @@ This thesis builds a complete chain from raw seismic waveforms to strong-earthqu
       <sub><b>Ch. 3 · TranSeis.</b> Encoder, RNN, BiLSTM, Transformer and local-attention blocks feed two decoders for event detection and P/S phase picking.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Img/gap_fig2.jpg" alt="High-resolution catalog of the Qiaojia–Dongchuan gap"><br>
-      <sub><b>Ch. 4 · High-resolution catalog.</b> 5218 events over 200 days against 532 in the network catalog, with magnitude–frequency statistics, depth sections and the reservoir-level time series.</sub>
+      <img src="Img/gap_fig2.jpg" alt="High-precision catalog of the Qiaojia–Dongchuan gap"><br>
+      <sub><b>Ch. 4 · High-precision catalog.</b> 5218 events over 200 days against 532 in the network catalog, with magnitude–frequency statistics, depth sections and the reservoir-level time series.</sub>
     </td>
   </tr>
   <tr>

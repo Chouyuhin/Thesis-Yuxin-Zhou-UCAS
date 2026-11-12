@@ -1,6 +1,6 @@
 \chapter{基础理论与方法}\label{chap:background}
 
-本章介绍后续工作所依赖的基础理论与算法。第~\ref{sec:bg-seismology} 节回顾近震波形与震相拾取的基本概念；第~\ref{sec:bg-dl} 节介绍卷积神经网络、循环网络与 Transformer 的基本结构，是第~\ref{chap:transeis} 章模型设计的理论基础；第~\ref{sec:bg-cfs}、~\ref{sec:bg-rs}、~\ref{sec:bg-bvalue} 节分别给出库仑破裂应力、速率--状态摩擦触发概率以及 $b$ 值估算的物理与统计基础，构成第~\ref{chap:hazard} 章危险性分析的方法学基础；第~\ref{sec:bg-kg-rag} 节介绍知识图谱与检索增强生成的基本概念，是第~\ref{chap:graphrag} 章的基础；第~\ref{sec:bg-datasets} 节介绍本论文中用到的主要数据集。
+本章介绍后续工作所依赖的基础理论与算法。第~\ref{sec:bg-seismology} 节回顾近震波形与震相拾取的基本概念；第~\ref{sec:bg-dl} 节介绍卷积神经网络、循环网络与 Transformer 的基本结构，是第~\ref{chap:transeis} 章模型设计的理论基础；第~\ref{sec:bg-cfs}、~\ref{sec:bg-rs}、~\ref{sec:bg-bvalue} 节分别给出库仑破裂应力、速率--状态摩擦触发概率以及 $b$ 值估算的物理与统计原理，构成第~\ref{chap:hazard} 章危险性分析的方法学基础；第~\ref{sec:bg-kg-rag} 节介绍知识图谱与检索增强生成的基本概念，对应第~\ref{chap:graphrag} 章的研究；第~\ref{sec:bg-datasets} 节介绍本论文中用到的主要数据集。
 
 \section{近震信号与震相拾取}\label{sec:bg-seismology}
 
@@ -12,13 +12,13 @@
 
 \subsection{震相拾取的精度要求}\label{sec:bg-pickprecision}
 
-近震定位精度受震相到时拾取精度、台站几何和速度模型共同制约。以波速 $v \approx 6$--$8$\,km/s 作量级估计，$1$\,s 的到时误差对应单台约 $6$--$8$\,km 的距离误差，可能影响对断层结构的判断和应力分析的可靠性。目前主流深度学习震相拾取模型~\citep{zhu2018phasenet,mousavi2020eqtransformer,zhou2025transeis} 通常以到时残差 $\le 0.5$\,s 作为判定真正例的容差。
+近震定位精度受震相到时拾取精度、台站几何分布和速度模型共同制约。以波速 $v \approx 6$--$8$\,km/s 作量级估计，$1$\,s 的到时误差对应单台约 $6$--$8$\,km 的距离误差，可能影响对断层结构的判断和应力分析的可靠性。目前主流深度学习震相拾取模型~\citep{zhu2018phasenet,mousavi2020eqtransformer,zhou2025transeis} 通常以到时残差 $\le 0.5$\,s 作为判定真正例的容差。
 
 \section{深度学习模型基础}\label{sec:bg-dl}
 
 \subsection{卷积层与残差结构}\label{sec:bg-cnn}
 
-卷积神经网络 (Convolutional Neural Network, CNN) 通过局部感受野与权值共享，能够高效地从序列或图像数据中提取局部特征。\citet{he2016deep} 提出的残差结构 (Residual Network, ResNet) 在深度网络训练中缓解了性能退化问题，使得堆叠数十层乃至上百层的网络成为可能。残差块的核心思想是引入跨层恒等连接，使网络学习“残差映射” $\mathcal{F}(x) = \mathcal{H}(x) - x$ 而非直接学习目标映射 $\mathcal{H}(x)$。配合 Batch Normalization~\citep{ioffe2015batch} 与 Dropout~\citep{srivastava2014dropout}，深层 CNN 能够稳定地训练并具备较好的泛化能力。
+卷积神经网络 (Convolutional Neural Network, CNN) 通过局部感受野与权值共享，能够高效地从序列或图像数据中提取局部特征。\citet{he2016deep} 提出的残差网络 (Residual Network, ResNet) 在深度网络训练中缓解了性能退化问题，使得堆叠数十层乃至上百层的网络成为可能。残差块的核心思想是引入跨层恒等连接，使网络学习“残差映射” $\mathcal{F}(x) = \mathcal{H}(x) - x$ 而非直接学习目标映射 $\mathcal{H}(x)$。配合 Batch Normalization~\citep{ioffe2015batch} 与 Dropout~\citep{srivastava2014dropout}，深层 CNN 能够稳定地训练并具备较好的泛化能力。
 
 \subsection{循环网络与 BiLSTM}\label{sec:bg-rnn}
 
@@ -26,27 +26,27 @@
 
 \subsection{Transformer 与自注意力}\label{sec:bg-transformer}
 
-自注意力 (Self-Attention) 机制由 \citet{vaswani2017attention} 在 Transformer 中提出，其核心思想是在序列内部以可学习权重对所有位置建立关联。对于输入序列特征矩阵 $\mathbf{X}$，自注意力的基本计算过程为
+自注意力 (Self-Attention) 机制由 \citet{vaswani2017attention} 在 Transformer 中提出，其核心思想是以可学习的权重建立序列内部所有位置之间的关联。对于输入序列特征矩阵 $\mathbf{X}$，自注意力的基本计算过程为
 \begin{equation}\label{eq:attn}
     \mathrm{Attention}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}}\right) \mathbf{V},
 \end{equation}
-其中 $\mathbf{Q}=\mathbf{X}\mathbf{W}_Q$、$\mathbf{K}=\mathbf{X}\mathbf{W}_K$、$\mathbf{V}=\mathbf{X}\mathbf{W}_V$ 分别为可学习的查询、键和值矩阵，$d_k$ 为键向量维度。Transformer 模块由多头自注意力层、残差连接、前馈网络与层归一化构成。其在长序列建模中具有较强的全局表征能力，并具备较好的并行性，适合在 GPU 集群上规模化训练。
+其中 $\mathbf{Q}=\mathbf{X}\mathbf{W}_Q$、$\mathbf{K}=\mathbf{X}\mathbf{W}_K$、$\mathbf{V}=\mathbf{X}\mathbf{W}_V$ 分别为可学习的查询、键和值矩阵，$d_k$ 为键向量维度。Transformer 模块由多头自注意力层、残差连接、前馈网络与层归一化构成。其在长序列建模中具有较强的全局表征能力，并具备较好的并行性，适合在图形处理器 (Graphics Processing Unit, GPU) 集群上规模化训练。
 
 \subsection{多任务并行学习}\label{sec:bg-multitask}
 
-多任务学习是在同一模型中联合优化多个相关任务的训练范式。共享底层特征可以提升数据效率，避免过拟合，并通过任务间的知识迁移提升各自的性能。在地震学场景中，事件检测、P 波到时与 S 波到时三个任务高度相关，因此适合采用多任务结构联合训练。EQTransformer~\citep{mousavi2020eqtransformer} 与本工作的 TranSeis~\citep{zhou2025transeis} 都采用多任务损失加权策略，并以多分片并行训练降低内存占用。
+多任务学习是在同一模型中联合优化多个相关任务的训练范式。共享底层特征可以提高数据效率、降低过拟合风险，并通过任务间的知识迁移提升各任务的性能。在地震学场景中，事件检测、P 波到时拾取与 S 波到时拾取三个任务高度相关，因此适合采用多任务结构联合训练。EQTransformer~\citep{mousavi2020eqtransformer} 与本工作的 TranSeis~\citep{zhou2025transeis} 都采用多任务损失加权策略，并以多分片并行训练降低内存占用。
 
 \section{库仑破裂应力理论}\label{sec:bg-cfs}
 
-库仑破裂应力 (Coulomb Failure Stress, CFS) 是衡量介质上某一参考断层面是否趋于破裂的标量指标。在给定走向、倾角与滑动角的参考断层面上，CFS 的增量形式为
+库仑破裂应力 (Coulomb Failure Stress, CFS) 是衡量介质中某一参考断层面是否趋于破裂的标量指标。在给定走向、倾角与滑动角的参考断层面上，CFS 的增量形式为
 \begin{equation}\label{eq:cfs}
     \Delta\mathrm{CFS} = \Delta\tau + \mu'\,\Delta\sigma_n + \Delta P_p,
 \end{equation}
-其中 $\Delta\tau$ 为断层面剪应力分量的变化，$\Delta\sigma_n$ 为正应力分量的变化 (拉为正)，$\Delta P_p$ 为孔隙流体压力的变化，$\mu'$ 为表观摩擦系数。$\mu'$ 在中国西南川滇地区典型取值 $0.4$~\citep{king1994static,stein1999role,xu2017coulomb}。$\Delta\mathrm{CFS} > 0$ 的区域被认为是“被推向破裂的区域”，地震活动性常在这些区域上升；反之 $\Delta\mathrm{CFS} < 0$ 的区域被认为是“被推离破裂的区域”，其上的地震活动通常会受到抑制。
+其中 $\Delta\tau$ 为断层面剪应力分量的变化，$\Delta\sigma_n$ 为正应力分量的变化 (拉为正)，$\Delta P_p$ 为孔隙流体压力的变化，$\mu'$ 为有效摩擦系数。$\mu'$ 在中国西南川滇地区典型取值为 $0.4$~\citep{king1994static,stein1999role,xu2017coulomb}。$\Delta\mathrm{CFS} > 0$ 的区域被视为趋向破裂的区域，地震活动性常在这些区域上升；反之，$\Delta\mathrm{CFS} < 0$ 的区域被视为远离破裂的区域，其上的地震活动通常会受到抑制。
 
-式~\eqref{eq:cfs} 中前两项 $\Delta\tau + \mu'\,\Delta\sigma_n$ 代表构造加载 (断层错动、远场板块作用、黏弹性松弛) 所产生的应力扰动；最后一项 $\Delta P_p$ 代表流体相关过程 (水库蓄水、地下水位变化、流体注入等) 所产生的孔隙压力扰动。当研究区域同时受到构造背景加载与人为孔隙压力扰动 (例如水库蓄水) 时，两项必须分别建模再叠加~\citep{simpson1988reservoir,talwani1997nature}。
+式~\eqref{eq:cfs} 中前两项 $\Delta\tau + \mu'\,\Delta\sigma_n$ 代表构造加载 (断层错动、远场板块作用、黏弹性松弛) 所产生的应力扰动；最后一项 $\Delta P_p$ 代表流体相关过程 (水库蓄水、地下水位变化、流体注入等) 所产生的孔隙压力扰动。当研究区域同时受到构造背景加载与人为孔隙压力扰动 (例如水库蓄水) 时，两部分必须分别建模后再叠加~\citep{simpson1988reservoir,talwani1997nature}。
 
-在本论文中，CFS 的构造加载部分使用 GNSS 应变率与黏弹性介质模型反演获得 (见第~\ref{chap:hazard} 章)。介质参数取剪切模量 $\mu = 30 \times 10^{9}$\,Pa、泊松比 $\nu = 0.25$。黏度按 \citet{shi2008viscosity} 的分层结果给定：上地壳 (0--15\,km) $\eta = 10^{21}$\,Pa$\cdot$s，下地壳与上地幔 ($\ge$15\,km) $\eta = 10^{19}$\,Pa$\cdot$s。孔隙压力部分采用以白鹤滩官方坝前水位记录为参考、随距水库距离指数衰减的简化模型，特征衰减半径取 5\,km；水库荷载本身的弹性库仑应力变化则另以 Boussinesq 点荷载叠加计算 (见第~\ref{sec:hz-boussinesq} 节)。
+在本论文中，CFS 的构造加载部分使用全球导航卫星系统 (Global Navigation Satellite System, GNSS) 应变率与黏弹性介质模型反演获得 (见第~\ref{chap:hazard} 章)。介质参数取剪切模量 $\mu = 30 \times 10^{9}$\,Pa、泊松比 $\nu = 0.25$。黏度按 \citet{shi2008viscosity} 的分层结果给定：上地壳 (0--15\,km) $\eta = 10^{21}$\,Pa$\cdot$s，下地壳与上地幔 ($\ge$15\,km) $\eta = 10^{19}$\,Pa$\cdot$s。孔隙压力部分采用以白鹤滩官方坝前水位记录为参考、随与水库距离的增大而指数衰减的简化模型，特征衰减半径取 5\,km；水库荷载本身的弹性库仑应力变化则另以 Boussinesq 点荷载叠加计算 (见第~\ref{sec:hz-boussinesq} 节)。
 
 \section{速率--状态摩擦定律与触发概率}\label{sec:bg-rs}
 
@@ -56,13 +56,13 @@
 \end{equation}
 其中 $a$、$b$ 为本构参数，$D_c$ 为特征滑动距离，$v_0$ 为参考速度，$\mu_0$ 为参考摩擦系数。
 
-基于该本构关系，\citet{dieterich1994constitutive} 推导出地震率随应力扰动 $\Delta \mathrm{CFS}$ 的演化方程，进一步可写为如 \citet{catalli2008modeling} 给出的可计算形式：
+基于该本构关系，\citet{dieterich1994constitutive} 推导出地震率随应力扰动 $\Delta \mathrm{CFS}$ 的演化方程，该方程可进一步写为 \citet{catalli2008modeling} 给出的可计算形式：
 \begin{align}
     R\!\left(\frac{t}{t_\varepsilon}\right)
         &= \gamma\,\frac{\exp\!\bigl(-\Delta\mathrm{CFS}/A\sigma\bigr)-1}{\exp\!\bigl(-t/t_\varepsilon\bigr)+\dfrac{1}{\exp\!\bigl(\Delta\mathrm{CFS}/A\sigma\bigr)}\cdot\dfrac{\tau}{\tau+t_\varepsilon}}+b, \label{eq:rate-state}\\
     P  &= 1 - \exp\!\left[-\,R\!\left(\frac{t}{t_\varepsilon}\right)\right], \label{eq:trigger}
 \end{align}
-其中 $R$ 为单位时间内的地震发生率，$P$ 为相应的触发概率；$A\sigma$ 为直接效应参数 (通常取 $0.0012$--$0.6$\,MPa~\citep{dieterich1996kilgore})，$\tau$ 为特征松弛时间，$\gamma\,b$ 为背景地震率常数，$t_\varepsilon$ 为评估时间窗。本论文中取 $A\sigma = 0.3$\,MPa、$\tau = 10$\,a、$\gamma\,b = 0.01$、$t_\varepsilon = 6$\,a，与 \citet{xu2017coulomb} 在川滇区域采用的设定保持一致；对 $A\sigma$ 与 $\tau$ 在合理范围内的扫描敏感性分析见第~\ref{chap:hazard} 章。
+其中 $R$ 为单位时间内的地震发生率，$P$ 为相应的触发概率；$A\sigma$ 为直接效应参数 (通常取 $0.0012$--$0.6$\,MPa~\citep{dieterich1996kilgore})，$\tau$ 为特征松弛时间，$\gamma\,b$ 为背景地震率常数，$t_\varepsilon$ 为评估时间窗。本论文中取 $A\sigma = 0.3$\,MPa、$\tau = 10$\,a、$\gamma\,b = 0.01$、$t_\varepsilon = 6$\,a，与 \citet{xu2017coulomb} 在川滇区域采用的设定保持一致；在合理范围内对 $A\sigma$ 与 $\tau$ 进行扫描的敏感性分析见第~\ref{chap:hazard} 章。
 
 \section{$b$ 值估算}\label{sec:bg-bvalue}
 
@@ -72,11 +72,11 @@
 \begin{equation}\label{eq:gr}
     \log_{10} N(M) = a - b\,M,
 \end{equation}
-其中常数 $a$ 反映了区域地震活动水平，$b$ 值则是对数图上拟合直线的斜率，反映大、小震的相对频度比：$b$ 值越大表示小震占比越高、应力水平相对较低；$b$ 值下降则提示介质中应力积累加剧、大震发生概率上升~\citep{wyss1973physical,shaw2025bvalue}。$b$ 值的稳定估计需要先确定完备震级 $M_c$，再对 $M \ge M_c$ 的事件进行最小二乘或最大似然拟合。本论文采用最大曲率法 (MAXC, Maximum Curvature)~\citep{wiemer2000minimum}，将非累计频度--震级分布中频度最高的那一震级取为 $M_c$；同时用自助法 (bootstrap, 100 次迭代) 估计 $M_c$ 的标准差~\citep{woessner2005assessing}。所有 $M_c$ 和 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，其参数设定 (滑动窗口大小 500 事件、震级分箱 0.1、窗口重叠 4\%、自助迭代 100 次) 在附录~\ref{sec:app-bvalue-params} 中给出。
+其中常数 $a$ 反映了区域地震活动水平，$b$ 值则是对数图上拟合直线的斜率，反映大、小震的相对频度比：$b$ 值越大表示小震占比越高、应力水平相对较低；$b$ 值下降则提示介质中应力积累加剧、大震发生概率上升~\citep{wyss1973physical,shaw2025bvalue}。$b$ 值的稳定估计需要先确定完备震级 $M_c$，再对 $M \ge M_c$ 的事件进行最小二乘或最大似然拟合。本论文采用最大曲率法 (Maximum Curvature, MAXC)~\citep{wiemer2000minimum}，将非累计频度--震级分布中频度最高的震级取为 $M_c$；同时采用 100 次迭代的自助法 (bootstrap) 估计 $M_c$ 的标准差~\citep{woessner2005assessing}。所有 $M_c$ 和 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，其参数设定 (滑动窗口大小 500 个事件、震级分箱 0.1、窗口重叠 4\%、自助法迭代 100 次) 在附录~\ref{sec:app-bvalue-params} 中给出。
 
 \subsection{b-positive 估算方法}\label{sec:bg-b-positive}
 
-经典 $b$ 值估计对短期、不完整目录 (例如余震序列、密集地震活动区) 较为敏感。\citet{vanderelst2021bpositive} 提出 b-positive 估算方法：仅利用相邻事件震级差的正值部分 ($\Delta M > 0$) 进行计算，能够在目录瞬时不完整的情况下给出稳健的 $b$ 值估计。该方法在本论文第~\ref{chap:bvalue} 章用于中国大陆非均一目录条件下与经典估计器的系统对比，并在第~\ref{chap:hazard} 章用于白鹤滩蓄水期密集震群条件下 $b$ 值时间序列的稳健估计。此外需要注意，当目录完备性随深度变化时，按深度分辨的 $b$ 值必须使用随深度变化的 $M_c$ 估算，否则会在深部采样到完备震级之下的事件而虚假地压低 $b$ 值 (见第~\ref{sec:cat-depth-bvalue} 节)。
+经典 $b$ 值估计对短期、不完整目录 (例如余震序列、密集地震活动区) 较为敏感。\citet{vanderelst2021bpositive} 提出 b-positive 估算方法：仅利用相邻事件震级差的正值部分 ($\Delta M > 0$) 进行计算，能够在目录瞬时不完整的情况下给出稳健的 $b$ 值估计。该方法在本论文第~\ref{chap:bvalue} 章用于中国大陆非均一目录条件下与经典估计器的系统对比，并在第~\ref{chap:hazard} 章用于白鹤滩蓄水期密集震群条件下 $b$ 值时间序列的稳健估计。此外需要注意，当目录完备性随深度变化时，分深度估算 $b$ 值必须采用随深度变化的 $M_c$，否则会因在深部纳入完备震级以下的事件而低估 $b$ 值 (见第~\ref{sec:cat-depth-bvalue} 节)。
 
 \section{知识图谱与检索增强生成}\label{sec:bg-kg-rag}
 
@@ -86,11 +86,11 @@
 
 \subsection{检索增强生成}\label{sec:bg-rag}
 
-大语言模型 (Large Language Model, LLM) 在开放式问答与文本综合上表现出强大的能力，但其生成过程依赖预训练时记忆的知识，容易产生与事实不符的“幻觉” (hallucination)~\citep{ji2023hallucination}。检索增强生成 (Retrieval-Augmented Generation, RAG)~\citep{lewis2020rag} 在生成之前先从外部数据源检索与问题相关的片段，并将其作为上下文输入模型，使回答建立在外部领域数据之上，便于溯源，并有助于减少幻觉。标准的 vector-RAG 把数据切分为文本块并计算嵌入向量，按向量相似度检索前 $k$ 个文本块供模型综合；这种方式擅长回答局部、具体的问题，但难以在成千上万条记录之上形成全局性的结论。
+大语言模型 (Large Language Model, LLM) 在开放式问答与文本综合上表现出强大的能力，但其生成过程依赖预训练时记忆的知识，容易产生与事实不符的“幻觉” (hallucination)~\citep{ji2023hallucination}。检索增强生成 (Retrieval-Augmented Generation, RAG)~\citep{lewis2020rag} 在生成之前先从外部数据源检索与问题相关的片段，并将其作为上下文输入模型，使回答建立在外部领域数据之上，便于溯源，并有助于减少幻觉。标准的基于向量检索的 RAG (vector-RAG，下称向量 RAG) 把数据切分为文本块并计算嵌入向量，按向量相似度检索前 $k$ 个文本块供模型综合；这种方式擅长回答局部、具体的问题，但难以在成千上万条记录之上形成全局性的结论。
 
 \subsection{GraphRAG 与社区检测}\label{sec:bg-graphrag}
 
-Microsoft 提出的 GraphRAG~\citep{edge2024graphrag} 在 RAG 基础上引入了图结构：索引阶段由 LLM 从文本块中自动抽取实体与关系，构成知识图谱；随后用 Leiden 算法~\citep{traag2019leiden} 对图进行社区检测，把紧密关联的实体聚合为层级化的社区，并为每个社区自动生成自然语言摘要 (community report)。检索阶段的 Global Search 以 map-reduce 方式综合全部社区摘要来回答全局性问题，Local Search 则直接检索具体实体来回答局部问题。GraphRAG 不预设任何本体，是当前把 LLM 与知识图谱统一起来的代表性架构~\citep{pan2024unifying}。本论文第~\ref{chap:graphrag}~章把 GraphRAG 直接应用于原始的表格型地震目录，并评估其能力与可靠性。
+Microsoft 提出的 GraphRAG~\citep{edge2024graphrag} 在 RAG 基础上引入了图结构：索引阶段由 LLM 从文本块中自动抽取实体与关系，构成知识图谱；随后用 Leiden 算法~\citep{traag2019leiden} 对图进行社区检测，把紧密关联的实体聚合为层级化的社区，并为每个社区自动生成自然语言摘要，即社区报告 (community report)。检索阶段的全局搜索 (Global Search) 以映射--归约 (map-reduce) 方式综合全部社区报告来回答全局性问题，局部搜索 (Local Search) 则从具体实体出发来回答局部问题。GraphRAG 不预设任何本体，是当前把 LLM 与知识图谱统一起来的代表性架构~\citep{pan2024unifying}。本论文第~\ref{chap:graphrag}~章把 GraphRAG 直接应用于原始的表格型地震目录，并评估其能力与可靠性。
 
 \section{主要数据集}\label{sec:bg-datasets}
 
@@ -107,11 +107,11 @@ Microsoft 提出的 GraphRAG~\citep{edge2024graphrag} 在 RAG 基础上引入了
         数据集 & 整理单位 & 主要特征 & 事件数量 \\
         \hline
         DiTing 1.0~\citep{zhao2023diting} & 中国地震局地球物理所 & 中国大陆，区分 Pn/Pg、Sn/Sg & $\sim$787\,k \\
-        DiTing 2.0 & 中国地震局地球物理所 & 含约 $1.3\times 10^5$ AI 误检噪声样本 & $\sim$1.09\,M \\
-        STEAD~\citep{mousavi2019stead} & Stanford 大学 & 全球范围，单事件波形 & $\sim$1.1\,M \\
+        DiTing 2.0 & 中国地震局地球物理所 & 含约 $1.3\times 10^5$ 人工智能误检噪声样本 & $\sim$1.09\,M \\
+        STEAD~\citep{mousavi2019stead} & 斯坦福大学 & 全球范围，单事件波形 & $\sim$1.1\,M \\
         INSTANCE~\citep{michelini2021instance} & INGV (意大利) & 意大利及周边 & $\sim$1.2\,M \\
         TXED~\citep{chen2024txed} & 得州大学奥斯汀分校 & 得州震网 (TexNet)，人工拾取标签 & $\sim$2\,$\times$\,$10^4$ \\
-        巧家--东川连续波形 & 本研究 & 2022.08--2023.03 宽频带 + 短周期 & 连续 \\
+        巧家--东川连续波形 & 本研究 & 2022.08--2023.03 宽频带与短周期 & 连续 \\
         Ridgecrest 2019 目录~\citep{shelly2020ridgecrest} & USGS & 2019 年 7 月 Ridgecrest 序列，$M \ge 2.0$ & 4188 \\
         玛多 2021 目录~\citep{guan2024maduo} & 中国地震局地球物理所 & $M_w$\,7.4 余震序列，$M \ge 0.5$ & 10\,621 \\
         泸定 2022 目录 & 四川区域台网 & $M$\,6.8 余震序列前 90 天，$M \ge 0.5$ & 8061 \\
@@ -120,4 +120,4 @@ Microsoft 提出的 GraphRAG~\citep{edge2024graphrag} 在 RAG 基础上引入了
     \label{tab:datasets}
 \end{table}
 
-其中 DiTing 1.0 是本论文 TranSeis 模型的训练与测试数据，由分布在中国大陆的 1300 余个台站记录的事件汇总而成，每个事件包含三分量波形以及对应的 P/S 震相到时人工标签，震中距分布在 0--330\,km 之间~\citep{zhao2023diting}。DiTing 2.0 在 DiTing 1.0 的基础上扩展了样本，并加入了由 AI 算法误检产生的非地震波形噪声样本，是本论文用于检验模型对“反向样本”稳健性的关键数据集。TXED 是面向美国得克萨斯州的地震 AI 数据集~\citep{chen2024txed}，用于检验 TranSeis 模型跨大陆、跨构造背景的泛化能力。巧家--东川连续波形则是本论文第~\ref{chap:catalog} 章构建高精度地震目录的基础。Ridgecrest 2019 目录~\citep{shelly2020ridgecrest} 与玛多 2021 余震目录~\citep{guan2024maduo} 则与巧家--东川目录一起，构成第~\ref{chap:graphrag}~章知识图谱自动构建与自然语言查询评估的三套独立研发案例；泸定 2022 余震目录在该章中仅作为留出检验集，用于验证提示修正方案的可迁移性。
+其中 DiTing 1.0 是本论文 TranSeis 模型的训练与测试数据，由分布在中国大陆的 1300 余个台站记录的事件汇总而成，每个事件包含三分量波形以及对应的 P、S 震相到时人工标签，震中距分布在 0--330\,km 之间~\citep{zhao2023diting}。DiTing 2.0 在 DiTing 1.0 的基础上扩展了样本，并加入了由人工智能算法误检产生的非地震波形噪声样本，是本论文用于检验模型对负样本稳健性的关键数据集。TXED 是面向美国得克萨斯州的地震人工智能数据集~\citep{chen2024txed}，用于检验 TranSeis 模型跨大陆、跨构造背景的泛化能力。巧家--东川连续波形则是本论文第~\ref{chap:catalog} 章构建高精度地震目录的基础。Ridgecrest 2019 目录~\citep{shelly2020ridgecrest}、玛多 2021 余震目录~\citep{guan2024maduo} 与巧家--东川目录一起，构成第~\ref{chap:graphrag}~章知识图谱自动构建与自然语言查询评估的三套相互独立的研发目录；泸定 2022 余震目录在该章中仅作为留出检验集，用于验证提示词修正方案的可迁移性。

@@ -1,6 +1,6 @@
 \chapter{TranSeis：多任务地震波形预训练模型}\label{chap:transeis}
 
-本章内容主要基于已发表论文 \citet{zhou2025transeis}。第~\ref{sec:trans-motivation} 节回顾本工作的研究动机；第~\ref{sec:trans-arch} 节描述 TranSeis 的整体网络结构；第~\ref{sec:trans-train} 节给出数据划分、训练策略与损失函数；第~\ref{sec:trans-eval} 节介绍模型评估指标，包括传统 F1 指标以及本工作引入的绝对误差与联合 P--S 精度指标；第~\ref{sec:trans-results} 节给出模型在 DiTing 1.0 上的训练结果与噪声扰动测试结果；第~\ref{sec:trans-compare} 节给出与 PhaseNet、EQTransformer 的对比；第~\ref{sec:trans-generalize} 节给出在 DiTing 2.0、TXED 和巧家连续波形上的泛化性测试；第~\ref{sec:trans-summary} 节给出本章小结。
+本章内容主要基于已发表论文 \citet{zhou2025transeis}。第~\ref{sec:trans-motivation} 节回顾本工作的研究动机；第~\ref{sec:trans-arch} 节描述 TranSeis 的整体网络结构；第~\ref{sec:trans-train} 节给出数据划分、训练策略与损失函数；第~\ref{sec:trans-eval} 节介绍模型评估指标，包括传统 F1 指标以及本工作引入的绝对误差与联合 P--S 精度指标；第~\ref{sec:trans-results} 节给出模型在 DiTing 1.0 上的训练与噪声扰动测试结果；第~\ref{sec:trans-compare} 节将其与 PhaseNet、EQTransformer 进行对比；第~\ref{sec:trans-generalize} 节报告在 DiTing 2.0、TXED 和巧家连续波形上的泛化性测试；第~\ref{sec:trans-summary} 节为本章小结。
 
 \section{研究动机}\label{sec:trans-motivation}
 
@@ -11,9 +11,9 @@
     \label{fig:trans-data}
 \end{figure}
 
-正如第~\ref{sec:intro-soa-ai} 节所述，PhaseNet~\citep{zhu2018phasenet} 与 EQTransformer~\citep{mousavi2020eqtransformer} 作为当前国际上使用最广泛的预训练震相拾取模型，其训练数据分别基于北加州地震数据中心 (NCEDC) 和全球 STEAD 数据集。在中国大陆数据上的应用研究反复表明，这些境外训练模型在中国地震观测网典型台站布设、震中距分布与背景噪声环境下，召回率与拾取精度均明显下降~\citep{jiang2021comparison}。
+正如第~\ref{sec:intro-soa-ai} 节所述，PhaseNet~\citep{zhu2018phasenet} 与 EQTransformer (EQT)~\citep{mousavi2020eqtransformer} 作为当前国际上使用最广泛的预训练震相拾取模型，其训练数据分别来自北加州地震数据中心 (NCEDC) 和全球 STEAD 数据集。在中国大陆数据上的应用研究反复表明，这些基于境外数据训练的模型在中国地震观测网典型台站布设、震中距分布与背景噪声环境下，召回率与拾取精度均明显下降~\citep{jiang2021comparison}。
 
-谛听 (DiTing) 1.0 数据集~\citep{zhao2023diting} 提供了一个由 1300 余个台站记录、包含约 78.7 万次事件、274 万条三分量波形的中国大陆波形库，且对每个事件均给出 P 波与 S 波的人工拾取到时标签，是发展面向中国大陆预训练模型的最重要数据资源 (图~\ref{fig:trans-data})。然而 DiTing 1.0 的样本规模远大于以往同类数据集，训练过程对算法结构、内存与算力效率都提出了新的要求。本工作的目标是在 DiTing 1.0 之上：
+谛听 (DiTing) 1.0 数据集~\citep{zhao2023diting} 提供了一个由 1300 余个台站记录、包含约 78.7 万次事件、274 万条三分量波形的中国大陆波形库，且对每个事件均给出 P 波与 S 波的人工拾取到时标签，是发展面向中国大陆预训练模型的最重要数据资源 (图~\ref{fig:trans-data})。然而，DiTing 1.0 的样本规模远大于以往同类数据集，在算法结构、内存与算力效率等方面对训练过程提出了新的要求。本工作以 DiTing 1.0 为基础，目标包括：
 \begin{itemize}[leftmargin=2em,nosep]
     \item 设计一个能够同时完成事件检测和 P/S 拾取的多任务模型；
     \item 保证模型在不同背景噪声、不同信噪比条件下的稳健性；
@@ -25,35 +25,35 @@
 
 \section{网络结构}\label{sec:trans-arch}
 
-TranSeis 整体上采用编码器--解码器架构，包含六个主要模块：编码器、RNN 模块、BiLSTM 模块、Transformer 模块、局部注意力模块以及解码器，整体结构如图~\ref{fig:trans-arch} 所示。
+TranSeis 采用编码器--解码器架构，包含六个主要模块：编码器、RNN 模块、BiLSTM 模块、Transformer 模块、局部注意力模块以及解码器，整体结构如图~\ref{fig:trans-arch} 所示。
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.66\textwidth]{Img/ts_arch.jpg}
-    \bicaption{\enspace TranSeis 的网络结构。标注中的数字依次为卷积核个数与核长，各模块内部的结构顺序自下而上；各模块的构成见第~\ref{sec:trans-encoder}--\ref{sec:trans-decoder} 节}{\enspace Architecture of the TranSeis network. The numbers indicate the number and the size of the kernels, and the order of the structure within each module is from bottom to top}
+    \bicaption{\enspace TranSeis 的网络结构。标注中的数字依次为卷积核个数与核长，各模块内部的结构顺序自下而上；模块构成详见第~\ref{sec:trans-encoder}--\ref{sec:trans-decoder} 节}{\enspace Architecture of the TranSeis network. The numbers indicate the number and the size of the kernels, and the order of the structure within each module is from bottom to top}
     \label{fig:trans-arch}
 \end{figure}
 
 \subsection{编码器与 RNN 模块}\label{sec:trans-encoder}
 
-编码器由 7 层卷积--最大池化组成，从底向上的卷积核数与核大小依次为 $(8,11) \to (16,9) \to (16,7) \to (32,7) \to (32,5) \to (64,5) \to (64,3)$ (其中 $(c,k)$ 表示输出通道数 $c$ 和卷积核长 $k$)。每层之后接入一次 $2\times 2$ 的最大池化。该编码结构与图像识别中的 VGG~\citep{simonyan2015vgg} 或 ResNet~\citep{he2016deep} 类似，能够逐层抽取从粗到细的波形特征。
+编码器由 7 层卷积--最大池化组成，自底向上的卷积核数与核长依次为 $(8,11) \to (16,9) \to (16,7) \to (32,7) \to (32,5) \to (64,5) \to (64,3)$ (其中 $(c,k)$ 表示输出通道数 $c$ 和卷积核长 $k$)。每层之后接入一次 $2\times 2$ 的最大池化。该编码结构与图像识别中的 VGG~\citep{simonyan2015vgg} 或 ResNet~\citep{he2016deep} 类似，能够逐层抽取从粗到细的波形特征。
 
-在编码器之后接一个轻量的 RNN 模块，由两个 $3\times 64\times 64$ 的卷积块组成，每个卷积块依次进行 Batch Normalization~\citep{ioffe2015batch}、ReLU 激活、Dropout (概率 0.2) 与卷积。这一模块的作用是把编码器输出在时间维度上展开 (unfold)，为后续 BiLSTM 模块提供局部时序特征。
+在编码器之后接一个轻量的 RNN 模块，该模块由两个 $3\times 64\times 64$ 的卷积块组成，每个卷积块依次进行 Batch Normalization~\citep{ioffe2015batch}、ReLU 激活、Dropout (概率 0.2) 与卷积。这一模块的作用是把编码器输出在时间维度上展开 (unfold)，为后续 BiLSTM 模块提供局部时序特征。
 
 \subsection{BiLSTM 与 Transformer 模块}\label{sec:trans-bilstm}
 
-为缓解原 EQT 模型中三层 BiLSTM 带来的过拟合与计算开销，TranSeis 仅保留 \textbf{一层} BiLSTM (隐藏维度 16)，并在其之前依次接入 Batch Normalization 与一个 $1\times 16\times 16$ 的卷积层。该简化设计基于以下观察：在震相到时这种“短时与局部变化为主”的任务上，单层 BiLSTM 已经足够捕获关键时序特征，进一步堆叠层数收益有限，却会显著增加显存占用与训练时间。
+为缓解原 EQT 模型中三层 BiLSTM 带来的过拟合与计算开销，TranSeis 仅保留 \textbf{一层} BiLSTM (隐藏维度 16)，并在其之前依次接入 Batch Normalization 与一个 $1\times 16\times 16$ 的卷积层。该简化设计基于以下观察：在震相到时拾取这类以短时、局部变化为主的任务上，单层 BiLSTM 已足以捕获关键时序特征，进一步堆叠层数收益有限，却会显著增加显存占用与训练时间。
 
-BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输入 Transformer 模块。Transformer 模块由两个连续的子层组成，每个子层依次为“自注意力 + 残差/层归一化 + 前馈层 + 残差/层归一化”，结构借鉴了 \citet{vaswani2017attention} 描述的标准 Transformer encoder，但自注意力为单头实现。该模块用于在更全局的尺度上对波形时序进行建模。
+BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输入 Transformer 模块。Transformer 模块由两个连续的子层组成，每个子层依次包含自注意力层、残差连接与层归一化、前馈层以及残差连接与层归一化，其结构借鉴了 \citet{vaswani2017attention} 描述的标准 Transformer 编码器，但自注意力为单头实现。该模块用于在更大的时间尺度上对波形时序进行全局建模。
 
 \subsection{局部注意力与解码器}\label{sec:trans-decoder}
 
-与事件检测不同，P/S 震相拾取的语义信息高度集中在波形的局部突变上。因此在解码器之前，TranSeis 引入了一个 \textbf{局部注意力} (Local Attention) 模块，由一层 LSTM (大小 16) 提供位置信息，再接一层自注意力对局部窗口内的特征进行二次加权。
+与事件检测不同，P/S 震相拾取的语义信息高度集中在波形的局部突变上。因此在解码器之前，TranSeis 引入了一个 \textbf{局部注意力} (Local Attention) 模块：先由一层 LSTM (大小 16) 提供位置信息，再接一层自注意力对局部窗口内的特征进行二次加权。
 
-解码器由 7 层“上采样 + 卷积”块组成，与编码器形成镜像，最后一层为 $1\times 11$ 卷积接 sigmoid 激活，输出每一采样点的概率值。整个模型给出两个独立的输出场：
+解码器由 7 层上采样--卷积块组成，与编码器形成镜像；最后一层为 $1\times 11$ 卷积接 sigmoid 激活，输出每一采样点的概率值。整个模型给出两个独立的输出场：
 \begin{itemize}[leftmargin=2em,nosep]
-    \item detection field：事件检测概率序列；
-    \item P, S field：P/S 震相概率序列。
+    \item 检测输出场 (图~\ref{fig:trans-arch} 中标注为 detection field)：事件检测概率序列；
+    \item 震相输出场 (图~\ref{fig:trans-arch} 中标注为 P、S field)：P/S 震相概率序列。
 \end{itemize}
 
 \section{训练策略}\label{sec:trans-train}
@@ -67,23 +67,23 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 
 \subsection{数据集划分}\label{sec:trans-split}
 
-整个 DiTing 1.0 数据集均分为 28 份，每份约 $1.0 \times 10^5$ 条三分量波形，配套对应的元数据。每份内部按 60\% : 20\% : 20\% 的比例随机划分为训练集、验证集与测试集。汇总后得到训练集 $1\,640\,850$ 条、验证集 $546\,949$ 条、测试集 $546\,949$ 条三分量波形。每条波形采样率为 100\,Hz，长度为 200\,s (即 20000 个采样点)。
+整个 DiTing 1.0 数据集被均分为 28 份，每份约含 $1.0 \times 10^5$ 条三分量波形及相应的元数据。每份内部按 60\% : 20\% : 20\% 的比例随机划分为训练集、验证集与测试集。汇总后得到训练集 $1\,640\,850$ 条、验证集 $546\,949$ 条、测试集 $546\,949$ 条三分量波形。每条波形采样率为 100\,Hz，长度为 200\,s (即 20000 个采样点)。
 
 \subsection{多分片并行训练}\label{sec:trans-parallel}
 
-为缓解大规模数据集的显存压力，每次训练迭代中均匀地从 28 份分片中各抽取 $60\,000 / 28$ 条样本组成 batch。这一策略本质上是一种数据并行 + 分片采样的混合方式，使得每个 batch 都覆盖来自不同台站、不同区域的样本，从而提高模型对中国大陆多样化波形特征的覆盖。整体的训练与推断流程如图~\ref{fig:trans-workflow} 所示：训练与验证阶段 (图~\ref{fig:trans-workflow}a)，DiTing 1.0 被均分为 28 份分片，每份内部再划分为训练集、验证集与测试集，三分量波形经嵌入后编码为特征矩阵，事件检测标签以概率形式编码，P、S 到时标签以 one-hot 形式编码；推断阶段 (图~\ref{fig:trans-workflow}b)，无标签的三分量波形输入以 Transformer 为骨干的深度网络，输出逐采样点的检测与 P/S 震相概率序列，并与人工标签作对比分析。
+为缓解大规模数据集的显存压力，每次训练迭代均从 28 份分片中均匀地各抽取 $60\,000 / 28$ 条样本，组成一个批次。这一策略本质上是数据并行与分片采样的混合方式，使每个批次都包含来自不同台站、不同区域的样本，从而使模型在训练中更全面地覆盖中国大陆多样化的波形特征。整体的训练与推断流程如图~\ref{fig:trans-workflow} 所示。在训练与验证阶段 (图~\ref{fig:trans-workflow}a)，DiTing 1.0 被均分为 28 份分片，每份内部再划分为训练集、验证集与测试集；三分量波形经嵌入后编码为特征矩阵，事件检测标签以概率形式编码，P、S 到时标签则采用独热编码 (one-hot)。在推断阶段 (图~\ref{fig:trans-workflow}b)，无标签的三分量波形输入以 Transformer 为骨干的深度网络，输出逐采样点的检测与 P/S 震相概率序列，并与人工标签作对比分析。
 
 \subsection{标签设置与损失函数}\label{sec:trans-label}
 
-对于一条长度 $L = 20000$ 的波形，事件检测标签在“P 波到时”与“S 波到时 $+ \, c \cdot (S\!-\!P)$”之间置 1，其余位置置 0，其中 $c$ 为可调超参数 (默认 $c = 1$)。也可以采用自 P 波到时起向后一段固定长度内置 1 的简化方案，本工作两种方式均做了消融实验~\citep{zhou2025transeis}。P 波与 S 波标签则采用 one-hot 形式编码于对应到时位置。
+对于一条长度 $L = 20000$ 的波形，事件检测标签在“P 波到时”与“S 波到时 $+ \, c \cdot (S\!-\!P)$”之间置 1，其余位置置 0，其中 $c$ 为可调超参数 (默认 $c = 1$)。也可采用自 P 波到时起向后一段固定长度内置 1 的简化方案；本工作对两种方案均进行了消融实验~\citep{zhou2025transeis}。P 波与 S 波标签则在对应到时位置采用独热编码。
 
 训练采用 Adam~\citep{kingma2014adam} 优化器，事件检测与 P、S 拾取三个输出端均使用二元交叉熵损失，最终训练损失为三者的加权和。
 
 \section{评估指标}\label{sec:trans-eval}
 
-\subsection{F1、Precision、Recall}\label{sec:trans-f1}
+\subsection{F1 分数、精确率与召回率}\label{sec:trans-f1}
 
-在传统分类语义下，定义预测样本与真实样本的距离小于 0.5\,s (相当于 50 个采样点) 时为“真正例” (TP)，否则为“假正例” (FP) 或“漏检” (FN)。从而可定义：
+在传统分类语义下，定义预测样本与真实样本的距离小于 0.5\,s (相当于 50 个采样点) 时为“真正例” (TP)，否则为“假正例” (FP) 或“漏检” (FN)。据此可定义精确率 (precision)、召回率 (recall) 与 F1 分数：
 \begin{equation}
     \mathrm{precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}}, \quad
     \mathrm{recall}    = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}}, \quad
@@ -92,11 +92,11 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 
 \subsection{联合 P--S 精度}\label{sec:trans-joint}
 
-在实际地震分析中，P 波和 S 波拾取通常需要同时使用 (例如用于 $T_S - T_P$ 估算震中距)。本工作引入 \textbf{联合 P--S 精度} 评估方式：对同一事件的 P 波和 S 波分别计算精度后，以联合坐标 $(P_{\text{acc}}, S_{\text{acc}})$ 表示，并以联合密度分布作为模型综合表现的评估依据。该指标可以避免在 P 与 S 上分别评估而忽略两者协同准确性的问题~\citep{zhou2025transeis}。
+在实际地震分析中，P 波与 S 波的拾取结果通常需要同时使用 (例如利用 $T_S - T_P$ 估算震中距)。本工作引入 \textbf{联合 P--S 精度} 评估方式：对同一事件的 P 波和 S 波分别计算精度后，以联合坐标 $(P_{\text{acc}}, S_{\text{acc}})$ 表示，并以联合密度分布作为模型综合表现的评估依据。该指标可以避免在 P 与 S 上分别评估而忽略两者协同准确性的问题~\citep{zhou2025transeis}。
 
 \subsection{绝对误差}\label{sec:trans-mae}
 
-除分类指标外，本工作还引入绝对误差 (真实到时 $-$ 预测到时) 及其均值、标准差作为核心评估指标，更直观地反映模型对到时的预测能力，能够暴露“F1 高但时间偏差大”的隐性问题。
+除分类指标外，本工作还引入绝对误差 (真实到时 $-$ 预测到时) 及其均值、标准差作为核心评估指标，以更直观地反映模型对到时的预测能力，并暴露“F1 分数高但时间偏差大”的隐性问题。
 
 \section{训练结果}\label{sec:trans-results}
 
@@ -105,11 +105,11 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{Img/ts_loss.jpg}
-    \bicaption[\enspace TranSeis 训练与验证过程中的损失与 F1 分数]{\enspace TranSeis 训练与验证过程中的损失与 F1 分数。(a) 总损失及事件检测、P 拾取、S 拾取三个分量的训练损失 (实线) 与验证损失 (虚线)；(b) 对应的训练 F1 (实线) 与验证 F1 (虚线)。横轴为训练 epoch}{\enspace Loss (a) and F1 score (b) for training and validation}
+    \bicaption[\enspace TranSeis 训练与验证过程中的损失与 F1 分数]{\enspace TranSeis 训练与验证过程中的损失与 F1 分数。(a) 总损失及事件检测、P 拾取、S 拾取三个分量的训练损失 (实线) 与验证损失 (虚线)；(b) 对应的训练 F1 (实线) 与验证 F1 (虚线)。横轴为训练轮次 (epoch)}{\enspace Loss (a) and F1 score (b) for training and validation}
     \label{fig:trans-loss}
 \end{figure}
 
-模型在 9 个 epoch 内基本收敛。训练阶段事件检测、P 拾取与 S 拾取三个损失分量同步下降，验证损失稳定，未出现明显过拟合迹象。事件检测的 F1 分数最高，验证集上稳定在 0.95 以上；P 拾取 F1 明显低于事件检测 (训练集 0.40--0.58，验证集 0.48--0.72)；S 拾取 F1 最低 (训练集 0.30--0.49，验证集 0.48--0.52)。该结果与文献中关于“S 波拾取本质上更困难”的认识一致。损失与 F1 的完整演化见图~\ref{fig:trans-loss}。
+模型在 9 个训练轮次内基本收敛。训练阶段事件检测、P 拾取与 S 拾取三个损失分量同步下降，验证损失保持稳定，未出现明显过拟合迹象。事件检测的 F1 分数最高，验证集上稳定在 0.95 以上；P 拾取 F1 明显低于事件检测 (训练集 0.40--0.58，验证集 0.48--0.72)；S 拾取 F1 最低 (训练集 0.30--0.49，验证集 0.48--0.52)。该结果与文献中关于“S 波拾取本质上更困难”的认识一致。损失与 F1 的完整演化见图~\ref{fig:trans-loss}。
 
 \subsection{噪声扰动下的精度}\label{sec:trans-noise}
 
@@ -131,9 +131,9 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
     \label{tab:trans-noise}
 \end{table}
 
-为定量评估模型对人工标签噪声的稳健性，在训练中对人工标签施加随机偏移，偏移范围为 30\,s 的时间窗。当只使用 1 份数据时，P 波精度为 92.9\%、S 波精度为 76.5\%；扩展到 3 份后分别提升至 96.0\% 与 88.6\%；使用全部 28 份数据训练时，最终 P 波精度达到 97.3\%、S 波精度达到 87.5\% (表~\ref{tab:trans-noise})。
+为定量评估模型对人工标签噪声的稳健性，本工作在训练中对人工标签施加随机偏移，偏移范围限定在 30\,s 的时间窗内。仅使用 1 份数据训练时，P 波精度为 92.9\%、S 波精度为 76.5\%；扩展到 3 份后分别提升至 96.0\% 与 88.6\%；使用全部 28 份数据训练时，最终 P 波精度达到 97.3\%、S 波精度达到 87.5\% (表~\ref{tab:trans-noise})。
 
-可见 P 波精度随训练数据规模单调上升，与“大数据驱动深度模型”的一般规律一致；S 波在数据规模从 3 份增至全量后略有下降，原因可能是数据规模扩大后引入的 S 波标注噪声相对增多，模型轻度过拟合到了错误标签。图~\ref{fig:trans-picks} 给出了模型在若干代表性样本上的输出：每组面板自上而下依次为两个分量的波形及人工标注的 P (紫线)、S (绿线) 到时，模型预测的 P (红线)、S (橙线) 到时，以及逐采样点的事件检测概率 (蓝色虚线) 与 P、S 震相概率，横轴为采样点序号 (100\,Hz 采样，20000 点对应 200\,s)。对于常规地震信号 (图~\ref{fig:trans-picks}a、b)，模型在检出显著事件之外，对含较强噪声的微小波形起伏同样敏感；对于人工标注存在偏差的样本 (图~\ref{fig:trans-picks}c、d)，模型输出保持稳定，降低了盲从错误标签的风险；对于低信噪比样本 (图~\ref{fig:trans-picks}e、f)，模型对背景噪声具有稳健性。
+可见 P 波精度随训练数据规模单调上升，与“大数据驱动深度模型”的一般规律一致；S 波精度在数据规模从 3 份增至全量后略有下降，原因可能是数据规模扩大后引入的 S 波标注噪声相对增多，导致模型对错误标签产生了轻度过拟合。图~\ref{fig:trans-picks} 给出了模型在若干代表性样本上的输出：每组面板自上而下依次为两个分量的波形及人工标注的 P (紫线)、S (绿线) 到时，模型预测的 P (红线)、S (橙线) 到时，以及逐采样点的事件检测概率 (蓝色虚线) 与 P、S 震相概率；横轴为采样点序号 (100\,Hz 采样，20000 点对应 200\,s)。对于常规地震信号 (图~\ref{fig:trans-picks}a、b)，模型除检出显著事件外，对含较强噪声的微小波形起伏同样敏感；对于人工标注存在偏差的样本 (图~\ref{fig:trans-picks}c、d)，模型输出保持稳定，降低了盲从错误标签的风险；对于低信噪比样本 (图~\ref{fig:trans-picks}e、f)，模型对背景噪声具有稳健性。
 
 \section{与现有模型的对比}\label{sec:trans-compare}
 
@@ -154,11 +154,11 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{Img/ts_general.jpg}
-    \bicaption[\enspace TranSeis 在三套数据集上的到时误差分布]{\enspace TranSeis 在三套数据集上的到时误差分布。(a) DiTing 1.0；(b) DiTing 2.0；(c) TXED。纵轴为到时误差 (真实值减预测值，单位为采样点，100\,Hz 采样下 50 个采样点对应 0.5\,s)，蓝色为 P 波、棕色为 S 波，箱线标注中位数与四分位距}{\enspace Arrival-time error distributions of TranSeis on three datasets: (a) DiTing 1.0; (b) DiTing 2.0; (c) TXED. The vertical axis is the picking error (true minus predicted, in samples; at 100\,Hz, 50 samples correspond to 0.5\,s), with P waves in blue and S waves in brown}
+    \bicaption[\enspace TranSeis 在三套数据集上的到时误差分布]{\enspace TranSeis 在三套数据集上的到时误差分布。(a) DiTing 1.0；(b) DiTing 2.0；(c) TXED。纵轴为到时误差 (真实值减预测值，单位为采样点，100\,Hz 采样下 50 个采样点对应 0.5\,s)，蓝色为 P 波、棕色为 S 波，箱线图标注中位数与四分位距}{\enspace Arrival-time error distributions of TranSeis on three datasets: (a) DiTing 1.0; (b) DiTing 2.0; (c) TXED. The vertical axis is the picking error (true minus predicted, in samples; at 100\,Hz, 50 samples correspond to 0.5\,s), with P waves in blue and S waves in brown}
     \label{fig:trans-general}
 \end{figure}
 
-为评估 TranSeis 与现有主流模型的相对性能，将本工作模型与 PhaseNet~\citep{zhu2018phasenet} 和 EQTransformer~\citep{mousavi2020eqtransformer} 在 100\,k 条 DiTing 1.0 测试样本上进行对比 (PhaseNet 在北加州地震数据中心数据上预训练，EQT 在 STEAD 上预训练)。除去漏检后的精度对比如表~\ref{tab:trans-compare} 所示。表中“漏检”列的分母为各模型实际参与统计的样本数，三者并不相同，因此漏检应按比例而非绝对数比较：PhaseNet 为 0，EQTransformer 的 P、S 漏检率分别约为 2.5\% 与 5.0\%，TranSeis 分别约为 1.0\% 与 0.07\%。
+为评估 TranSeis 与现有主流模型的相对性能，将本工作模型与 PhaseNet~\citep{zhu2018phasenet} 和 EQTransformer~\citep{mousavi2020eqtransformer} 在 10 万条 DiTing 1.0 测试样本上进行对比 (PhaseNet 在北加州地震数据中心数据上预训练，EQT 在 STEAD 上预训练)。除去漏检后的精度对比如表~\ref{tab:trans-compare} 所示。表中“漏检”列的分母为各模型实际参与统计的样本数，三者并不相同，因此漏检应按比例而非绝对数比较：PhaseNet 为 0，EQTransformer 的 P、S 漏检率分别约为 2.5\% 与 5.0\%，TranSeis 分别约为 1.0\% 与 0.07\%。
 
 \begin{table}[!htbp]
     \bicaption{\enspace 三种模型在 DiTing 1.0 测试样本上的精度对比}{\enspace Performance comparison of three picking models on DiTing 1.0 test samples}
@@ -178,23 +178,23 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
     \label{tab:trans-compare}
 \end{table}
 
-从对比结果可观察到三个突出现象：(1) PhaseNet 在 P/S 精度上偏低，但漏检率极低，体现出敏感度高但精度低的特征 (“宁愿误报也不漏报”)；(2) EQTransformer 反而在 S 拾取上更强，可能与其注意力机制能够更好地聚焦于 S 波相位形成的位置有关；(3) TranSeis 在 P、S 精度上均达到最优，S 波到时残差的标准差也最小 (0.055\,s)，但 P 波残差标准差略大于 PhaseNet (0.033\,s 对 0.027\,s)，其优势更多体现为在噪声样本与漏检样本上的整体稳定性。三种模型的联合 P--S 精度分布见图~\ref{fig:trans-joint}：图~\ref{fig:trans-joint}(a)、(c)、(e) 为三种模型在联合坐标 $(P_\mathrm{acc}, S_\mathrm{acc})$ 上的核密度分布，圆点标注各自的分布中心；图~\ref{fig:trans-joint}(b)、(d)、(f) 为对应的散点分布，右侧曲线为 P 与 S 精度的边缘密度，箭头标注各模型的均值。
+从对比结果可观察到三个突出现象：(1) PhaseNet 的 P、S 精度偏低，但漏检率极低，体现出敏感度高而精度偏低的特征，即倾向于以误报为代价避免漏检；(2) EQTransformer 的 P 精度低于 PhaseNet，S 拾取精度却更高，这可能与其注意力机制能够更好地聚焦于 S 波震相出现的位置有关；(3) TranSeis 在 P、S 精度上均达到最优，S 波到时残差的标准差也最小 (0.055\,s)，但 P 波残差标准差 (0.033\,s) 略大于 PhaseNet (0.027\,s)，其优势更多体现在噪声样本与漏检样本上的整体稳定性。三种模型的联合 P--S 精度分布见图~\ref{fig:trans-joint}：图~\ref{fig:trans-joint}(a)、(c)、(e) 为三种模型在联合坐标 $(P_\mathrm{acc}, S_\mathrm{acc})$ 上的核密度分布，圆点标注各自的分布中心；图~\ref{fig:trans-joint}(b)、(d)、(f) 为对应的散点分布，右侧曲线为 P 与 S 精度的边缘密度，箭头标注各模型的均值。
 
 \section{泛化性测试}\label{sec:trans-generalize}
 
 \subsection{DiTing 2.0 数据集}\label{sec:trans-diting2}
 
-DiTing 2.0 数据集涵盖 2020 年 3 月至 2023 年 2 月期间中国地震台网中心的震相观测报告，含 $1\,089\,920$ 个三分量记录，对应 $264\,298$ 个天然事件，并新增了约 $1.3 \times 10^5$ 条由 AI 算法误检产生的噪声样本~\citep{zhao2023diting}。将训练好的 TranSeis 模型直接应用于 DiTing 2.0 (不进行任何 fine-tuning) 进行推断，结果显示模型在三年跨度的连续观测数据上保持了与训练数据相当的精度，到时绝对误差仍维持在 $0.5$\,s 以内。这一结果表明 TranSeis 的泛化能力不依赖于具体时段和具体台网组态。
+DiTing 2.0 数据集涵盖 2020 年 3 月至 2023 年 2 月期间中国地震台网中心的震相观测报告，含 $1\,089\,920$ 个三分量记录，对应 $264\,298$ 个天然事件，并新增了约 $1.3 \times 10^5$ 条由人工智能算法误检产生的噪声样本~\citep{zhao2023diting}。将训练好的 TranSeis 模型不经任何微调 (fine-tuning) 直接应用于 DiTing 2.0 进行推断，结果显示模型在三年跨度的连续观测数据上保持了与训练数据相当的精度，到时绝对误差仍维持在 $0.5$\,s 以内。这表明 TranSeis 的泛化能力不依赖于特定的时段与台网组态。
 
 \subsection{TXED 数据集}\label{sec:trans-txed}
 
-TXED~\citep{chen2024txed} 是面向美国得克萨斯州 TexNet 区域台网构建的地震 AI 数据集，包含 $2 \times 10^4$ 余次事件、$60$\,s 长度的波形，采样率为 100\,Hz。该数据集与训练用 DiTing 1.0 在构造背景、震源类型、台网密度和噪声特征上均有显著差异。将 TranSeis 直接应用于 TXED 进行推断，模型在 $3.12 \times 10^5$ 条波形上的 P 波到时残差均值为 $-0.024$\,s、标准差为 0.039\,s，S 波残差均值为 0.206\,s、标准差为 0.498\,s，绝大多数样本的误差仍在 0.5\,s 以内。这一跨大陆的泛化测试表明，TranSeis 的预训练知识具有较好的跨区域可迁移性。
+TXED~\citep{chen2024txed} 是面向美国得克萨斯州 TexNet 区域台网构建的地震人工智能数据集，包含 $2 \times 10^4$ 余次事件，波形长度为 $60$\,s，采样率为 100\,Hz。该数据集与训练所用的 DiTing 1.0 在构造背景、震源类型、台网密度和噪声特征上均有显著差异。将 TranSeis 直接应用于 TXED 进行推断，模型在 $3.12 \times 10^5$ 条波形上的 P 波到时残差均值为 $-0.024$\,s、标准差为 0.039\,s，S 波残差均值为 0.206\,s、标准差为 0.498\,s，绝大多数样本的误差仍在 0.5\,s 以内。这一跨大陆的泛化测试表明，TranSeis 的预训练知识具有较好的跨区域可迁移性。
 
 \subsection{巧家连续波形}\label{sec:trans-qiaojia}
 
-将模型应用于巧家--东川地区 200 天的连续波形 (2022.08.25--2023.03.13)，包括 201 个短周期台和 10 个宽频带台。模型对高信噪比、低信噪比、波形重叠以及背景噪声较强等多种条件均能给出合理的事件检测和震相到时输出 (见第~\ref{chap:catalog} 章)。在某些事件中模型甚至能从波形微小起伏中识别出弱信号，提示可能存在的弱事件，这种敏感性有助于避免模型在人工标注有误时盲从标签。三套数据集上的到时误差分布汇总于图~\ref{fig:trans-general}。
+将模型应用于巧家--东川地区 200 天的连续波形 (2022.08.25--2023.03.13)，数据来自 201 个短周期台和 10 个宽频带台。在高信噪比、低信噪比、波形重叠以及背景噪声较强等多种条件下，模型均能给出合理的事件检测和震相到时输出 (见第~\ref{chap:catalog} 章)。对于部分事件，模型甚至能从波形微小起伏中识别出弱信号，提示该处可能存在弱事件；这种敏感性有助于避免模型在人工标注有误时盲从标签。三套数据集上的到时误差分布汇总于图~\ref{fig:trans-general}。
 
 \section{本章小结}\label{sec:trans-summary}
 
-本章介绍了基于 Transformer 多任务架构的高精度地震波形预训练模型 TranSeis。相对于 EQTransformer，其核心改进包括：(1) 简化的单层 BiLSTM 结构降低过拟合风险，(2) 引入局部注意力机制提升对 P/S 局部相位的敏感度，(3) 多分片并行训练策略大幅降低对单卡显存的依赖。在 DiTing 1.0 上 P 波拾取精度达到 97.3\%，S 波精度达到 87.5\%；在 DiTing 2.0 与 TXED 上的泛化性测试中，P 波到时误差稳定在 0.5\,s 以内，S 波误差标准差略大，但多数样本同样在 0.5\,s 以内。基于该模型，下一章将给出针对巧家--东川空区的高分辨率地震目录构建工作。
+本章介绍了基于 Transformer 多任务架构的高精度地震波形预训练模型 TranSeis。相对于 EQTransformer，其核心改进包括：(1) 简化的单层 BiLSTM 结构降低了过拟合风险；(2) 引入的局部注意力机制提升了对 P/S 震相局部特征的敏感度；(3) 多分片并行训练策略大幅降低了对单卡显存的依赖。在 DiTing 1.0 上 P 波拾取精度达到 97.3\%，S 波精度达到 87.5\%；在 DiTing 2.0 与 TXED 上的泛化性测试中，P 波到时误差稳定在 0.5\,s 以内，S 波误差标准差略大，但多数样本同样在 0.5\,s 以内。基于该模型，下一章将介绍针对巧家--东川空区的高精度地震目录构建工作。
 
