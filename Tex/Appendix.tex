@@ -53,16 +53,27 @@
 第~\ref{sec:bg-b-classical} 节与第~\ref{chap:catalog} 章对巧家--东川目录的完备震级与 $b$ 值估算均使用 \texttt{ZMAP} 工具包~\citep{wiemer2001zmap}，参数设定如下：
 \begin{itemize}[leftmargin=2em,nosep]
     \item 完备震级 $M_c$：最大曲率法 (MAXC)，取非累计频度--震级分布中频度最高的震级；
-    \item 滑动窗口：固定样本量 500 个事件，相邻窗口重叠 4\%；
+    \item 滑动窗口：固定样本量 500 个事件，窗口最少事件数 150，相邻窗口重叠 4\%；
     \item 震级分箱宽度：0.1；
     \item $M_c$ 与 $b$ 值不确定度：自助重采样 100 次，取标准差；
     \item $b$ 值估计：$M \ge M_c$ 事件的最大似然估计 (b-classical)；时间序列同时给出 b-positive (差分阈值 $M_c^{+} = 0.1$)；
     \item 深度分辨的 $b$ 值 (第~\ref{sec:cat-depth-bvalue} 节)：按深度排序，每个窗口 500 个事件；在每个窗口内重新估算 $M_c$ 并加 0.2 修正，再进行最大似然拟合。
 \end{itemize}
 
+\section{与台网目录的空间分布对比}\label{sec:app-cat-compare}
+
+图~\ref{fig:app-cat-compare} 给出本研究目录与 CENC 标准目录在同一研究区、同一 206 天观测时段内的震中分布：本研究目录含 5219 个事件，标准目录含 532 个，前者约为后者的十倍。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]{Img/gap_figS1.jpg}
+    \bicaption[\enspace 本研究目录与 CENC 标准目录的震中分布对比]{\enspace 本研究目录与 CENC 标准目录的震中分布对比。黑色圆点为标准目录 (图中标注为 Standard)，彩色圆点为本研究目录 (图中标注为 AI-powered)，按发震时间着色；蓝线为白鹤滩水库轮廓}{\enspace Spatial distribution of the AI-detected catalog compared with the CENC standard catalog}
+    \label{fig:app-cat-compare}
+\end{figure}
+
 \chapter{$b$ 值分析补充图}\label{chap:app-bvalue}
 
-本附录列出第~\ref{chap:bvalue} 章中国大陆 $b$ 值时空演化分析所对应论文的补充图 (Supporting Figures S1--S16)，覆盖六个子区域的长时间窗 (1970--2023) $b$ 值演化、震源区基础地图，以及以龙门山 2006--2010 时间窗为基准案例的多参数敏感性测试结果。补充图与正文图采用相同的子图布局：(a) 频度--震级分布 (FMD)；(b) 震级--时间分布；(c) $b$ 值随 $M_c$ 的变化；(d) $b$ 值时间序列；(e) $b$-classical 二维空间分布；(f) 二维 $b$ 值分布的标准差。
+本附录列出第~\ref{chap:bvalue} 章中国大陆 $b$ 值时空演化分析所对应论文的补充图，覆盖六个子区域的长时间窗 (1970--2023) $b$ 值演化、个别子区域的其他时间窗，以及以龙门山 2006--2010 时间窗为基准案例的多参数敏感性测试结果。各时间窗的补充图与正文图采用相同的子图布局，子图 (a)--(f) 的含义见图~\ref{fig:bv-lms2006}。
 
 \section{龙门山区补充图}\label{sec:app-bv-lms}
 
@@ -94,14 +105,14 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{Img/bv_figS5.jpg}
-    \bicaption{\enspace 西云南区震源分布与频度--震级图}{\enspace Earthquake distribution and FMD in the Western Yunnan region}
+    \bicaption{\enspace 西云南区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Western Yunnan region, 1970--2023}
     \label{fig:app-bvS5}
 \end{figure}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{Img/bv_figS6.jpg}
-    \bicaption{\enspace 西云南区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Western Yunnan region}
+    \bicaption{\enspace 西云南区 2000--2023 年 $b$ 值时空演化}{\enspace Spatio-temporal evolution of $b$-values in the Western Yunnan region, 2000--2023}
     \label{fig:app-bvS6}
 \end{figure}
 
@@ -110,7 +121,7 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{Img/bv_figS8.jpg}
-    \bicaption{\enspace 小江区震源分布与长时间窗背景}{\enspace Earthquake distribution and long-window background of the Xiaojiang region}
+    \bicaption{\enspace 小江区 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the Xiaojiang region, 1970--2023}
     \label{fig:app-bvS8}
 \end{figure}
 
@@ -119,7 +130,7 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth]{Img/bv_figS10.jpg}
-    \bicaption{\enspace 华北平原震源分布与频度--震级图}{\enspace Earthquake distribution and FMD in the North China Plain}
+    \bicaption{\enspace 华北平原 1970--2023 年长时间窗 $b$ 值时空演化}{\enspace Long-window spatio-temporal evolution of $b$-values in the North China Plain, 1970--2023}
     \label{fig:app-bvS10}
 \end{figure}
 
@@ -134,23 +145,24 @@
 
 \section{多参数敏感性测试 (龙门山 2006--2010 基准案例)}\label{sec:app-bv-sens}
 
-为证明正文报告的 $b$ 值模式不依赖于任何单一参数取值，以龙门山 2006--2010 时间窗为基准案例，分别针对时间序列 (滑动窗口 $N$ 与 $M_c$) 与二维空间分布 (网格间距、搜索半径、节点最小事件数、$M_c$) 进行了多参数组合扫描。参数组合及统计检验结果列于表~\ref{tab:app-bv-sens-temporal} 与表~\ref{tab:app-bv-sens-spatial}，对应的诊断图在图~\ref{fig:app-bvS15}--\ref{fig:app-bvS16} 中给出。图~\ref{fig:app-bvS15} 的四个变体分别为：(a) $N = 1000$；(b) $N = 300$；(c) $M_c = 1.7$；(d) $M_c = 2.1$。在所有变体中，震前 b-positive 的下降均得以保留。图~\ref{fig:app-bvS16} 的每对面板包含 $b$ 值图 (左) 与逐网格自助标准差 (右)，六个变体分别为：(a) 0.005° 细网格；(b) 0.7° 大搜索半径；(c) $N = 300$ 严格阈值；(d) $M_c = 2.0$；(e) $M_c = 1.8$；(f) $N = 100$ 宽松阈值。在所有参数组合下，汶川震前 b-positive 下降与汶川破裂区的低 $b$ 值斑块均稳定再现。
+为证明正文报告的 $b$ 值模式不依赖于任何单一参数取值，以龙门山 2006--2010 时间窗为基准案例，分别针对时间序列 (滑动窗口 $N$ 与 $M_c$) 与二维空间分布 (网格间距、搜索半径、节点最小事件数、$M_c$) 进行了多参数组合扫描。参数组合及统计检验结果列于表~\ref{tab:app-bv-sens-temporal} 与表~\ref{tab:app-bv-sens-spatial}，对应的诊断图在图~\ref{fig:app-bvS15}--\ref{fig:app-bvS16} 中给出。图~\ref{fig:app-bvS15} 在正文所用的 $M_c = 1.9$ 下比较 $N = 300$、500 与 1000 三种滑动窗口，图~\ref{fig:app-bvS15mc} 在 $N = 500$ 下比较 $M_c = 1.7$、1.9、2.1 与 2.3 四种取值；两图的左、右子图分别为 $b$-classical 与 b-positive 的时间序列。在所有变体中，震前 b-positive 的下降均得以保留。图~\ref{fig:app-bvS16} 的每对面板包含 $b$ 值图 (左) 与逐网格自助标准差 (右)，六个变体分别为：(a) 0.005° 细网格；(b) 0.7° 大搜索半径；(c) $N = 300$ 严格阈值；(d) $M_c = 2.0$；(e) $M_c = 1.8$；(f) $N = 100$ 宽松阈值。在所有参数组合下，汶川震前 b-positive 下降与汶川破裂区的低 $b$ 值斑块均稳定再现。
 
 \begin{table}[!htbp]
-    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试。$M_c$ 为局部完备震级，$N$ 为滑动窗口事件数；$p$ 值来自 b-significant 自相关检验 (原假设为 $b$ 值恒定)，$p < 0.05$ 表示 $b$ 值的时间变化不能归因于恒定 $b$ 值下的采样噪声；“面板”列对应图~\ref{fig:app-bvS15} 中的子图}{\enspace Sensitivity test of the temporal $b$-value series for the Longmenshan region, 2006--2010 window}
+    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列的参数敏感性测试。$M_c$ 为局部完备震级，$N$ 为滑动窗口事件数；$p$ 值来自 b-significant 自相关检验 (原假设为 $b$ 值恒定)，$p < 0.05$ 表示 $b$ 值的时间变化不能归因于恒定 $b$ 值下的采样噪声，小于 0.01 的 $p$ 值记为 $< 0.01$；$N = 1000$ 时检验仅基于 23 个互不重叠的子样本，低于正态近似所要求的 25 个，该行 $p$ 值应谨慎解读；“对应图”列给出展示该参数组合时间序列的图}{\enspace Sensitivity test of the temporal $b$-value series for the Longmenshan region, 2006--2010 window}
     \footnotesize
     \setlength{\tabcolsep}{10pt}
     \renewcommand{\arraystretch}{1.3}
     \centering
     \begin{tabular}{ccccl}
         \hline
-        $M_c$ & $N$ & $p$ (b-classical) & $p$ (b-positive) & 面板 \\
+        $M_c$ & $N$ & $p$ (b-classical) & $p$ (b-positive) & 对应图 \\
         \hline
-        1.9 & 500  & 0.00 & 0.00 & 正文基准 (图~\ref{fig:bv-lms2006}) \\
-        1.9 & 1000 & 0.02 & 0.00 & (a) \\
-        1.9 & 300  & 0.00 & 0.00 & (b) \\
-        1.7 & 500  & 0.00 & 0.00 & (c) \\
-        2.1 & 500  & 0.00 & 0.00 & (d) \\
+        1.9 & 500  & $< 0.01$ & $< 0.01$ & 正文基准 (图~\ref{fig:bv-lms2006}) \\
+        1.9 & 1000 & $< 0.01$ & 0.02     & 图~\ref{fig:app-bvS15} \\
+        1.9 & 300  & $< 0.01$ & $< 0.01$ & 图~\ref{fig:app-bvS15} \\
+        1.7 & 500  & $< 0.01$ & $< 0.01$ & 图~\ref{fig:app-bvS15mc} \\
+        2.1 & 500  & $< 0.01$ & $< 0.01$ & 图~\ref{fig:app-bvS15mc} \\
+        2.3 & 500  & $< 0.01$ & $< 0.01$ & 图~\ref{fig:app-bvS15mc} \\
         \hline
     \end{tabular}
     \label{tab:app-bv-sens-temporal}
@@ -180,9 +192,16 @@
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.80\textwidth]{Img/bv_figS15.jpg}
-    \bicaption{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对 $N$ 与 $M_c$ 的敏感性 (变体 (a)--(d) 的参数见表~\ref{tab:app-bv-sens-temporal})}{\enspace Sensitivity of the temporal $b$-value series to $N$ and $M_c$ (Longmenshan, 2006--2010)}
+    \includegraphics[width=\textwidth]{Img/bv_figS15.jpg}
+    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对滑动窗口事件数 $N$ 的敏感性]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对滑动窗口事件数 $N$ 的敏感性 ($M_c = 1.9$)。左：$b$-classical；右：b-positive。三条曲线分别对应 $N = 300$、500 (正文取值) 与 1000，阴影为 95\% 置信区间，每个估计值绘于其窗口内最后一个事件的发震时刻 (参数与检验结果见表~\ref{tab:app-bv-sens-temporal})}{\enspace Sensitivity of the temporal $b$-value series to the window size $N$ (Longmenshan, 2006--2010)}
     \label{fig:app-bvS15}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Img/bv_figS15_mcsens.jpg}
+    \bicaption[\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对 $M_c$ 的敏感性]{\enspace 龙门山 2006--2010 时间窗 $b$ 值时间序列对 $M_c$ 的敏感性 ($N = 500$)。左：$b$-classical；右：b-positive。四条曲线分别对应 $M_c = 1.7$、1.9 (正文取值)、2.1 与 2.3，阴影为 95\% 置信区间 (参数与检验结果见表~\ref{tab:app-bv-sens-temporal})}{\enspace Sensitivity of the temporal $b$-value series to $M_c$ (Longmenshan, 2006--2010)}
+    \label{fig:app-bvS15mc}
 \end{figure}
 
 \begin{figure}[!htbp]
