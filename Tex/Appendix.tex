@@ -56,7 +56,7 @@
     \item 滑动窗口：固定样本量 500 个事件，窗口最少事件数 150，相邻窗口重叠 4\%；
     \item 震级分箱宽度：0.1；
     \item $M_c$ 与 $b$ 值不确定度：自助重采样 100 次，取标准差；
-    \item $b$ 值估计：$M \ge M_c$ 事件的最大似然估计 (b-classical)；时间序列同时给出 b-positive (差分阈值 $M_c^{+} = 0.1$)；
+    \item $b$ 值估计：$M \ge M_c$ 事件的最大似然估计 ($b$-classical)；时间序列同时给出 b-positive (差分阈值 $M_c^{+} = 0.1$)；
     \item 深度分辨的 $b$ 值 (第~\ref{sec:cat-depth-bvalue} 节)：按深度排序，每个窗口 500 个事件；在每个窗口内重新估算 $M_c$ 并加 0.2 修正，再进行最大似然拟合。
 \end{itemize}
 
@@ -155,7 +155,7 @@
     \centering
     \begin{tabular}{ccccl}
         \hline
-        $M_c$ & $N$ & $p$ (b-classical) & $p$ (b-positive) & 对应图 \\
+        $M_c$ & $N$ & $p$ ($b$-classical) & $p$ (b-positive) & 对应图 \\
         \hline
         1.9 & 500  & $< 0.01$ & $< 0.01$ & 正文基准 (图~\ref{fig:bv-lms2006}) \\
         1.9 & 1000 & $< 0.01$ & 0.02     & 图~\ref{fig:app-bvS15} \\

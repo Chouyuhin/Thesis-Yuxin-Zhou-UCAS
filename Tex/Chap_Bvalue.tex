@@ -2,7 +2,7 @@
 
 第~\ref{chap:catalog} 章给出了巧家--东川地震空区在 206 天密集观测窗口内的高精度地震目录，并显示出水库触发震群簇 ($b = 1.32$) 与目录整体 ($b = 0.86$) 之间按机制组织的 $b$ 值反差。然而，单一地震空区目录给出的 $b$ 值结论是否具有真正的物理意义、是否能够独立验证、是否能够作为可靠的强震前兆指标，仍然依赖于一个更广的、跨区域的方法学基础。本章基于中国地震台网中心 (CENC) 公布的 1970--2024 年共 55 年地震目录，对中国大陆六个不同构造背景的子区域进行系统的 $b$ 值时空演化分析，并对 $b$-classical 与 b-positive 两类估计器在中国大陆数据条件下的稳健性进行对比评估。本章的目的不在于全面刻画中国大陆的 $b$ 值分布，而在于借助构造背景各异、目录质量不同的典型区域，检验上述估计方法是否可靠，并最终把结论用回小江断裂带巧家--东川段。本章工作形成了一篇已投稿于 \textit{Journal of Geophysical Research: Solid Earth} 的方法学论文。
 
-本章主要科学问题包括：(1) 中国大陆不同构造背景下，$b$ 值的空间分布是否具有可解释的构造意义？(2) 在 $M_c$ 取值、滑动窗口大小、空间搜索半径等敏感参数下，$b$ 值时空模式是否稳健？(3) 中等--强震前 $b$ 值变化是否具有统计显著性？(4) b-classical 与 b-positive 估计器在中国大陆 1970--2024 年这一非均质目录上的优劣如何？
+本章主要科学问题包括：(1) 中国大陆不同构造背景下，$b$ 值的空间分布是否具有可解释的构造意义？(2) 在 $M_c$ 取值、滑动窗口大小、空间搜索半径等敏感参数下，$b$ 值时空模式是否稳健？(3) 中等--强震前 $b$ 值变化是否具有统计显著性？(4) $b$-classical 与 b-positive 估计器在中国大陆 1970--2024 年这一非均质目录上的优劣如何？
 
 \section{研究区域与数据}\label{sec:bv-data}
 
@@ -66,7 +66,7 @@ b-positive 估计器之所以对目录非均一性稳健，是基于以下两点
     \item 在大震后短时间内，由于波形混叠和拾取困难，小震漏记会同时影响相邻事件的 $M_{i}$ 与 $M_{i+1}$，但二者之差 $\delta M_i$ 受漏记的整体偏置较小；
     \item 仅取 $\delta M_i > 0$ 部分相当于自动剔除了完备阈值附近的“虚假下侧尾部”，从而大幅降低了 $b$ 值估计对 $M_c$ 的敏感性~\citep{vanderelst2021bpositive}。
 \end{enumerate}
-本研究在 \texttt{SeismoStats} 工具包~\citep{mirwald2025seismostats} 的基础上，在相同 $M_c$ 下同时计算 $b$-classical 与 $b$-positive，并取 $\Delta M_b = 0.1$、$M_c^{+} = 0.1$。
+本研究在 \texttt{SeismoStats} 工具包~\citep{mirwald2025seismostats} 的基础上，在相同 $M_c$ 下同时计算 $b$-classical 与 b-positive，并取 $\Delta M_b = 0.1$、$M_c^{+} = 0.1$。
 
 \subsection{时间序列的统计显著性检验}\label{sec:bv-bsignificant}
 
@@ -98,7 +98,7 @@ b-positive 估计器之所以对目录非均一性稳健，是基于以下两点
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{Img/bv_fig3.jpg}
-    \bicaption[\enspace 龙门山区地震事件分布与主震位置 (含频度--震级图)]{\enspace 龙门山区地震事件分布与主震位置 (含频度--震级图)。事件颜色按发震时间编码；星号标注震级最大的三次事件}{\enspace Earthquake distribution and mainshock locations in the Longmenshan region}
+    \bicaption[\enspace 龙门山区地震事件分布与主震位置 (含频度--震级图)]{\enspace 龙门山区地震事件分布与主震位置 (含频度--震级图)。事件颜色按发震时间 (Year) 编码；星号标注震级最大的三次事件，红线为断裂 (Longmenshan Fault 为龙门山断裂)，右下角插图为震级 (Mag) 的频度 (Count) 直方图}{\enspace Earthquake distribution and mainshock locations in the Longmenshan region}
     \label{fig:bv-lms-basemap}
 \end{figure}
 
@@ -237,7 +237,7 @@ b-positive 估计器之所以对目录非均一性稳健，是基于以下两点
 
 历史上对 $b$ 值前兆性的争议主要源于 \citet{kamer2015data,kamer2013comment} 等的质疑：在没有严格统计显著性检验时，“前兆下降”往往与目录非均质性、台网升级或随机滑动窗口波动无法区分。本研究的核心改进有三：
 \begin{enumerate}[label={(\arabic*)}, leftmargin=2.5em,nosep]
-    \item 同时计算 b-classical 与 b-positive，并保持同一 $M_c$；
+    \item 同时计算 $b$-classical 与 b-positive，并保持同一 $M_c$；
     \item 通过 b-significant 统计检验排除“看似下降但 $p > 0.05$”的伪信号；
     \item 多参数敏感性测试证明模式独立于具体参数。
 \end{enumerate}

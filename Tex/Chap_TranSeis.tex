@@ -7,7 +7,7 @@
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{Img/ts_data.jpg}
-    \bicaption[\enspace 谛听 (DiTing) 1.0 数据集的训练样本概况]{\enspace 谛听 (DiTing) 1.0 数据集的训练样本概况。(a) 台站与事件分布：棕色圆点为记录台站，彩色圆点为地震事件，颜色按震级编码。(b) 样本属性的统计分布，自左上起顺时针依次为震中距、震级、P--S 震相走时残差与 P/S 波信噪比}{\enspace Overview of the DiTing 1.0 training samples: (a) distribution of recording stations (brown) and events (colour-coded by magnitude); (b) statistical distributions of epicentral distance, magnitude, P--S travel-time residual and P/S signal-to-noise ratio}
+    \bicaption[\enspace 谛听 (DiTing) 1.0 数据集的训练样本概况]{\enspace 谛听 (DiTing) 1.0 数据集的训练样本概况。(a) 台站与事件分布：棕色圆点为记录台站，彩色圆点为地震事件，颜色按震级编码。(b) 样本属性的统计分布，自左上起顺时针依次为震中距、震级、P--S 震相走时残差与 P/S 波信噪比；纵轴 Number 为样本数、Percentage 为占比，图例 P\_snr、S\_snr 与 P\_res、S\_res 分别为 P、S 波的信噪比与走时残差}{\enspace Overview of the DiTing 1.0 training samples: (a) distribution of recording stations (brown) and events (colour-coded by magnitude); (b) statistical distributions of epicentral distance, magnitude, P--S travel-time residual and P/S signal-to-noise ratio}
     \label{fig:trans-data}
 \end{figure}
 
@@ -30,7 +30,7 @@ TranSeis 采用编码器--解码器架构，包含六个主要模块：编码器
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.66\textwidth]{Img/ts_arch.jpg}
-    \bicaption{\enspace TranSeis 的网络结构。标注中的数字依次为卷积核个数与核长，各模块内部的结构顺序自下而上；模块构成详见第~\ref{sec:trans-encoder}--\ref{sec:trans-decoder} 节}{\enspace Architecture of the TranSeis network. The numbers indicate the number and the size of the kernels, and the order of the structure within each module is from bottom to top}
+    \bicaption{\enspace TranSeis 的网络结构。标注中的数字依次为卷积核个数与核长，各模块内部的结构顺序自下而上；模块构成详见第~\ref{sec:trans-encoder}--\ref{sec:trans-decoder} 节。图中 encoder、RNN block、BiLSTM block、Transformer block、Local attention 与 decoder 依次为编码器、RNN 模块、BiLSTM 模块、Transformer 模块、局部注意力模块与解码器，detection field 与 P、S field 分别为检测输出场与震相输出场}{\enspace Architecture of the TranSeis network. The numbers indicate the number and the size of the kernels, and the order of the structure within each module is from bottom to top}
     \label{fig:trans-arch}
 \end{figure}
 
@@ -61,7 +61,7 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{Img/ts_workflow.jpg}
-    \bicaption{\enspace TranSeis 的训练与推断流程。(a) 训练与验证阶段；(b) 推断阶段}{\enspace Training and inference workflow of TranSeis: (a) training and validation; (b) inference}
+    \bicaption[\enspace TranSeis 的训练与推断流程]{\enspace TranSeis 的训练与推断流程。(a) 训练与验证阶段 (Training \& Validation)：数据集 (Dataset) 均分为 28 份分片 (Part 0--Part 27)，每份再划分为训练 (Train)、验证 (validation) 与测试 (Test) 三部分；波形 (waveform) 经嵌入 (embedded) 编码为特征矩阵，人工标签 (Manual Labels) 中的检测信号 (detection signals) 采用概率编码 (probability coding)，P、S 到时 (P arrival、S arrival) 采用独热编码 (one-hot coding)。(b) 推断阶段：无标签的三分量测试波形 (Testing waveform) 以多分片方式输入 (multi-part input) 网络 (Network)，输出概率矩阵 (Matrix)，并与人工标签作对比分析 (comparison analysis)；Fine-tune 与 Inference 分别表示微调与推断}{\enspace Training and inference workflow of TranSeis: (a) training and validation; (b) inference}
     \label{fig:trans-workflow}
 \end{figure}
 
@@ -105,7 +105,7 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.90\textwidth]{Img/ts_loss.jpg}
-    \bicaption[\enspace TranSeis 训练与验证过程中的损失与 F1 分数]{\enspace TranSeis 训练与验证过程中的损失与 F1 分数。(a) 总损失及事件检测、P 拾取、S 拾取三个分量的训练损失 (实线) 与验证损失 (虚线)；(b) 对应的训练 F1 (实线) 与验证 F1 (虚线)。横轴为训练轮次 (epoch)}{\enspace Loss (a) and F1 score (b) for training and validation}
+    \bicaption[\enspace TranSeis 训练与验证过程中的损失与 F1 分数]{\enspace TranSeis 训练与验证过程中的损失与 F1 分数。(a) 总损失及事件检测、P 拾取、S 拾取三个分量的训练损失 (实线) 与验证损失 (虚线)；(b) 对应的训练 F1 (实线) 与验证 F1 (虚线)。横轴为训练轮次 (epoch)；图例中 detector、picker\_P、picker\_S 分别对应事件检测、P 拾取与 S 拾取，前缀 val 表示验证集}{\enspace Loss (a) and F1 score (b) for training and validation}
     \label{fig:trans-loss}
 \end{figure}
 
@@ -140,14 +140,14 @@ BiLSTM 输出的特征向量再经过位置编码 (positional encoding) 后输�
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.72\textwidth]{Img/ts_picks.jpg}
-    \bicaption{\enspace TranSeis 在测试集上的典型输出。(a)、(b) 常规地震信号；(c)、(d) 人工标注存在偏差的样本；(e)、(f) 低信噪比样本。各面板的图例说明见正文}{\enspace Representative test results of TranSeis: (a, b) standard seismic signals; (c, d) samples with erroneous manual labels; (e, f) low signal-to-noise samples}
+    \bicaption{\enspace TranSeis 在测试集上的典型输出。(a)、(b) 常规地震信号；(c)、(d) 人工标注存在偏差的样本；(e)、(f) 低信噪比样本。每组面板自上而下为波形及人工标注的 P、S 到时 (Manual\_P\_Arrival、Manual\_S\_Arrival)、模型预测的 P、S 到时 (Predicted\_P\_Arrival、Predicted\_S\_Arrival)，以及事件检测概率 (Detection) 与 P、S 震相概率 (P\_probability、S\_probability)；横轴为采样点序号}{\enspace Representative test results of TranSeis: (a, b) standard seismic signals; (c, d) samples with erroneous manual labels; (e, f) low signal-to-noise samples}
     \label{fig:trans-picks}
 \end{figure}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.62\textwidth]{Img/ts_joint.jpg}
-    \bicaption{\enspace TranSeis、EQT 与 PhaseNet 的联合 P--S 精度对比。左列为联合精度平面上的核密度分布，右列为对应的散点分布与边缘密度；三组面板分别对应不同的测试子集}{\enspace Joint P--S accuracy comparison of TranSeis, EQT and PhaseNet: kernel-density distributions (left) and scatter distributions with marginal densities (right) for three test subsets}
+    \bicaption{\enspace TranSeis、EQT 与 PhaseNet 的联合 P--S 精度对比。左列为联合精度平面上的核密度分布，右列为对应的散点分布与边缘密度；三组面板分别对应不同的测试子集。坐标轴 P\_acc (P Accuracy) 与 S\_acc (S Accuracy) 分别为 P 波与 S 波拾取精度，Density of P\&S 为 P、S 精度的边缘密度，mean 为各模型的平均精度}{\enspace Joint P--S accuracy comparison of TranSeis, EQT and PhaseNet: kernel-density distributions (left) and scatter distributions with marginal densities (right) for three test subsets}
     \label{fig:trans-joint}
 \end{figure}
 
