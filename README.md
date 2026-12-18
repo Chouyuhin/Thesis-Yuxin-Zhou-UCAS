@@ -17,7 +17,7 @@ Doctor of Natural Science (Geodynamics) &nbsp;·&nbsp; January 2027
 
 <br>
 
-**[📄 Read the thesis (PDF, 133 pages)](Thesis-Yuxin%20Zhou.pdf)**
+**[📄 Read the thesis (PDF, 133 pages)](Thesis.pdf)**
 
 </div>
 
